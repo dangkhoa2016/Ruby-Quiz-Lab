@@ -1,0 +1,8 @@
+class User < ApplicationRecord
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+
+  enum :role, { admin: 0, content_editor: 1, student: 2 }
+  enum :status, { active: 0, inactive: 1, banned: 2 }
+
+end
