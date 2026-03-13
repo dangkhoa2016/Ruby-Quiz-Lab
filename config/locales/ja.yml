@@ -1,0 +1,6 @@
+ja:
+  app_name: "RubyQuizLab"
+  nav:
+    login: "ログイン"
+    logout: "ログアウト"
+    register: "登録"

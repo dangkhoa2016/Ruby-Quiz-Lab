@@ -28,4 +28,8 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  app_name: "RubyQuizLab"
+  nav:
+    login: "Login"
+    logout: "Logout"
+    register: "Register"

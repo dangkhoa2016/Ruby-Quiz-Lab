@@ -24,6 +24,13 @@
   </head>
 
   <body>
+    <% if notice %>
+      <div class="text-green-600 bg-green-100 px-4 py-2 rounded fixed top-0 w-full z-50 text-center"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="text-red-600 bg-red-100 px-4 py-2 rounded fixed top-0 w-full z-50 text-center"><%= alert %></div>
+    <% end %>
+
     <main class="container mx-auto mt-28 px-5 flex">
       <%= yield %>
     </main>
