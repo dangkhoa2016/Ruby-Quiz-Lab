@@ -4,6 +4,13 @@ vi:
     login: "Đăng nhập"
     logout: "Đăng xuất"
     register: "Đăng ký"
+  activerecord:
+    errors:
+      models:
+        topic:
+          attributes:
+            slug:
+              invalid_slug_format: "chỉ dùng chữ thường, số, gạch dưới"
   errors:
     messages:
       inclusion: "không hợp lệ (không có trong danh sách)"

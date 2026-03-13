@@ -4,6 +4,13 @@ ja:
     login: "ログイン"
     logout: "ログアウト"
     register: "登録"
+  activerecord:
+    errors:
+      models:
+        topic:
+          attributes:
+            slug:
+              invalid_slug_format: "小文字、数字、アンダースコアのみ使用可能です"
   errors:
     messages:
       inclusion: "リストに含まれていません"

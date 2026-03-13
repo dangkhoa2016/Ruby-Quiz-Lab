@@ -33,6 +33,13 @@ en:
     login: "Login"
     logout: "Logout"
     register: "Register"
+  activerecord:
+    errors:
+      models:
+        topic:
+          attributes:
+            slug:
+              invalid_slug_format: "must contain only lowercase letters, numbers, and underscores"
   errors:
     messages:
       inclusion: "is not included in the list"

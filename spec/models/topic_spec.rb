@@ -1,10 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe Topic, type: :model do
-  describe "associations" do
-    it { is_expected.to have_many(:topic_translations).dependent(:destroy) }
-  end
-
   describe "validations" do
     subject { create(:topic) } # Needed for uniqueness validation test
     
@@ -17,17 +13,13 @@ RSpec.describe Topic, type: :model do
     it { is_expected.not_to allow_value("slug_with_!").for(:slug).with_message(I18n.t("activerecord.errors.models.topic.attributes.slug.invalid_slug_format")) }
   end
 
-  describe "nested attributes" do
-    it { is_expected.to accept_nested_attributes_for(:topic_translations).allow_destroy(true) }
-  end
-
   describe "#name_for" do
     let(:topic) { create(:topic) }
 
     context "when translation exists" do
       before do
-        create(:topic_translation, topic: topic, locale: "vi", name: "Toán học")
-        create(:topic_translation, topic: topic, locale: "en", name: "Math")
+        Mobility.with_locale(:vi) { topic.update(name: "Toán học") }
+        Mobility.with_locale(:en) { topic.update(name: "Math") }
       end
 
       it "returns the correctly translated name" do
