@@ -10,7 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_13_153000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_13_220715) do
+  create_table "topic_translations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "locale", null: false
+    t.string "name", null: false
+    t.integer "topic_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["topic_id", "locale"], name: "index_topic_translations_on_topic_id_and_locale", unique: true
+    t.index ["topic_id"], name: "index_topic_translations_on_topic_id"
+  end
+
+  create_table "topics", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "slug", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_topics_on_slug", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
@@ -26,4 +44,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_153000) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "topic_translations", "topics"
 end
