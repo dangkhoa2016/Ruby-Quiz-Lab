@@ -4,3 +4,6 @@ vi:
     login: "Đăng nhập"
     logout: "Đăng xuất"
     register: "Đăng ký"
+  errors:
+    messages:
+      inclusion: "không hợp lệ (không có trong danh sách)"

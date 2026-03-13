@@ -33,3 +33,6 @@ en:
     login: "Login"
     logout: "Logout"
     register: "Register"
+  errors:
+    messages:
+      inclusion: "is not included in the list"

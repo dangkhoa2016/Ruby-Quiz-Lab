@@ -4,3 +4,6 @@ ja:
     login: "ログイン"
     logout: "ログアウト"
     register: "登録"
+  errors:
+    messages:
+      inclusion: "リストに含まれていません"
