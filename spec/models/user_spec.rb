@@ -1,6 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
+  describe "associations" do
+    it { is_expected.to have_many(:quizzes) }
+    it { is_expected.to have_many(:user_answers).through(:quizzes) }
+    it { is_expected.to have_many(:activity_logs).dependent(:destroy) }
+    it { is_expected.to have_one(:user_stat).dependent(:destroy) }
+  end
+
   describe "validations" do
     it { is_expected.to validate_presence_of(:name) }
     

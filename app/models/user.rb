@@ -5,7 +5,7 @@ class User < ApplicationRecord
   enum :role, { admin: 0, content_editor: 1, student: 2 }
   enum :status, { active: 0, inactive: 1, banned: 2 }
   has_many :quizzes
-  has_many :user_answers
+  has_many :user_answers, through: :quizzes
   has_many :activity_logs, dependent: :destroy
   has_one  :user_stat, dependent: :destroy
 
