@@ -141,6 +141,7 @@ en:
       form:
         new_title: "Add New Question"
         edit_title: "Edit Question"
+        configuration_title: "Configuration"
         errors:
           header: "%{count} errors prohibited this question from being saved:"
         topic_label: "Topic"

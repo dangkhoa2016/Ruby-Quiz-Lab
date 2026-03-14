@@ -141,6 +141,7 @@ vi:
       form:
         new_title: "Thêm câu hỏi mới"
         edit_title: "Sửa câu hỏi"
+        configuration_title: "Cấu hình"
         errors:
           header: "Có %{count} lỗi ngăn câu hỏi này được lưu:"
         topic_label: "Chủ đề"

@@ -141,6 +141,7 @@ ja:
       form:
         new_title: "新しい問題を追加"
         edit_title: "問題の編集"
+        configuration_title: "設定"
         errors:
           header: "%{count}つのエラーによりこの問題の保存がブロックされました:"
         topic_label: "トピック"
