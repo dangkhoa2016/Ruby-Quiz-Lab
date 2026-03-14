@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_14_011252) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_013142) do
   create_table "answer_translations", force: :cascade do |t|
     t.integer "answer_id", null: false
     t.datetime "created_at", null: false
@@ -51,6 +51,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_011252) do
     t.index ["topic_id"], name: "index_questions_on_topic_id"
   end
 
+  create_table "quiz_questions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "position", null: false
+    t.integer "question_id", null: false
+    t.text "question_snapshot", null: false
+    t.integer "quiz_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_quiz_questions_on_question_id"
+    t.index ["quiz_id", "position"], name: "index_quiz_questions_on_quiz_id_and_position", unique: true
+    t.index ["quiz_id"], name: "index_quiz_questions_on_quiz_id"
+  end
+
   create_table "quizzes", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "level"
@@ -87,6 +99,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_011252) do
     t.index ["slug"], name: "index_topics_on_slug", unique: true
   end
 
+  create_table "user_answers", force: :cascade do |t|
+    t.integer "answer_id"
+    t.datetime "answered_at"
+    t.datetime "created_at", null: false
+    t.boolean "is_correct", default: false, null: false
+    t.integer "question_id", null: false
+    t.integer "quiz_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_user_answers_on_question_id"
+    t.index ["quiz_id", "question_id"], name: "index_user_answers_on_quiz_id_and_question_id", unique: true
+    t.index ["quiz_id"], name: "index_user_answers_on_quiz_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
@@ -108,7 +133,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_011252) do
   add_foreign_key "question_translations", "questions"
   add_foreign_key "questions", "topics"
   add_foreign_key "questions", "users", column: "created_by_user_id"
+  add_foreign_key "quiz_questions", "questions"
+  add_foreign_key "quiz_questions", "quizzes"
   add_foreign_key "quizzes", "topics"
   add_foreign_key "quizzes", "users"
   add_foreign_key "topic_translations", "topics"
+  add_foreign_key "user_answers", "questions"
+  add_foreign_key "user_answers", "quizzes"
 end

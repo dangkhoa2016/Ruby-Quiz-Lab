@@ -5,8 +5,8 @@ RSpec.describe Quiz, type: :model do
     it { is_expected.to belong_to(:user) }
     it { is_expected.to belong_to(:topic).optional }
     # Associations to be added in next phases
-    # it { is_expected.to have_many(:quiz_questions).dependent(:destroy) }
-    # it { is_expected.to have_many(:user_answers).dependent(:destroy) }
+    it { is_expected.to have_many(:quiz_questions).dependent(:destroy) }
+    it { is_expected.to have_many(:user_answers).dependent(:destroy) }
   end
 
   describe "validations" do
