@@ -1,6 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe Topic, type: :model do
+  describe "associations" do
+    it { is_expected.to have_many(:topic_translations).dependent(:destroy) }
+    it { is_expected.to accept_nested_attributes_for(:topic_translations).allow_destroy(true) }
+    it { is_expected.to have_many(:questions) }
+    it { is_expected.to have_many(:quizzes) }
+  end
+
   describe "validations" do
     subject { create(:topic) } # Needed for uniqueness validation test
     

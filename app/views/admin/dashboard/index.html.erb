@@ -1,2 +1,16 @@
-<h1>Admin Dashboard</h1>
-<p>Welcome, <%= current_user.name %></p>
+<% content_for :page_title, t("admin.dashboard.title") %>
+
+<div class="grid grid-cols-3 gap-6 mb-8">
+  <div class="bg-white rounded-xl border border-gray-200 p-6">
+    <p class="text-sm text-gray-500"><%= t("admin.dashboard.total_questions") %></p>
+    <p class="text-3xl font-bold text-indigo-600"><%= @total_questions %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-gray-200 p-6">
+    <p class="text-sm text-gray-500"><%= t("admin.dashboard.total_topics") %></p>
+    <p class="text-3xl font-bold text-indigo-600"><%= @total_topics %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-gray-200 p-6">
+    <p class="text-sm text-gray-500"><%= t("admin.dashboard.total_students") %></p>
+    <p class="text-3xl font-bold text-indigo-600"><%= @total_students %></p>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<% content_for :page_title, t("admin.topic.new_title") %>
+
+<div class="max-w-3xl mx-auto">
+  <div class="mb-6 flex items-center gap-4">
+    <%= link_to t("admin.topic.form.cancel"), admin_topics_path, class: "text-gray-500 hover:text-gray-700" %>
+    <h2 class="text-2xl font-bold text-gray-900"><%= t("admin.topic.new_title") %></h2>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <%= render "form", topic: @topic %>
+  </div>
+</div>

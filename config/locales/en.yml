@@ -34,6 +34,14 @@ en:
     logout: "Logout"
     register: "Register"
   activerecord:
+    models:
+      topic: "Topic"
+    attributes:
+      topic:
+        slug: "Slug"
+        name: "Topic Name"
+        description: "Description"
+        status: "Status"
     errors:
       models:
         topic:
@@ -43,3 +51,58 @@ en:
   errors:
     messages:
       inclusion: "is not included in the list"
+      blank: "can't be blank"
+  admin:
+    access_denied: "You do not have permission to access this page."
+    topics:
+      created_success: "Topic created successfully."
+      updated_success: "Topic updated successfully."
+      deleted_success: "Topic deleted successfully."
+      cannot_delete_with_questions: "Cannot delete a topic that has questions."
+    dashboard:
+      title: "Dashboard"
+      total_questions: "Total Questions"
+      total_topics: "Total Topics"
+      total_students: "Total Students"
+    layout:
+      title: "RubyQuiz Admin"
+      menu:
+        dashboard: "Dashboard"
+        topics: "Topics"
+        questions: "Questions"
+      logout: "Logout"
+    topic:
+      index_title: "Manage Topics"
+      title: "Topics"
+      list_title: "Topic List"
+      new: "＋ Add Topic"
+      add_new: "＋ Add Topic"
+      edit_title: "Edit Topic: %{slug}"
+      new_title: "Add New Topic"
+      form:
+        errors:
+          header: "%{count} errors prohibited this topic from being saved:"
+        name_label: "Topic Name"
+        description_label: "Description"
+        active_label: "Active"
+        submit: "Submit"
+        slug: "Slug (unique key)"
+        slug_placeholder: "e.g., mathematics"
+        translation_title: "Topic Name by Language"
+        name_placeholder: "Topic Name (%{lang})"
+        save: "Save"
+        cancel: "Cancel"
+      table:
+        slug: "Slug"
+        name: "Topic Name"
+        questions_count: "Questions Count"
+        status: "Status"
+        status_active: "Active"
+        status_inactive: "Draft"
+        vi: "Vietnamese"
+        en: "English"
+        ja: "Japanese"
+        actions: "Actions"
+        edit: "Edit"
+        delete: "Delete"
+        confirm_delete: "Delete this topic?"

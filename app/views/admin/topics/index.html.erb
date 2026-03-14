@@ -1,0 +1,63 @@
+<% content_for :page_title, t("admin.topic.index_title") %>
+
+<div class="mb-6 flex justify-between items-center">
+  <h2 class="text-2xl font-bold"><%= t("admin.topic.index_title") %></h2>
+  <%= link_to t("admin.topic.new"), new_admin_topic_path, class: "bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700" %>
+</div>
+
+<div class="bg-white/80 backdrop-blur-md shadow-sm ring-1 ring-gray-900/5 sm:rounded-xl overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-100">
+    <thead class="bg-gray-50/50">
+      <tr>
+        <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6"><%= t("admin.topic.table.name") %></th>
+        <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"><%= t("admin.topic.table.questions_count") %></th>
+        <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"><%= t("admin.topic.table.status") %></th>
+        <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+          <span class="sr-only"><%= t("admin.topic.table.actions") %></span>
+        </th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100 bg-white">
+      <% @topics.each do |topic| %>
+        <tr class="hover:bg-indigo-50/30 transition-colors duration-200">
+          <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6"><%= topic.name %></td>
+          <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+            <div class="flex items-center gap-x-1.5">
+              <div class="flex-none rounded-full bg-indigo-500/20 p-1">
+                <div class="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
+              </div>
+              <%= topic.questions.count %>
+            </div>
+          </td>
+          <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+            <span class="inline-flex items-center gap-x-1.5 rounded-md px-2 py-1 text-xs font-medium <%= topic.status == 1 ? 'bg-green-50 text-green-700 ring-1 ring-inset ring-green-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/10' %>">
+              <% if topic.status == 1 %>
+                <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+              <% else %>
+                <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+              <% end %>
+              <%= topic.status == 1 ? t("admin.topic.table.status_active") : t("admin.topic.table.status_inactive") %>
+            </span>
+          </td>
+          <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+            <div class="flex justify-end gap-3">
+              <%= link_to edit_admin_topic_path(topic), class: "text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-1.5 rounded-md transition-colors", title: t("admin.topic.table.edit") do %>
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+              <% end %>
+              <%= link_to admin_topic_path(topic), data: { turbo_method: :delete, turbo_confirm: t("admin.topic.table.confirm_delete") }, class: "text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 p-1.5 rounded-md transition-colors", title: t("admin.topic.table.delete") do %>
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                </svg>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<div class="mt-4">
+  <%== pagy_nav(@pagy) %>
+</div>

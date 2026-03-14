@@ -65,7 +65,6 @@ end
 gem "devise"
 gem "pundit"
 gem "mobility"
-gem "pagy"
 gem "sidekiq"
 gem "redis"
 
@@ -76,3 +75,5 @@ group :development, :test do
   gem "shoulda-matchers"
   gem "rails-controller-testing"
 end
+
+gem "pagy", "~> 8.0"

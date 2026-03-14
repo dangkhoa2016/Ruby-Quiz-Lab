@@ -1,24 +1,39 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, path: "admin/auth", controllers: { sessions: "admin/sessions" }
+  devise_for :students, class_name: "User", path: "user/auth", controllers: { sessions: "user/sessions" }
   
   namespace :admin do
     root "dashboard#index"
+
+    resources :topics
+    resources :questions do
+      collection do
+        get  :import
+        post :import
+      end
+      member do
+        patch :toggle_active
+      end
+    end
+    resources :users, only: [:index, :show]
+    resources :reports,  only: [:index] do
+      collection do
+        get :export
+      end
+    end
   end
 
   namespace :user do
     root "dashboard#index"
+    resources :quizzes, only: [:new, :create, :show] do
+      member do
+        post :submit
+        get  :result
+      end
+    end
+    resource :history, only: [:show]
   end
 
   root "home#index"
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

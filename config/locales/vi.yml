@@ -1,3 +1,32 @@
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
+#
+#     en:
+#       "yes": yup
+#       enabled: "ON"
+
 vi:
   app_name: "RubyQuizLab"
   nav:
@@ -5,6 +34,14 @@ vi:
     logout: "Đăng xuất"
     register: "Đăng ký"
   activerecord:
+    models:
+      topic: "Chủ đề"
+    attributes:
+      topic:
+        slug: "Slug"
+        name: "Tên chủ đề"
+        description: "Mô tả"
+        status: "Trạng thái"
     errors:
       models:
         topic:
@@ -14,3 +51,58 @@ vi:
   errors:
     messages:
       inclusion: "không hợp lệ (không có trong danh sách)"
+      blank: "không được để trống"
+  admin:
+    access_denied: "Bạn không có quyền truy cập trang này."
+    topics:
+      created_success: "Tạo chủ đề thành công."
+      updated_success: "Cập nhật chủ đề thành công."
+      deleted_success: "Đã xóa chủ đề."
+      cannot_delete_with_questions: "Không thể xóa chủ đề đang có câu hỏi."
+    dashboard:
+      title: "Bảng điều khiển"
+      total_questions: "Tổng số câu hỏi"
+      total_topics: "Tổng số chủ đề"
+      total_students: "Tổng số học viên"
+    layout:
+      title: "Quản trị RubyQuiz"
+      menu:
+        dashboard: "Bảng điều khiển"
+        topics: "Chủ đề"
+        questions: "Câu hỏi"
+      logout: "Đăng xuất"
+    topic:
+      index_title: "Quản lý chủ đề"
+      title: "Chủ đề"
+      list_title: "Danh sách chủ đề"
+      new: "＋ Thêm chủ đề"
+      add_new: "＋ Thêm chủ đề"
+      edit_title: "Sửa chủ đề: %{slug}"
+      new_title: "Thêm chủ đề mới"
+      form:
+        errors:
+          header: "Có %{count} lỗi ngăn chủ đề này được lưu:"
+        name_label: "Tên chủ đề"
+        description_label: "Mô tả"
+        active_label: "Kích hoạt"
+        submit: "Lưu thay đổi"
+        slug: "Slug (khoá duy nhất)"
+        slug_placeholder: "vi-du: mathematics"
+        translation_title: "Tên chủ đề theo ngôn ngữ"
+        name_placeholder: "Tên chủ đề (%{lang})"
+        save: "Lưu"
+        cancel: "Huỷ"
+      table:
+        slug: "Slug"
+        name: "Tên chủ đề"
+        questions_count: "Số câu hỏi"
+        status: "Trạng thái"
+        status_active: "Hoạt động"
+        status_inactive: "Bản nháp"
+        vi: "Tiếng Việt"
+        en: "English"
+        ja: "日本語"
+        actions: "Thao tác"
+        edit: "Sửa"
+        delete: "Xóa"
+        confirm_delete: "Xóa chủ đề này?"

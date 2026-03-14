@@ -5,12 +5,38 @@
         page_title: content_for(:title) || "Ruby Quiz Lab",
         head_content: content_for(:head) %>
   </head>
+  <body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    <div class="min-h-screen flex">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-indigo-800 text-white min-h-screen">
+        <div class="p-6">
+          <h1 class="text-2xl font-bold"><%= t("admin.layout.title") %></h1>
+        </div>
+        <nav class="mt-6">
+          <%= link_to t("admin.layout.menu.dashboard"), admin_root_path, class: "block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-700 hover:text-white" %>
+          <%= link_to t("admin.layout.menu.topics"), admin_topics_path, class: "block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-700 hover:text-white" %>
+          <%= link_to t("admin.layout.menu.questions"), '#', class: "block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-700 hover:text-white" %>
+        </nav>
+      </aside>
+      
+      <!-- Main Content -->
+      <div class="flex-1 flex flex-col">
+        <header class="bg-white shadow">
+          <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between">
+            <h1 class="text-xl font-bold text-gray-900"><%= yield(:page_title) %></h1>
+            <div>
+              <%= current_user&.email %> |
+              <%= link_to t("admin.layout.logout"), destroy_user_session_path, data: { turbo_method: :delete }, class: "text-indigo-600 hover:underline" %>
+            </div>
+          </div>
+        </header>
 
-  <body>
-    <%= render "layouts/flash_messages" %>
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-6">
+          <%= render "layouts/flash_messages" %>
 
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+          <%= yield %>
+        </main>
+      </div>
+    </div>
   </body>
 </html>

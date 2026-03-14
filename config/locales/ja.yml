@@ -1,3 +1,32 @@
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
+#
+#     en:
+#       "yes": yup
+#       enabled: "ON"
+
 ja:
   app_name: "RubyQuizLab"
   nav:
@@ -5,6 +34,14 @@ ja:
     logout: "ログアウト"
     register: "登録"
   activerecord:
+    models:
+      topic: "トピック"
+    attributes:
+      topic:
+        slug: "スラグ"
+        name: "トピック名"
+        description: "説明"
+        status: "ステータス"
     errors:
       models:
         topic:
@@ -14,3 +51,58 @@ ja:
   errors:
     messages:
       inclusion: "リストに含まれていません"
+      blank: "を入力してください"
+  admin:
+    access_denied: "このページにアクセスする権限がありません。"
+    topics:
+      created_success: "トピックが正常に作成されました。"
+      updated_success: "トピックが正常に更新されました。"
+      deleted_success: "トピックが削除されました。"
+      cannot_delete_with_questions: "質問があるトピックは削除できません。"
+    dashboard:
+      title: "ダッシュボード"
+      total_questions: "質問の総数"
+      total_topics: "トピックの総数"
+      total_students: "学生の総数"
+    layout:
+      title: "RubyQuiz 管理"
+      menu:
+        dashboard: "ダッシュボード"
+        topics: "トピック"
+        questions: "質問"
+      logout: "ログアウト"
+    topic:
+      index_title: "トピック管理"
+      title: "トピック"
+      list_title: "トピックリスト"
+      new: "＋ トピックを追加"
+      add_new: "＋ トピックを追加"
+      edit_title: "トピックの編集: %{slug}"
+      new_title: "新しいトピックを追加"
+      form:
+        errors:
+          header: "%{count}つのエラーによりこのトピックを保存できませんでした:"
+        name_label: "トピック名"
+        description_label: "説明"
+        active_label: "有効"
+        submit: "保存"
+        slug: "スラグ (一意のキー)"
+        slug_placeholder: "例：mathematics"
+        translation_title: "言語別のトピック名"
+        name_placeholder: "トピック名 (%{lang})"
+        save: "保存"
+        cancel: "キャンセル"
+      table:
+        slug: "スラグ"
+        name: "トピック名"
+        questions_count: "質問数"
+        status: "ステータス"
+        status_active: "有効"
+        status_inactive: "下書き"
+        vi: "ベトナム語"
+        en: "英語"
+        ja: "日本語"
+        actions: "操作"
+        edit: "編集"
+        delete: "削除"
+        confirm_delete: "このトピックを削除しますか？"

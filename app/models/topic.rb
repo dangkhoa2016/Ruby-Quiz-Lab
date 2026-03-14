@@ -1,6 +1,9 @@
 class Topic < ApplicationRecord
   extend Mobility
 
+  has_many :topic_translations, dependent: :destroy
+  accepts_nested_attributes_for :topic_translations, allow_destroy: true
+
   has_many :questions
   has_many :quizzes
 
