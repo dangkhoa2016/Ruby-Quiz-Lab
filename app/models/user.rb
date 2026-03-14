@@ -4,6 +4,7 @@ class User < ApplicationRecord
 
   enum :role, { admin: 0, content_editor: 1, student: 2 }
   enum :status, { active: 0, inactive: 1, banned: 2 }
+  has_many :quizzes
 
   validates :name, presence: true
   validates :preferred_locale, inclusion: { in: %w[vi en ja] }, allow_nil: true

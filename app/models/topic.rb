@@ -2,7 +2,7 @@ class Topic < ApplicationRecord
   extend Mobility
 
   has_many :questions
-  # has_many :quizzes # TODO: Wait for Phase 2.4
+  has_many :quizzes
 
   translates :name
 

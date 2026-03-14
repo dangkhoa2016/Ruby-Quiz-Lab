@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_13_223620) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_011252) do
   create_table "answer_translations", force: :cascade do |t|
     t.integer "answer_id", null: false
     t.datetime "created_at", null: false
@@ -49,6 +49,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_223620) do
     t.datetime "updated_at", null: false
     t.index ["created_by_user_id"], name: "index_questions_on_created_by_user_id"
     t.index ["topic_id"], name: "index_questions_on_topic_id"
+  end
+
+  create_table "quizzes", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "level"
+    t.string "locale", default: "vi", null: false
+    t.integer "num_questions", null: false
+    t.integer "score", default: 0
+    t.datetime "started_at", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "submitted_at"
+    t.integer "time_limit_seconds"
+    t.integer "topic_id"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["status"], name: "index_quizzes_on_status"
+    t.index ["topic_id"], name: "index_quizzes_on_topic_id"
+    t.index ["user_id"], name: "index_quizzes_on_user_id"
   end
 
   create_table "topic_translations", force: :cascade do |t|
@@ -90,5 +108,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_223620) do
   add_foreign_key "question_translations", "questions"
   add_foreign_key "questions", "topics"
   add_foreign_key "questions", "users", column: "created_by_user_id"
+  add_foreign_key "quizzes", "topics"
+  add_foreign_key "quizzes", "users"
   add_foreign_key "topic_translations", "topics"
 end

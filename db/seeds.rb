@@ -1,6 +1,7 @@
 puts "==== STARTING DATABASE SEED ===="
 
 puts "Cleaning up database..."
+Quiz.destroy_all
 Answer.destroy_all
 Question.destroy_all
 Topic.destroy_all
