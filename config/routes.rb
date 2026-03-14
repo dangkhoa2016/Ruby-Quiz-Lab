@@ -12,7 +12,7 @@ Rails.application.routes.draw do
         post :import
       end
       member do
-        patch :toggle_active
+        patch :update_status
       end
     end
     resources :users, only: [:index, :show]

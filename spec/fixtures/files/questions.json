@@ -1,0 +1,33 @@
+[
+  {
+    "topic_slug": "ruby",
+    "level": "easy",
+    "text": {
+      "en": "What is Ruby?",
+      "vi": "Ruby là gì?",
+      "ja": "Rubyとは何ですか？"
+    },
+    "answers": [
+      {
+        "text": { "en": "A programming language", "vi": "Là ngôn ngữ lập trình", "ja": "プログラミング言語" },
+        "correct": true
+      },
+      {
+        "text": { "en": "A stone", "vi": "Là một loại đá", "ja": "石" },
+        "correct": false
+      }
+    ]
+  },
+  {
+    "topic_slug": "ruby",
+    "level": "medium",
+    "text": {
+      "en": "What is attr_accessor?",
+      "vi": "attr_accessor là gì?"
+    },
+    "answers": [
+      { "text": { "en": "Creates getter and setter", "vi": "Tạo getter và setter" }, "correct": true },
+      { "text": { "en": "Creates only getter", "vi": "Chỉ tạo getter" }, "correct": false }
+    ]
+  }
+]

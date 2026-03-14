@@ -47,7 +47,7 @@ RSpec.describe Admin::DashboardController, type: :controller do
       end
 
       it "sets an alert flash message" do
-        expect(flash[:alert]).to eq("You are not authorized to access this area.")
+        expect(flash[:alert]).to eq(I18n.t("admin.access_denied"))
       end
     end
 

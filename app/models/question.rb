@@ -13,4 +13,8 @@ class Question < ApplicationRecord
 
   # RSpec validations require
   validates :text, presence: true
+
+  def text_for(locale)
+    Mobility.with_locale(locale) { text }
+  end
 end

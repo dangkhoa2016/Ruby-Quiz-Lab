@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_14_014152) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_081711) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -41,6 +41,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_014152) do
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "question_pools", force: :cascade do |t|
+    t.integer "level"
+    t.json "question_ids"
+    t.integer "topic_id", null: false
+    t.index ["topic_id"], name: "index_question_pools_on_topic_id"
   end
 
   create_table "question_translations", force: :cascade do |t|
@@ -156,6 +163,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_014152) do
   add_foreign_key "activity_logs", "users", column: "admin_id"
   add_foreign_key "answer_translations", "answers"
   add_foreign_key "answers", "questions"
+  add_foreign_key "question_pools", "topics"
   add_foreign_key "question_translations", "questions"
   add_foreign_key "questions", "topics"
   add_foreign_key "questions", "users", column: "created_by_user_id"

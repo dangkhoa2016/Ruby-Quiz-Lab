@@ -1,0 +1,105 @@
+require 'rails_helper'
+
+RSpec.describe Admin::QuestionsController, type: :controller do
+  ActiveJob::Base.queue_adapter = :test
+  let(:admin) { User.create!(name: 'Admin User', email: "admin_#{SecureRandom.hex(4)}@example.com", password: 'password', role: 'admin') }
+  let(:topic) { Topic.create!(slug: "ruby_#{SecureRandom.hex(4)}") }
+  let(:question) { Question.create!(topic: topic, created_by_user: admin, level: 'easy', text: 'Sample text', text_en: 'Sample text EN') }
+
+  before do
+    sign_in admin
+    allow(QuestionPool).to receive(:refresh_for!)
+  end
+
+  describe 'GET #index' do
+    it 'returns successful response' do
+      get :index
+      expect(response).to be_successful
+    end
+  end
+
+  describe 'PATCH #update_status' do
+    it 'updates status and redirects' do
+      patch :update_status, params: { id: question.id, status: 'published' }
+      expect(question.reload.status).to eq('published')
+      expect(response).to be_redirect
+    end
+
+    it 'does not update status with invalid value' do
+      patch :update_status, params: { id: question.id, status: 'invalid_status' }
+      expect(question.reload.status).to eq('draft') # Default or whatever it was
+      expect(flash[:alert]).to be_present
+    end
+  end
+
+  describe 'POST #create' do
+    context 'with valid parameters' do
+      it 'creates a new Question and returns redirect' do
+        expect {
+          post :create, params: { question: { topic_id: topic.id, level: 'easy', text_en: 'New', text_vi: 'New content' } }
+        }.to change(Question, :count).by(1)
+        expect(response).to redirect_to(admin_questions_path)
+      end
+    end
+
+    context 'with invalid parameters' do
+      it 'renders new template and returns unprocessable_entity' do
+        expect {
+          post :create, params: { question: { level: 'easy' } } # Missing topic_id & text
+        }.to change(Question, :count).by(0)
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+  end
+
+  describe 'PATCH #update' do
+    context 'with valid params' do
+      it 'updates question and redirects' do
+        patch :update, params: { id: question.id, question: { level: 'medium' } }
+        expect(question.reload.level).to eq('medium')
+        expect(response).to redirect_to(admin_questions_path)
+      end
+    end
+
+    context 'with invalid params' do
+      it 'does not update and returns unprocessable_entity' do
+        patch :update, params: { id: question.id, question: { topic_id: nil, text_en: '', text_vi: '', text_ja: '' } }
+        expect(question.reload.topic_id).not_to be_nil
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+  end
+
+  describe 'DELETE #destroy' do
+    it 'destroys the requested question' do
+      question_to_delete = Question.create!(topic: topic, created_by_user: admin, level: 'easy', text: 'To delete', text_en: 'Del')
+      expect {
+        delete :destroy, params: { id: question_to_delete.id }
+      }.to change(Question, :count).by(-1)
+      expect(response).to redirect_to(admin_questions_path)
+    end
+  end
+
+  describe 'POST #import' do
+    let(:file) { fixture_file_upload('spec/fixtures/files/questions.csv', 'text/csv') }
+
+    before do
+      # Need a dummy file to upload
+      FileUtils.mkdir_p Rails.root.join('spec/fixtures/files')
+      File.write Rails.root.join('spec/fixtures/files/questions.csv'), 'topic_slug,level\nruby,easy'
+    end
+
+    it 'enqueues ImportQuestionsJob and redirects' do
+      expect {
+        post :import, params: { file: file }
+      }.to have_enqueued_job(ImportQuestionsJob)
+      expect(response).to redirect_to(admin_questions_path)
+    end
+    
+    it 'redirects back with alert if file missing' do
+      post :import
+      expect(response).to redirect_to(import_admin_questions_path)
+      expect(flash[:alert]).to be_present
+    end
+  end
+end
