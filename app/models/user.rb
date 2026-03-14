@@ -6,6 +6,8 @@ class User < ApplicationRecord
   enum :status, { active: 0, inactive: 1, banned: 2 }
   has_many :quizzes
   has_many :user_answers
+  has_many :activity_logs, dependent: :destroy
+  has_one  :user_stat, dependent: :destroy
 
   validates :name, presence: true
   validates :preferred_locale, inclusion: { in: %w[vi en ja] }, allow_nil: true
