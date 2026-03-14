@@ -66,13 +66,20 @@ en:
       total_students: "Total Students"
     layout:
       title: "RubyQuiz Admin"
+      records_count: "Records: %{count}"
       menu:
         dashboard: "Dashboard"
         topics: "Topics"
         questions: "Questions"
+      actions:
+        list: "List"
+        new: "Create"
+        edit: "Edit"
+        import: "Import"
       logout: "Logout"
     topic:
       index_title: "Manage Topics"
+      topics_count: "Topics (%{count})"
       title: "Topics"
       list_title: "Topic List"
       new: "＋ Add Topic"

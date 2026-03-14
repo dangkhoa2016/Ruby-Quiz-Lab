@@ -1,2 +1,6 @@
 <% content_for :page_title, t("admin.question.form.new_title") %>
+<%= render "admin/shared/section_header",
+		   title: t("admin.question.form.new_title"),
+		   back_path: admin_questions_path,
+		   back_label: t("admin.question.form.cancel") %>
 <%= render "form", question: @question %>

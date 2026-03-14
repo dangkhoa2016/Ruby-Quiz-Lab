@@ -1,9 +1,10 @@
 <% content_for :page_title, t("admin.topic.index_title") %>
 
-<div class="mb-6 flex justify-between items-center">
-  <h2 class="text-2xl font-bold"><%= t("admin.topic.index_title") %></h2>
-  <%= link_to t("admin.topic.new"), new_admin_topic_path, class: "bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700" %>
-</div>
+<%= render "admin/shared/section_header",
+           title: t("admin.topic.index_title"),
+           subtitle: t("admin.layout.records_count", count: @pagy.count) do %>
+  <%= link_to t("admin.topic.new"), new_admin_topic_path, class: "inline-flex items-center justify-center bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm" %>
+<% end %>
 
 <div class="bg-transparent md:bg-white/90 md:backdrop-blur-md md:shadow-sm md:ring-1 md:ring-gray-900/5 sm:rounded-xl overflow-visible md:overflow-hidden">
   <div class="hidden md:grid grid-cols-[minmax(0,1.7fr)_140px_140px_108px] bg-gray-50/70 border-b border-gray-100">

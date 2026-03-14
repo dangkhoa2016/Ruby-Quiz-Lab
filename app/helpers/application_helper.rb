@@ -1,6 +1,63 @@
 module ApplicationHelper
   include Pagy::Frontend
 
+  def admin_action_key
+    case action_name
+    when "index"
+      "list"
+    when "new", "create"
+      "new"
+    when "edit", "update"
+      "edit"
+    else
+      action_name
+    end
+  end
+
+  def admin_action_label
+    t("admin.layout.actions.#{admin_action_key}", default: action_name.humanize)
+  end
+
+  def admin_section_label
+    t("admin.layout.menu.#{controller_name}", default: controller_name.humanize)
+  end
+
+  def admin_index_path_for_controller
+    helper_name = "admin_#{controller_name}_path"
+    return unless respond_to?(helper_name)
+
+    public_send(helper_name)
+  rescue ArgumentError
+    nil
+  end
+
+  def admin_page_heading
+    if controller_name == "dashboard" && action_name == "index"
+      t("admin.layout.menu.dashboard")
+    else
+      "#{admin_section_label} - #{admin_action_label}"
+    end
+  end
+
+  def admin_current_heading
+    content_for?(:page_heading) ? content_for(:page_heading) : admin_page_heading
+  end
+
+  def admin_browser_title
+    "#{admin_current_heading} | #{t("admin.layout.title")}"
+  end
+
+  def admin_breadcrumbs
+    dashboard_label = t("admin.layout.menu.dashboard")
+    return [{ label: dashboard_label, path: nil }] if controller_name == "dashboard" && action_name == "index"
+
+    crumbs = [{ label: dashboard_label, path: admin_root_path }]
+    section_path = admin_index_path_for_controller
+    crumbs << { label: admin_section_label, path: section_path }
+    crumbs << { label: admin_action_label, path: nil }
+    crumbs
+  end
+
   def pagy_nav(pagy, id: nil, aria_label: nil, **vars)
     id = %( id="#{id}") if id
     a  = pagy_anchor(pagy)

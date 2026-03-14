@@ -66,13 +66,20 @@ vi:
       total_students: "Tổng số học viên"
     layout:
       title: "Quản trị RubyQuiz"
+      records_count: "Số bản ghi: %{count}"
       menu:
         dashboard: "Bảng điều khiển"
         topics: "Chủ đề"
         questions: "Câu hỏi"
+      actions:
+        list: "Danh sách"
+        new: "Thêm mới"
+        edit: "Chỉnh sửa"
+        import: "Import"
       logout: "Đăng xuất"
     topic:
       index_title: "Quản lý chủ đề"
+      topics_count: "Chủ đề (%{count})"
       title: "Chủ đề"
       list_title: "Danh sách chủ đề"
       new: "＋ Thêm chủ đề"

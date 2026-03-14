@@ -1,0 +1,24 @@
+<% show_back = local_assigns[:back_path].present? %>
+<% back_text = local_assigns[:back_label].presence || t("admin.topic.form.cancel", default: "Back") %>
+
+<section class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+  <div class="min-w-0">
+    <% if show_back %>
+      <div class="mb-2">
+        <%= link_to back_text, back_path, class: "inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors" %>
+      </div>
+    <% end %>
+
+    <h2 class="text-2xl font-bold text-gray-900"><%= admin_current_heading %></h2>
+
+    <% if local_assigns[:subtitle].present? %>
+      <p class="mt-1 text-sm text-gray-500"><%= subtitle %></p>
+    <% end %>
+  </div>
+
+  <% if block_given? %>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <%= yield %>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,18 @@
+<% if breadcrumbs.present? %>
+  <nav aria-label="Breadcrumb" class="hidden sm:block mb-0.5">
+    <ol class="flex items-center gap-2 text-xs text-gray-500">
+      <% breadcrumbs.each_with_index do |crumb, index| %>
+        <li class="truncate">
+          <% if crumb[:path].present? && index < breadcrumbs.length - 1 %>
+            <%= link_to crumb[:label], crumb[:path], class: "hover:text-indigo-600 transition-colors" %>
+          <% else %>
+            <span class="<%= index == breadcrumbs.length - 1 ? 'font-semibold text-gray-700' : '' %>"><%= crumb[:label] %></span>
+          <% end %>
+        </li>
+        <% if index < breadcrumbs.length - 1 %>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+        <% end %>
+      <% end %>
+    </ol>
+  </nav>
+<% end %>

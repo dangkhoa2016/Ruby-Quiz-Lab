@@ -66,13 +66,20 @@ ja:
       total_students: "学生の総数"
     layout:
       title: "RubyQuiz 管理"
+      records_count: "レコード数: %{count}"
       menu:
         dashboard: "ダッシュボード"
         topics: "トピック"
         questions: "質問"
+      actions:
+        list: "一覧"
+        new: "新規作成"
+        edit: "編集"
+        import: "インポート"
       logout: "ログアウト"
     topic:
       index_title: "トピック管理"
+      topics_count: "トピック (%{count})"
       title: "トピック"
       list_title: "トピックリスト"
       new: "＋ トピックを追加"
