@@ -1,0 +1,34 @@
+<div class="relative inline-block language-selector-container">
+  <button onclick="toggleLangSelector(this)" type="button" class="<%= local_assigns[:button_class] || 'flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 shadow-md hover:shadow-lg transform transition-all hover:-translate-y-0.5 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:focus:ring-indigo-400/20' %>">
+    <span class="text-sm font-semibold leading-none"><%= locale_flag(I18n.locale) %></span>
+  </button>
+  <div class="<%= local_assigns[:menu_class] || 'absolute bottom-full left-0 mb-2' %> w-40 origin-bottom-left bg-white dark:bg-gray-800 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none invisible opacity-0 scale-95 transition-all duration-150 z-[100] pb-1 pt-1">
+    <% I18n.available_locales.each do |loc| %>
+      <%= link_to url_for(request.query_parameters.merge(locale: loc)), class: "flex items-center px-4 py-2 text-sm #{I18n.locale == loc ? 'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'} transition-colors" do %>
+        <span class="mr-2 text-base"><%= locale_flag(loc) %></span> <%= locale_display_name(loc) %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  function toggleLangSelector(btn) {
+    const menu = btn.nextElementSibling;
+    if (menu.classList.contains('opacity-0')) {
+      menu.classList.remove('invisible', 'opacity-0', 'scale-95');
+      menu.classList.add('opacity-100', 'scale-100');
+    } else {
+      menu.classList.add('invisible', 'opacity-0', 'scale-95');
+      menu.classList.remove('opacity-100', 'scale-100');
+    }
+  }
+  
+  document.addEventListener('click', function(event) {
+    if (!event.target.closest('.language-selector-container')) {
+      document.querySelectorAll('.language-selector-container > div:last-child').forEach(menu => {
+        menu.classList.add('invisible', 'opacity-0', 'scale-95');
+        menu.classList.remove('opacity-100', 'scale-100');
+      });
+    }
+  });
+</script>

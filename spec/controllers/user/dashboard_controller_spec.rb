@@ -18,8 +18,8 @@ RSpec.describe User::DashboardController, type: :controller do
         expect(response).to render_template(:index)
       end
 
-      it "uses user layout" do
-        expect(response).to render_template(layout: "user")
+      it "uses application layout" do
+        expect(response).to render_template(layout: "application")
       end
     end
 
