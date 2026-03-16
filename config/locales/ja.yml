@@ -1,182 +1,155 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
+---
 ja:
-  app_name: "RubyQuizLab"
+  app_name: RubyQuizLab
   nav:
-    login: "ログイン"
-    logout: "ログアウト"
-    register: "登録"
+    login: ログイン
+    logout: ログアウト
+    register: 登録
   activerecord:
     models:
-      topic: "トピック"
+      topic: トピック
     attributes:
       topic:
-        slug: "スラグ"
-        name: "トピック名"
-        description: "説明"
-        status: "ステータス"
+        slug: スラグ
+        name: トピック名
+        description: 説明
+        status: ステータス
     errors:
       models:
         topic:
           attributes:
             slug:
-              invalid_slug_format: "小文字、数字、アンダースコアのみ使用可能です"
+              invalid_slug_format: 小文字、数字、アンダースコアのみ使用可能です
   errors:
     messages:
-      inclusion: "リストに含まれていません"
-      blank: "を入力してください"
+      inclusion: リストに含まれていません
+      blank: を入力してください
   admin:
-    access_denied: "このページにアクセスする権限がありません。"
+    access_denied: このページにアクセスする権限がありません。
     topics:
-      created_success: "トピックが正常に作成されました。"
-      updated_success: "トピックが正常に更新されました。"
-      deleted_success: "トピックが削除されました。"
-      cannot_delete_with_questions: "質問があるトピックは削除できません。"
+      created_success: トピックが正常に作成されました。
+      updated_success: トピックが正常に更新されました。
+      deleted_success: トピックが削除されました。
+      cannot_delete_with_questions: 質問があるトピックは削除できません。
     dashboard:
-      title: "ダッシュボード"
-      total_questions: "質問の総数"
-      total_topics: "トピックの総数"
-      total_students: "学生の総数"
+      title: ダッシュボード
+      total_questions: 質問の総数
+      total_topics: トピックの総数
+      total_students: 学生の総数
     layout:
-      title: "RubyQuiz 管理"
-      records_count: "レコード数: %{count}"
+      title: RubyQuiz 管理
+      records_count: 'レコード数: %{count}'
       menu:
-        dashboard: "ダッシュボード"
-        topics: "トピック"
-        questions: "質問"
+        dashboard: ダッシュボード
+        topics: トピック
+        questions: 質問
       actions:
-        list: "一覧"
-        new: "新規作成"
-        edit: "編集"
-        import: "インポート"
-      logout: "ログアウト"
+        list: 一覧
+        new: 新規作成
+        edit: 編集
+        import: インポート
+      logout: ログアウト
     topic:
-      index_title: "トピック管理"
-      topics_count: "トピック (%{count})"
-      title: "トピック"
-      list_title: "トピックリスト"
+      index_title: トピック管理
+      topics_count: トピック (%{count})
+      title: トピック
+      list_title: トピックリスト
       new: "＋ トピックを追加"
       add_new: "＋ トピックを追加"
-      edit_title: "トピックの編集: %{slug}"
-      new_title: "新しいトピックを追加"
+      edit_title: 'トピックの編集: %{slug}'
+      new_title: 新しいトピックを追加
       form:
         errors:
           header: "%{count}つのエラーによりこのトピックを保存できませんでした:"
-        name_label: "トピック名"
-        description_label: "説明"
-        active_label: "有効"
-        submit: "保存"
-        slug: "スラグ (一意のキー)"
-        slug_placeholder: "例：mathematics"
-        translation_title: "言語別のトピック名"
-        name_placeholder: "トピック名 (%{lang})"
-        save: "保存"
-        cancel: "キャンセル"
+        name_label: トピック名
+        description_label: 説明
+        active_label: 有効
+        submit: 保存
+        slug: スラグ (一意のキー)
+        slug_placeholder: 例：mathematics
+        translation_title: 言語別のトピック名
+        name_placeholder: トピック名 (%{lang})
+        save: 保存
+        cancel: キャンセル
       table:
-        slug: "スラグ"
-        name: "トピック名"
-        questions_count: "質問数"
-        status: "ステータス"
-        status_active: "有効"
-        status_inactive: "下書き"
-        vi: "ベトナム語"
-        en: "英語"
-        ja: "日本語"
-        actions: "操作"
-        edit: "編集"
-        delete: "削除"
-        confirm_delete: "このトピックを削除しますか？"
+        slug: スラグ
+        name: トピック名
+        questions_count: 質問数
+        status: ステータス
+        status_active: 有効
+        status_inactive: 下書き
+        vi: ベトナム語
+        en: 英語
+        ja: 日本語
+        actions: 操作
+        edit: 編集
+        delete: 削除
+        confirm_delete: このトピックを削除しますか？
     question:
-      index_title: "問題バンク"
-      questions_count: "問題 (%{count})"
+      index_title: 問題バンク
+      questions_count: 問題 (%{count})
       add_new: "＋ 問題を追加"
-      import: "CSV/JSON をインポート"
+      import: CSV/JSON をインポート
       filter:
-        topic: "トピック"
-        all_topics: "すべてのトピック"
-        level: "難易度 (レベル)"
-        all_levels: "すべて"
-        easy: "簡単"
-        medium: "普通"
-        hard: "難しい"
-        status: "ステータス"
-        all_status: "すべて"
-        draft: "下書き"
-        published: "公開中"
-        archived: "アーカイブ"
-        submit: "フィルター"
+        topic: トピック
+        all_topics: すべてのトピック
+        level: 難易度 (レベル)
+        all_levels: すべて
+        easy: 簡単
+        medium: 普通
+        hard: 難しい
+        status: ステータス
+        all_status: すべて
+        draft: 下書き
+        published: 公開中
+        archived: アーカイブ
+        submit: フィルター
       table:
-        question_vi: "問題 (vi)"
-        topic: "トピック"
-        level: "難易度"
-        status: "ステータス"
-        actions: "操作"
-        edit: "編集"
-        delete: "削除"
-        confirm_delete: "この問題を削除しますか？"
-        change_to_draft: "下書きに変更"
-        change_to_publish: "公開する"
-        change_to_archive: "アーカイブする"
-        update_status: "ステータス更新 ▾"
+        question_vi: 問題 (vi)
+        topic: トピック
+        level: 難易度
+        status: ステータス
+        actions: 操作
+        edit: 編集
+        delete: 削除
+        confirm_delete: この問題を削除しますか？
+        change_to_draft: 下書きに変更
+        change_to_publish: 公開する
+        change_to_archive: アーカイブする
+        update_status: ステータス更新 ▾
+        no_questions: 質問はありません
       form:
-        new_title: "新しい問題を追加"
-        edit_title: "問題の編集"
-        configuration_title: "設定"
+        new_title: 新しい問題を追加
+        edit_title: 問題の編集
+        configuration_title: 設定
         errors:
           header: "%{count}つのエラーによりこの問題の保存がブロックされました:"
-        topic_label: "トピック"
-        no_topic: "トピックなし"
-        level_label: "難易度 (レベル)"
-        status_label: "ステータス"
-        question_text_label: "問題文"
+        topic_label: トピック
+        no_topic: トピックなし
+        level_label: 難易度 (レベル)
+        status_label: ステータス
+        question_text_label: 問題文
         question_placeholder: "%{lang} での問題文"
-        answers_label: "回答 (正解を1つ選択)"
-        answer_number: "回答 %{num}"
-        mark_as_correct: "正解としてマーク"
-        answer_placeholder: "回答 %{num} (%{lang})"
-        save: "問題を保存"
-        cancel: "キャンセル"
+        answers_label: 回答 (正解を1つ選択)
+        answer_number: 回答 %{num}
+        mark_as_correct: 正解としてマーク
+        answer_placeholder: 回答 %{num} (%{lang})
+        save: 問題を保存
+        cancel: キャンセル
+        correct: 正解
       messages:
-        created_success: "問題を正常に作成しました。"
-        updated_success: "問題を正常に更新しました。"
-        deleted_success: "問題を削除しました。"
-        status_changed: "問題のステータスを %{status} に変更しました。"
-        import_started: "インポート中... 数秒後に再度確認してください。"
-        file_missing: "ファイルを選択してください。"
+        created_success: 問題を正常に作成しました。
+        updated_success: 問題を正常に更新しました。
+        deleted_success: 問題を削除しました。
+        status_changed: 問題のステータスを %{status} に変更しました。
+        import_started: インポート中... 数秒後に再度確認してください。
+        file_missing: ファイルを選択してください。
         format_invalid: ".csv または .json ファイルのみサポートされています"
-        status_invalid: "無効なステータスです。"
-        status_invalid: "無効なステータスです。"
-        status_invalid: "無効なステータスです。"
-        archive: "アーカイブする"
-        archive: "アーカイブする"
-        archive: "アーカイブする"
-        update_status: "ステータス更新 ▾"
-        update_status: "ステータス更新 ▾"
-        update_status: "ステータス更新 ▾"
+        status_invalid: 無効なステータスです。
+        archive: アーカイブする
+        update_status: ステータス更新 ▾
+      import_files:
+        upload_title: CSVまたはJSONファイルをアップロード
+        select_file: ファイルを選択
+        csv_format: CSVフォーマット例
+        json_format: JSONフォーマット例

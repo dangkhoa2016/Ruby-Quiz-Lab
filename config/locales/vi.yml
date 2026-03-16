@@ -1,176 +1,155 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
+---
 vi:
-  app_name: "RubyQuizLab"
+  app_name: RubyQuizLab
   nav:
-    login: "Đăng nhập"
-    logout: "Đăng xuất"
-    register: "Đăng ký"
+    login: Đăng nhập
+    logout: Đăng xuất
+    register: Đăng ký
   activerecord:
     models:
-      topic: "Chủ đề"
+      topic: Chủ đề
     attributes:
       topic:
-        slug: "Slug"
-        name: "Tên chủ đề"
-        description: "Mô tả"
-        status: "Trạng thái"
+        slug: Slug
+        name: Tên chủ đề
+        description: Mô tả
+        status: Trạng thái
     errors:
       models:
         topic:
           attributes:
             slug:
-              invalid_slug_format: "chỉ dùng chữ thường, số, gạch dưới"
+              invalid_slug_format: chỉ dùng chữ thường, số, gạch dưới
   errors:
     messages:
-      inclusion: "không hợp lệ (không có trong danh sách)"
-      blank: "không được để trống"
+      inclusion: không hợp lệ (không có trong danh sách)
+      blank: không được để trống
   admin:
-    access_denied: "Bạn không có quyền truy cập trang này."
+    access_denied: Bạn không có quyền truy cập trang này.
     topics:
-      created_success: "Tạo chủ đề thành công."
-      updated_success: "Cập nhật chủ đề thành công."
-      deleted_success: "Đã xóa chủ đề."
-      cannot_delete_with_questions: "Không thể xóa chủ đề đang có câu hỏi."
+      created_success: Tạo chủ đề thành công.
+      updated_success: Cập nhật chủ đề thành công.
+      deleted_success: Đã xóa chủ đề.
+      cannot_delete_with_questions: Không thể xóa chủ đề đang có câu hỏi.
     dashboard:
-      title: "Bảng điều khiển"
-      total_questions: "Tổng số câu hỏi"
-      total_topics: "Tổng số chủ đề"
-      total_students: "Tổng số học viên"
+      title: Bảng điều khiển
+      total_questions: Tổng số câu hỏi
+      total_topics: Tổng số chủ đề
+      total_students: Tổng số học viên
     layout:
-      title: "Quản trị RubyQuiz"
-      records_count: "Số bản ghi: %{count}"
+      title: Quản trị RubyQuiz
+      records_count: 'Số bản ghi: %{count}'
       menu:
-        dashboard: "Bảng điều khiển"
-        topics: "Chủ đề"
-        questions: "Câu hỏi"
+        dashboard: Bảng điều khiển
+        topics: Chủ đề
+        questions: Câu hỏi
       actions:
-        list: "Danh sách"
-        new: "Thêm mới"
-        edit: "Chỉnh sửa"
-        import: "Import"
-      logout: "Đăng xuất"
+        list: Danh sách
+        new: Thêm mới
+        edit: Chỉnh sửa
+        import: Import
+      logout: Đăng xuất
     topic:
-      index_title: "Quản lý chủ đề"
-      topics_count: "Chủ đề (%{count})"
-      title: "Chủ đề"
-      list_title: "Danh sách chủ đề"
+      index_title: Quản lý chủ đề
+      topics_count: Chủ đề (%{count})
+      title: Chủ đề
+      list_title: Danh sách chủ đề
       new: "＋ Thêm chủ đề"
       add_new: "＋ Thêm chủ đề"
-      edit_title: "Sửa chủ đề: %{slug}"
-      new_title: "Thêm chủ đề mới"
+      edit_title: 'Sửa chủ đề: %{slug}'
+      new_title: Thêm chủ đề mới
       form:
         errors:
-          header: "Có %{count} lỗi ngăn chủ đề này được lưu:"
-        name_label: "Tên chủ đề"
-        description_label: "Mô tả"
-        active_label: "Kích hoạt"
-        submit: "Lưu thay đổi"
-        slug: "Slug (khoá duy nhất)"
-        slug_placeholder: "vi-du: mathematics"
-        translation_title: "Tên chủ đề theo ngôn ngữ"
-        name_placeholder: "Tên chủ đề (%{lang})"
-        save: "Lưu"
-        cancel: "Huỷ"
+          header: 'Có %{count} lỗi ngăn chủ đề này được lưu:'
+        name_label: Tên chủ đề
+        description_label: Mô tả
+        active_label: Kích hoạt
+        submit: Lưu thay đổi
+        slug: Slug (khoá duy nhất)
+        slug_placeholder: 'vi-du: mathematics'
+        translation_title: Tên chủ đề theo ngôn ngữ
+        name_placeholder: Tên chủ đề (%{lang})
+        save: Lưu
+        cancel: Huỷ
       table:
-        slug: "Slug"
-        name: "Tên chủ đề"
-        questions_count: "Số câu hỏi"
-        status: "Trạng thái"
-        status_active: "Hoạt động"
-        status_inactive: "Bản nháp"
-        vi: "Tiếng Việt"
-        en: "English"
-        ja: "日本語"
-        actions: "Thao tác"
-        edit: "Sửa"
-        delete: "Xóa"
-        confirm_delete: "Xóa chủ đề này?"
+        slug: Slug
+        name: Tên chủ đề
+        questions_count: Số câu hỏi
+        status: Trạng thái
+        status_active: Hoạt động
+        status_inactive: Bản nháp
+        vi: Tiếng Việt
+        en: English
+        ja: 日本語
+        actions: Thao tác
+        edit: Sửa
+        delete: Xóa
+        confirm_delete: Xóa chủ đề này?
     question:
-      index_title: "Ngân hàng câu hỏi"
-      questions_count: "Câu hỏi (%{count})"
+      index_title: Ngân hàng câu hỏi
+      questions_count: Câu hỏi (%{count})
       add_new: "＋ Thêm câu hỏi"
-      import: "Import CSV/JSON"
+      import: Import CSV/JSON
       filter:
-        topic: "Chủ đề"
-        all_topics: "Tất cả chủ đề"
-        level: "Độ khó (Level)"
-        all_levels: "Tất cả"
-        easy: "Dễ"
-        medium: "Trung bình"
-        hard: "Khó"
-        status: "Trạng thái"
-        all_status: "Tất cả"
-        draft: "Nháp"
-        published: "Đã xuất bản"
-        archived: "Lưu trữ"
-        submit: "Lọc"
+        topic: Chủ đề
+        all_topics: Tất cả chủ đề
+        level: Độ khó (Level)
+        all_levels: Tất cả
+        easy: Dễ
+        medium: Trung bình
+        hard: Khó
+        status: Trạng thái
+        all_status: Tất cả
+        draft: Nháp
+        published: Đã xuất bản
+        archived: Lưu trữ
+        submit: Lọc
       table:
-        question_vi: "Câu hỏi (vi)"
-        topic: "Chủ đề"
-        level: "Độ khó"
-        status: "Trạng thái"
-        actions: "Thao tác"
-        edit: "Sửa"
-        delete: "Xóa"
-        confirm_delete: "Xóa câu hỏi này?"
-        change_to_draft: "Đổi thành Nháp"
-        change_to_publish: "Xuất bản"
-        change_to_archive: "Lưu trữ"
-        update_status: "Cập nhật TT ▾"
+        question_vi: Câu hỏi (vi)
+        topic: Chủ đề
+        level: Độ khó
+        status: Trạng thái
+        actions: Thao tác
+        edit: Sửa
+        delete: Xóa
+        confirm_delete: Xóa câu hỏi này?
+        change_to_draft: Đổi thành Nháp
+        change_to_publish: Xuất bản
+        change_to_archive: Lưu trữ
+        update_status: Cập nhật TT ▾
+        no_questions: Không có câu hỏi nào
       form:
-        new_title: "Thêm câu hỏi mới"
-        edit_title: "Sửa câu hỏi"
-        configuration_title: "Cấu hình"
+        new_title: Thêm câu hỏi mới
+        edit_title: Sửa câu hỏi
+        configuration_title: Cấu hình
         errors:
-          header: "Có %{count} lỗi ngăn câu hỏi này được lưu:"
-        topic_label: "Chủ đề"
-        no_topic: "Không có chủ đề"
-        level_label: "Độ khó (Level)"
-        status_label: "Trạng thái"
-        question_text_label: "Nội dung câu hỏi"
-        question_placeholder: "Câu hỏi bằng %{lang}"
-        answers_label: "Đáp án (chọn 1 đáp án đúng)"
-        answer_number: "Đáp án %{num}"
-        mark_as_correct: "Đánh dấu là đúng"
-        answer_placeholder: "Đáp án %{num} (%{lang})"
-        save: "Lưu câu hỏi"
-        cancel: "Huỷ"
+          header: 'Có %{count} lỗi ngăn câu hỏi này được lưu:'
+        topic_label: Chủ đề
+        no_topic: Không có chủ đề
+        level_label: Độ khó (Level)
+        status_label: Trạng thái
+        question_text_label: Nội dung câu hỏi
+        question_placeholder: Câu hỏi bằng %{lang}
+        answers_label: Đáp án (chọn 1 đáp án đúng)
+        answer_number: Đáp án %{num}
+        mark_as_correct: Đánh dấu là đúng
+        answer_placeholder: Đáp án %{num} (%{lang})
+        save: Lưu câu hỏi
+        cancel: Huỷ
+        correct: Đúng
       messages:
-        created_success: "Tạo câu hỏi thành công."
-        updated_success: "Cập nhật câu hỏi thành công."
-        deleted_success: "Đã xóa câu hỏi."
-        status_changed: "Đã chuyển trạng thái câu hỏi thành %{status}."
-        import_started: "Đang import... Kiểm tra lại sau vài giây."
-        file_missing: "Vui lòng chọn file."
-        format_invalid: "Chỉ hỗ trợ file .csv hoặc .json"
-        status_invalid: "Trạng thái không hợp lệ."
-        archive: "Lưu trữ"
-        update_status: "Cập nhật TT ▾"
+        created_success: Tạo câu hỏi thành công.
+        updated_success: Cập nhật câu hỏi thành công.
+        deleted_success: Đã xóa câu hỏi.
+        status_changed: Đã chuyển trạng thái câu hỏi thành %{status}.
+        import_started: Đang import... Kiểm tra lại sau vài giây.
+        file_missing: Vui lòng chọn file.
+        format_invalid: Chỉ hỗ trợ file .csv hoặc .json
+        status_invalid: Trạng thái không hợp lệ.
+        archive: Lưu trữ
+        update_status: Cập nhật TT ▾
+      import_files:
+        upload_title: Tải lên file CSV hoặc JSON
+        select_file: Chọn file
+        csv_format: Format CSV mẫu
+        json_format: Format JSON mẫu
