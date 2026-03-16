@@ -1,3 +1,4 @@
 @import "tailwindcss";
 @import "./ui.css";
 @import "./pagy.css";
+@custom-variant dark (&:is(.dark *));

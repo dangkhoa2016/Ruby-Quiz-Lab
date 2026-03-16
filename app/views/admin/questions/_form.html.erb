@@ -20,25 +20,25 @@
     
     <%# Left Panel: Question Settings %>
     <div class="lg:col-span-1 space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-gray-600">
           <div class="bg-indigo-50 p-2.5 rounded-xl text-indigo-600">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-gray-900 tracking-tight"><%= t("admin.question.form.configuration_title") %></h3>
+          <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 tracking-tight"><%= t("admin.question.form.configuration_title") %></h3>
         </div>
         
         <div class="space-y-6">
           <%# Topic %>
           <div>
-            <%= f.label :topic_id, t("admin.question.form.topic_label"), class: "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2" %>
+            <%= f.label :topic_id, t("admin.question.form.topic_label"), class: "block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2" %>
             <div class="relative">
               <%= f.select :topic_id,
                     options_from_collection_for_select(@topics, :id, ->(t) { t.name_for(I18n.locale) }, question.topic_id),
                     { include_blank: t("admin.question.form.no_topic") },
-                    class: "appearance-none w-full bg-gray-50 border border-gray-200 text-gray-800 font-medium py-3 pl-4 pr-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-colors sm:text-sm" %>
+                    class: ui_select_class %>
               <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
               </div>
@@ -47,15 +47,15 @@
 
           <%# Level %>
           <div>
-            <%= f.label :level, t("admin.question.form.level_label"), class: "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2" %>
+            <%= f.label :level, t("admin.question.form.level_label"), class: "block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2" %>
             <div class="flex flex-col gap-2.5">
               <% ["easy", "medium", "hard"].each do |lvl| %>
                 <label class="cursor-pointer relative group">
                   <input type="radio" name="question[level]" value="<%= lvl %>" <%= 'checked' if question.level == lvl %> class="peer sr-only">
-                  <div class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold transition-all hover:bg-gray-50 peer-checked:ring-2 peer-checked:ring-offset-1 
-                      <%= lvl == 'easy'   ? 'peer-checked:bg-emerald-50 peer-checked:text-emerald-700 peer-checked:border-emerald-300 peer-checked:ring-emerald-500 text-gray-600' : '' %>
-                      <%= lvl == 'medium' ? 'peer-checked:bg-amber-50 peer-checked:text-amber-700 peer-checked:border-amber-300 peer-checked:ring-amber-500 text-gray-600' : '' %>
-                      <%= lvl == 'hard'   ? 'peer-checked:bg-rose-50 peer-checked:text-rose-700 peer-checked:border-rose-300 peer-checked:ring-rose-500 text-gray-600' : '' %>">
+                  <div class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 text-sm font-semibold transition-all hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700 peer-checked:ring-2 peer-checked:ring-offset-1 
+                      <%= lvl == 'easy'   ? 'peer-checked:bg-emerald-50 peer-checked:text-emerald-700 peer-checked:border-emerald-300 peer-checked:ring-emerald-500 text-gray-600 dark:text-gray-300' : '' %>
+                      <%= lvl == 'medium' ? 'peer-checked:bg-amber-50 peer-checked:text-amber-700 peer-checked:border-amber-300 peer-checked:ring-amber-500 text-gray-600 dark:text-gray-300' : '' %>
+                      <%= lvl == 'hard'   ? 'peer-checked:bg-rose-50 peer-checked:text-rose-700 peer-checked:border-rose-300 peer-checked:ring-rose-500 text-gray-600 dark:text-gray-300' : '' %>">
                     <div class="flex items-center gap-2.5">
                        <span class="w-2.5 h-2.5 rounded-full <%= lvl == 'easy' ? 'bg-emerald-500' : (lvl == 'medium' ? 'bg-amber-500' : 'bg-rose-500') %>"></span>
                        <%= t("admin.question.filter.#{lvl}").upcase %>
@@ -73,12 +73,12 @@
 
           <%# Status %>
           <div>
-            <%= f.label :status, t("admin.question.form.status_label"), class: "block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2" %>
+            <%= f.label :status, t("admin.question.form.status_label"), class: "block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2" %>
             <div class="relative">
               <%= f.select :status,
                     [[t("admin.question.filter.draft"), "draft"], [t("admin.question.filter.published"), "published"], [t("admin.question.filter.archived"), "archived"]],
                     { selected: question.status },
-                    class: "appearance-none w-full bg-gray-50 border border-gray-200 text-gray-800 font-medium py-3 pl-4 pr-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-colors sm:text-sm" %>
+                    class: ui_select_class %>
               <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
               </div>
@@ -94,13 +94,13 @@
       <% correct_idx = question.answers.to_a.index(&:is_correct) || 0 %>
       <input type="hidden" name="question[correct_index]" id="question_correct_index" value="<%= correct_idx %>">
       
-      <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-sm ring-1 ring-gray-900/5 overflow-hidden">
+      <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-2xl shadow-sm ring-1 ring-gray-900/5 overflow-hidden">
         <%# Tabs Header %>
-        <div class="bg-gray-50/80 border-b border-gray-100 px-2 sm:px-6">
+        <div class="bg-gray-50 dark:bg-gray-700/80 border-b border-gray-100 dark:border-gray-600 px-2 sm:px-6">
           <nav class="-mb-px flex space-x-4 sm:space-x-8 overflow-x-auto" aria-label="Tabs">
             <% I18n.available_locales.each_with_index do |locale, index| %>
               <button type="button" onclick="switchTab(<%= index %>)" id="tab-btn-<%= index %>" 
-                      class="<%= index == 0 ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300' %> 
+                      class="<%= index == 0 ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600' %> 
                              whitespace-nowrap py-4 px-2 border-b-2 font-semibold text-sm transition-colors flex items-center gap-2">
                 <% case locale %>
                 <% when :vi %>
@@ -124,7 +124,7 @@
               
               <%# Question Input %>
               <div class="mb-8">
-                <%= f.label "text_#{locale}", class: "block text-sm font-semibold text-gray-800 mb-2" do %>
+                <%= f.label "text_#{locale}", class: "block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2" do %>
                   <%= t("admin.question.form.question_text_label") %> <span class="text-gray-400 font-normal ml-1">(<%= locale_name %>)</span>
                 <% end %>
                 <div class="relative">
@@ -137,13 +137,13 @@
                         value: question.send("text_#{locale}"),
                         placeholder: t("admin.question.form.question_placeholder", lang: locale_name),
                         rows: 3,
-                        class: "block w-full rounded-xl border-0 py-3 pl-10 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 bg-white transition-all" %>
+                        class: ui_textarea_class("py-3 pl-10 bg-white dark:bg-gray-800") %>
                 </div>
               </div>
 
               <%# Answers Section %>
               <div>
-                <h4 class="text-sm font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
                   <svg class="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                   </svg>
@@ -156,7 +156,7 @@
                     <% is_checked = answer.is_correct || (question.new_record? && i == 0) %>
                     
                     <label class="answer-card-<%= i %> group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200
-                                 <%= is_checked ? 'bg-indigo-50/50 border-indigo-300 ring-1 ring-indigo-500' : 'bg-white border-gray-200 hover:border-indigo-200 hover:bg-gray-50' %>">
+                                 <%= is_checked ? 'bg-indigo-50/50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 ring-1 ring-indigo-500 dark:ring-indigo-500' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700' %>">
                       
                       <%# Invisible actual radio button %>
                       <input type="radio" name="temp_correct_tab_<%= locale %>" value="<%= i %>"
@@ -171,7 +171,7 @@
                       <div class="flex w-full items-start gap-3">
                         <div class="flex items-center pt-2">
                           <div class="h-5 w-5 flex items-center justify-center rounded-full border 
-                                     <%= is_checked ? 'border-transparent bg-indigo-600 text-white' : 'border-gray-300 bg-white group-hover:border-indigo-400' %>">
+                                     <%= is_checked ? 'border-transparent bg-indigo-600 text-white' : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 group-hover:border-indigo-400' %>">
                             <% if is_checked %>
                               <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
@@ -182,10 +182,10 @@
 
                         <div class="w-full">
                           <div class="text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between
-                                     <%= is_checked ? 'text-indigo-700' : 'text-gray-500' %>">
+                                     <%= is_checked ? 'text-indigo-700 dark:text-indigo-400' : 'text-gray-500 dark:text-gray-400' %>">
                             <span># <%= i + 1 %></span>
                             <% if is_checked %>
-                              <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[10px]">Correct</span>
+                              <span class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px]">Correct</span>
                             <% end %>
                           </div>
                           
@@ -194,7 +194,7 @@
                                name="question[answers_attributes][<%= i %>][text_<%= locale %>]"
                                value="<%= answer.send("text_#{locale}") %>"
                                placeholder="<%= t("admin.question.form.answer_placeholder", num: i + 1, lang: locale_name) %>"
-                               class="<%= ui_input_underline_class(is_checked ? 'text-indigo-900 group-hover:bg-indigo-50/50' : 'text-gray-900 group-hover:bg-gray-50') %>">
+                               class="<%= ui_input_underline_class(is_checked ? 'text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30' : 'text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>">
                           </div>
                         </div>
                       </div>
@@ -213,8 +213,8 @@
   </div>
 
   <script>
-    window.answerInputCheckedClass = "<%= j ui_input_underline_class('text-indigo-900 group-hover:bg-indigo-50/50') %>";
-    window.answerInputDefaultClass = "<%= j ui_input_underline_class('text-gray-900 group-hover:bg-gray-50') %>";
+    window.answerInputCheckedClass = "<%= j ui_input_underline_class('text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30') %>";
+    window.answerInputDefaultClass = "<%= j ui_input_underline_class('text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>";
 
     function switchTab(activeIndex) {
       const totalTabs = <%= I18n.available_locales.size %>;
@@ -222,15 +222,15 @@
         const btn = document.getElementById('tab-btn-' + i);
         const panel = document.getElementById('tab-panel-' + i);
         if (i === activeIndex) {
-          btn.classList.add('border-indigo-500', 'text-indigo-600');
-          btn.classList.remove('border-transparent', 'text-gray-500');
+          btn.classList.add('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+          btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
           panel.classList.remove('hidden');
           panel.classList.remove('ui-animate-fade-in');
           void panel.offsetWidth;
           panel.classList.add('ui-animate-fade-in');
         } else {
-          btn.classList.remove('border-indigo-500', 'text-indigo-600');
-          btn.classList.add('border-transparent', 'text-gray-500');
+          btn.classList.remove('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+          btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
           panel.classList.add('hidden');
           panel.classList.remove('ui-animate-fade-in');
         }
@@ -253,17 +253,17 @@
           const inputField = card.querySelector('input[type="text"]');
           
           if(i == index) {
-            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-indigo-50/50 border-indigo-300 ring-1 ring-indigo-500";
+            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-indigo-50/50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 ring-1 ring-indigo-500 dark:ring-indigo-500";
             circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-transparent bg-indigo-600 text-white";
             circle.innerHTML = "<svg class='h-3.5 w-3.5' viewBox='0 0 20 20' fill='currentColor'><path fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd' /></svg>";
-            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-indigo-700";
-            titleDiv.innerHTML = "<span># " + (i+1) + "</span> <span class='bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[10px]'>Correct</span>";
+            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-indigo-700 dark:text-indigo-400";
+            titleDiv.innerHTML = "<span># " + (i+1) + "</span> <span class='bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px]'>Correct</span>";
             inputField.className = window.answerInputCheckedClass;
           } else {
-            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-white border-gray-200 hover:border-indigo-200 hover:bg-gray-50";
-            circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-gray-300 bg-white group-hover:border-indigo-400";
+            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700";
+            circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 group-hover:border-indigo-400";
             circle.innerHTML = "";
-            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-gray-500";
+            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-gray-500 dark:text-gray-400";
             titleDiv.innerHTML = "<span># " + (i+1) + "</span>";
             inputField.className = window.answerInputDefaultClass;
           }
@@ -273,7 +273,7 @@
   </script>
 
   <div class="flex justify-end gap-3 pt-6">
-    <%= link_to t("admin.question.form.cancel"), admin_questions_path, class: "px-6 py-2.5 border border-gray-300 shadow-sm text-sm font-semibold rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition-colors" %>
-    <%= f.submit t("admin.question.form.save"), class: "px-6 py-2.5 shadow-sm text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors cursor-pointer" %>
+    <%= link_to t("admin.question.form.cancel"), admin_questions_path, class: ui_button_class(:secondary) %>
+    <%= f.submit t("admin.question.form.save"), class: ui_button_class(:primary) %>
   </div>
 <% end %>
