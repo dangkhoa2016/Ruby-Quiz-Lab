@@ -22,9 +22,9 @@
             <div class="text-base md:text-sm font-bold md:font-semibold text-gray-900 dark:text-gray-100 break-words"><%= topic.name.presence || "Chua co ten chu de" %></div>
             <span class="md:hidden inline-flex shrink-0 items-center gap-x-1.5 rounded-md px-2 py-1 text-xs font-medium leading-tight <%= topic.status == 1 ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 ring-1 ring-inset ring-red-600/10' %>">
               <% if topic.status == 1 %>
-                <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+                <span class="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>
               <% else %>
-                <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+                <span class="h-1.5 w-1.5 rounded-full bg-red-500" aria-hidden="true"></span>
               <% end %>
               <%= topic.status == 1 ? t("admin.topic.table.status_active") : t("admin.topic.table.status_inactive") %>
             </span>
@@ -33,9 +33,7 @@
 
         <div class="mt-3 md:mt-0 md:px-3 md:py-4 text-sm text-gray-500 dark:text-gray-400">
           <div class="md:hidden inline-flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-400 ring-1 ring-inset ring-indigo-500/20">
-            <svg class="h-3.5 w-3.5 text-indigo-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M2.5 10a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0Zm8.25-3.75a.75.75 0 0 0-1.5 0v4.19c0 .2.08.39.22.53l2.5 2.5a.75.75 0 1 0 1.06-1.06l-2.28-2.28V6.25Z" />
-            </svg>
+            <%= ui_icon("clock", classes: "h-3.5 w-3.5 text-indigo-500", aria_hidden: "true") %>
             <%= t("admin.topic.table.questions_count") %>: <%= topic.questions.size %>
           </div>
           <div class="hidden md:inline-flex items-center gap-x-1.5">
@@ -49,9 +47,9 @@
         <div class="hidden md:block mt-3 md:mt-0 md:px-3 md:py-4 text-sm text-gray-500 dark:text-gray-400">
           <span class="inline-flex items-center gap-x-1.5 rounded-md px-2 py-1 text-xs font-medium leading-tight break-words max-w-[120px] <%= topic.status == 1 ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 ring-1 ring-inset ring-red-600/10' %>">
             <% if topic.status == 1 %>
-              <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+              <span class="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>
             <% else %>
-              <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+              <span class="h-1.5 w-1.5 rounded-full bg-red-500" aria-hidden="true"></span>
             <% end %>
             <%= topic.status == 1 ? t("admin.topic.table.status_active") : t("admin.topic.table.status_inactive") %>
           </span>
@@ -60,15 +58,11 @@
         <div class="mt-4 md:mt-0 md:py-4 md:pl-2 md:pr-6">
           <div class="flex justify-start md:justify-end gap-2">
             <%= link_to edit_admin_topic_path(topic), class: "inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 px-3 py-2 rounded-lg transition-colors text-xs font-semibold", title: t("admin.topic.table.edit") do %>
-              <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-              </svg>
+              <%= ui_icon("pencil-square", classes: "w-4 h-4") %>
               <span class="md:hidden"><%= t("admin.topic.table.edit") %></span>
             <% end %>
             <%= link_to admin_topic_path(topic), data: { turbo_method: :delete, turbo_confirm: t("admin.topic.table.confirm_delete") }, class: "inline-flex items-center gap-1.5 text-red-700 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 px-3 py-2 rounded-lg transition-colors text-xs font-semibold", title: t("admin.topic.table.delete") do %>
-              <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-              </svg>
+              <%= ui_icon("trash", classes: "w-4 h-4") %>
               <span class="md:hidden"><%= t("admin.topic.table.delete") %></span>
             <% end %>
           </div>

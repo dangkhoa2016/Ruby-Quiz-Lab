@@ -1,5 +1,6 @@
 module ApplicationHelper
   include Pagy::Frontend
+  include IconHelper
 
   def admin_action_key
     case action_name
@@ -65,7 +66,7 @@ module ApplicationHelper
     html = %(<nav#{id} class="pagy nav" aria-label="Pagination">)
 
     # First page link
-    first_icon = '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m18.75 4.5-7.5 7.5 7.5 7.5m-6-15L5.25 12l7.5 7.5" /></svg>'
+    first_icon = ui_icon("chevrons-left", classes: "w-5 h-5")
     html << if pagy.page > 1
               a.(1, first_icon, aria_label: 'First page')
             else
@@ -73,7 +74,7 @@ module ApplicationHelper
             end
 
     # Previous link
-    prev_icon = '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>'
+    prev_icon = ui_icon("chevron-left", classes: "w-5 h-5")
     html << if (p_prev = pagy.prev)
               a.(p_prev, prev_icon, aria_label: 'Previous page')
             else
@@ -91,7 +92,7 @@ module ApplicationHelper
     end
 
     # Next link
-    next_icon = '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>'
+    next_icon = ui_icon("chevron-right", classes: "w-5 h-5")
     html << if (p_next = pagy.next)
               a.(p_next, next_icon, aria_label: 'Next page')
             else
@@ -99,7 +100,7 @@ module ApplicationHelper
             end
 
     # Last page link
-    last_icon = '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" /></svg>'
+    last_icon = ui_icon("chevrons-right", classes: "w-5 h-5")
     html << if pagy.page < pagy.last
               a.(pagy.last, last_icon, aria_label: 'Last page')
             else

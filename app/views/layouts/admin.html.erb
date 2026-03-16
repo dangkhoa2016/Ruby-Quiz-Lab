@@ -21,9 +21,7 @@
             <div class="flex items-start min-w-0">
               <button type="button" onclick="toggleSidebar()" class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 mr-3 shrink-0">
                 <span class="sr-only">Open sidebar</span>
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
-                </svg>
+                <%= ui_icon("bars-3", classes: "h-6 w-6") %>
               </button>
 
               <div class="min-h-0">
@@ -49,7 +47,7 @@
                     <p class="text-xs text-gray-500 dark:text-gray-400 truncate"><%= current_user&.email %></p>
                   </div>
                   <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" do %>
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    <%= ui_icon("arrow-right-on-rectangle", classes: "w-4 h-4 mr-2") %>
                     <%= t("admin.layout.logout") %>
                   <% end %>
                 </div>
