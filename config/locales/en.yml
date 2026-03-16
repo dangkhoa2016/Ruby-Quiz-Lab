@@ -154,3 +154,6 @@ en:
         select_file: Select file
         csv_format: Sample CSV format
         json_format: Sample JSON format
+  shared:
+    language_name: English
+    language_flag: "\U0001F1EC\U0001F1E7"

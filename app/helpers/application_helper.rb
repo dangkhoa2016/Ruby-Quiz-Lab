@@ -108,4 +108,12 @@ module ApplicationHelper
 
     html << %(</nav>)
   end
+
+  def locale_display_name(locale)
+    I18n.t("shared.language_name", locale: locale, default: locale.to_s.upcase)
+  end
+
+  def locale_flag(locale)
+    I18n.t("shared.language_flag", locale: locale, default: "🌐")
+  end
 end

@@ -153,3 +153,6 @@ ja:
         select_file: ファイルを選択
         csv_format: CSVフォーマット例
         json_format: JSONフォーマット例
+  shared:
+    language_name: 日本語
+    language_flag: "\U0001F1EF\U0001F1F5"

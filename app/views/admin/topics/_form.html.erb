@@ -20,7 +20,7 @@
       <nav class="-mb-px flex space-x-8 px-4" aria-label="Tabs">
         <% I18n.available_locales.each_with_index do |locale, index| %>
           <button type="button" onclick="switchTab(<%= index %>)" id="tab-btn-<%= index %>" class="<%= index == 0 ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600' %> whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
-            <%= case locale when :vi then '🇻🇳 Tiếng Việt' when :en then '🇬🇧 English' when :ja then '🇯🇵 日本語' else locale.to_s.upcase end %>
+            <%= locale_flag(locale) %> <%= locale_display_name(locale) %>
           </button>
         <% end %>
       </nav>
@@ -28,14 +28,7 @@
     
     <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-b-md">
       <% I18n.available_locales.each_with_index do |locale, index| %>
-        <% 
-            locale_name = case locale 
-              when :vi then 'Tiếng Việt' 
-              when :en then 'English' 
-              when :ja then '日本語' 
-              else locale.to_s.upcase 
-            end 
-        %>
+        <% locale_name = locale_display_name(locale) %>
         <div id="tab-panel-<%= index %>" class="<%= index == 0 ? 'block' : 'hidden' %>">
           <%= f.label "name_#{locale}", t("admin.topic.form.name_placeholder", lang: locale_name), class: ui_label_class %>
           <%= f.text_field "name_#{locale}", class: ui_input_underline_class, placeholder: t("admin.topic.form.name_placeholder", lang: locale_name) %>

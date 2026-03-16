@@ -153,3 +153,6 @@ vi:
         select_file: Chọn file
         csv_format: Format CSV mẫu
         json_format: Format JSON mẫu
+  shared:
+    language_name: Tiếng Việt
+    language_flag: "\U0001F1FB\U0001F1F3"
