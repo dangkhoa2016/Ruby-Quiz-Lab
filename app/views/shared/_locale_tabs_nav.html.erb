@@ -1,0 +1,50 @@
+<% locales = local_assigns[:locales] || I18n.available_locales %>
+<% active_tab_index = local_assigns[:active_tab_index] || 0 %>
+<% tab_prefix = local_assigns[:tab_prefix] || "locale-tabs" %>
+<% animate_class = local_assigns[:animate_class].to_s %>
+<% wrapper_class = local_assigns[:wrapper_class].to_s %>
+<% nav_class = local_assigns[:nav_class].presence || "-mb-px flex space-x-4 sm:space-x-8 overflow-x-auto" %>
+<% button_base_class = local_assigns[:button_base_class].presence || "whitespace-nowrap py-4 px-2 border-b-2 text-sm transition-colors flex items-center gap-2" %>
+<% button_active_class = local_assigns[:button_active_class].presence || "border-indigo-500 text-indigo-600 dark:text-indigo-400" %>
+<% button_inactive_class = local_assigns[:button_inactive_class].presence || "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600" %>
+
+<div class="<%= wrapper_class %>">
+  <nav class="<%= nav_class %>" aria-label="Tabs">
+    <% locales.each_with_index do |locale, index| %>
+      <button type="button"
+              onclick="switchLocaleTab('<%= j tab_prefix %>', <%= index %>, <%= locales.size %>, '<%= j animate_class %>')"
+              id="<%= tab_prefix %>-tab-btn-<%= index %>"
+              class="<%= index == active_tab_index ? button_active_class : button_inactive_class %> <%= button_base_class %>">
+        <span class="text-lg"><%= locale_flag(locale) %></span> <%= locale_display_name(locale) %>
+      </button>
+    <% end %>
+  </nav>
+</div>
+
+<script>
+  window.switchLocaleTab = window.switchLocaleTab || function(prefix, activeIndex, totalTabs, animateClass) {
+    for (let i = 0; i < totalTabs; i++) {
+      const btn = document.getElementById(prefix + '-tab-btn-' + i);
+      const panel = document.getElementById(prefix + '-tab-panel-' + i);
+      if (!btn || !panel) continue;
+
+      if (i === activeIndex) {
+        btn.classList.add('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+        btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+        panel.classList.remove('hidden');
+        if (animateClass) {
+          panel.classList.remove(animateClass);
+          void panel.offsetWidth;
+          panel.classList.add(animateClass);
+        }
+      } else {
+        btn.classList.remove('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+        btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+        panel.classList.add('hidden');
+        if (animateClass) {
+          panel.classList.remove(animateClass);
+        }
+      }
+    }
+  };
+</script>
