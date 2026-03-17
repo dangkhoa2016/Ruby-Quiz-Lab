@@ -131,7 +131,7 @@
                   <%= t("admin.question.form.answers_label") %>
                 </h4>
                 
-                <div class="grid grid-cols-1">
+                <div class="grid grid-cols-1 gap-2">
                   <% 4.times do |i| %>
                     <% answer = question.answers.to_a[i] || question.answers.build %>
                     <% is_checked = answer.is_correct || (question.new_record? && i == 0) %>

@@ -8,25 +8,38 @@ en:
   activerecord:
     models:
       topic: Topic
+      question: Question
+      answer: Answer
     attributes:
       topic:
         slug: Slug
         name: Topic Name
         description: Description
         status: Status
+      question:
+        text: Question Text
+        answers: Answers
+      question/answers:
+        text: Answer
+      answer:
+        text: Answer
     errors:
       models:
         topic:
           attributes:
             slug:
-              invalid_slug_format: must contain only lowercase letters, numbers, and
-                underscores
+              invalid_slug_format: must contain only lowercase letters, numbers, and underscores
   errors:
     messages:
       inclusion: is not included in the list
       blank: can't be blank
   admin:
     access_denied: You do not have permission to access this page.
+    auth:
+      login: Login
+      email_placeholder: Email address
+      password_placeholder: Password
+      sign_in: Sign in
     topics:
       created_success: Topic created successfully.
       updated_success: Topic updated successfully.
@@ -40,6 +53,8 @@ en:
     layout:
       title: RubyQuiz Admin
       records_count: 'Records: %{count}'
+      open_sidebar: Open sidebar
+      account: Account
       menu:
         dashboard: Dashboard
         topics: Topics
@@ -75,6 +90,7 @@ en:
       table:
         slug: Slug
         name: Topic Name
+        unnamed: Untitled topic
         questions_count: Questions Count
         status: Status
         status_active: Active
@@ -154,6 +170,15 @@ en:
         select_file: Select file
         csv_format: Sample CSV format
         json_format: Sample JSON format
+
+  home:
+    index:
+      title: Welcome to RubyQuizLab
+
+  user:
+    dashboard:
+      title: User Dashboard
+      welcome: Welcome, %{name}
   shared:
     language_name: English
     language_flag: "\U0001F1EC\U0001F1E7"

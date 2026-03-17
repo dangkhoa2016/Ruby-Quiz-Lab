@@ -8,12 +8,21 @@ ja:
   activerecord:
     models:
       topic: トピック
+      question: 問題
+      answer: 回答
     attributes:
       topic:
         slug: スラグ
         name: トピック名
         description: 説明
         status: ステータス
+      question:
+        text: 問題文
+        answers: 回答
+      question/answers:
+        text: 回答
+      answer:
+        text: 回答
     errors:
       models:
         topic:
@@ -26,6 +35,11 @@ ja:
       blank: を入力してください
   admin:
     access_denied: このページにアクセスする権限がありません。
+    auth:
+      login: ログイン
+      email_placeholder: メールアドレス
+      password_placeholder: パスワード
+      sign_in: サインイン
     topics:
       created_success: トピックが正常に作成されました。
       updated_success: トピックが正常に更新されました。
@@ -39,6 +53,8 @@ ja:
     layout:
       title: RubyQuiz 管理
       records_count: 'レコード数: %{count}'
+      open_sidebar: サイドバーを開く
+      account: アカウント
       menu:
         dashboard: ダッシュボード
         topics: トピック
@@ -74,6 +90,7 @@ ja:
       table:
         slug: スラグ
         name: トピック名
+        unnamed: 無題のトピック
         questions_count: 質問数
         status: ステータス
         status_active: 有効
@@ -153,6 +170,15 @@ ja:
         select_file: ファイルを選択
         csv_format: CSVフォーマット例
         json_format: JSONフォーマット例
+
+  home:
+    index:
+      title: RubyQuizLabへようこそ
+
+  user:
+    dashboard:
+      title: ユーザーダッシュボード
+      welcome: ようこそ、%{name}
   shared:
     language_name: 日本語
     language_flag: "\U0001F1EF\U0001F1F5"

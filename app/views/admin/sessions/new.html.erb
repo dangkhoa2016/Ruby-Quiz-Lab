@@ -2,7 +2,7 @@
   <div class="max-w-md w-full space-y-8 bg-white dark:bg-gray-800 p-8 rounded-lg shadow">
     <div>
       <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-gray-100">
-        <%= t("admin.layout.title") %> - Login
+        <%= t("admin.layout.title") %> - <%= t("admin.auth.login") %>
       </h2>
     </div>
     
@@ -10,11 +10,11 @@
       <div class="rounded-md shadow-sm -space-y-px">
         <div>
           <%= f.label :email, class: "sr-only" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-t-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: "Email address" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-t-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: t("admin.auth.email_placeholder") %>
         </div>
         <div>
           <%= f.label :password, class: "sr-only" %>
-          <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-b-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: "Password" %>
+          <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-b-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: t("admin.auth.password_placeholder") %>
         </div>
       </div>
 
@@ -28,7 +28,7 @@
       <% end %>
 
       <div>
-        <%= f.submit "Sign in", class: ui_button_class(:primary, extra: "w-full py-2") %>
+        <%= f.submit t("admin.auth.sign_in"), class: ui_button_class(:primary, extra: "w-full py-2") %>
       </div>
     <% end %>
   </div>

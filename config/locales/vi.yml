@@ -8,12 +8,21 @@ vi:
   activerecord:
     models:
       topic: Chủ đề
+      question: Câu hỏi
+      answer: Đáp án
     attributes:
       topic:
         slug: Slug
         name: Tên chủ đề
         description: Mô tả
         status: Trạng thái
+      question:
+        text: Nội dung câu hỏi
+        answers: Đáp án
+      question/answers:
+        text: Đáp án
+      answer:
+        text: Đáp án
     errors:
       models:
         topic:
@@ -26,6 +35,11 @@ vi:
       blank: không được để trống
   admin:
     access_denied: Bạn không có quyền truy cập trang này.
+    auth:
+      login: Đăng nhập
+      email_placeholder: Địa chỉ email
+      password_placeholder: Mật khẩu
+      sign_in: Đăng nhập
     topics:
       created_success: Tạo chủ đề thành công.
       updated_success: Cập nhật chủ đề thành công.
@@ -39,6 +53,8 @@ vi:
     layout:
       title: Quản trị RubyQuiz
       records_count: 'Số bản ghi: %{count}'
+      open_sidebar: Mở thanh bên
+      account: Tài khoản
       menu:
         dashboard: Bảng điều khiển
         topics: Chủ đề
@@ -74,6 +90,7 @@ vi:
       table:
         slug: Slug
         name: Tên chủ đề
+        unnamed: Chưa có tên chủ đề
         questions_count: Số câu hỏi
         status: Trạng thái
         status_active: Hoạt động
@@ -153,6 +170,15 @@ vi:
         select_file: Chọn file
         csv_format: Format CSV mẫu
         json_format: Format JSON mẫu
+
+  home:
+    index:
+      title: Chào mừng đến với RubyQuizLab
+
+  user:
+    dashboard:
+      title: Bảng điều khiển người dùng
+      welcome: Chào mừng, %{name}
   shared:
     language_name: Tiếng Việt
     language_flag: "\U0001F1FB\U0001F1F3"

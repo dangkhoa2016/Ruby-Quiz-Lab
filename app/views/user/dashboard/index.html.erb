@@ -1,2 +1,2 @@
-<h1>User Dashboard</h1>
-<p>Welcome, <%= current_user.name %></p>
+<h1><%= t("user.dashboard.title") %></h1>
+<p><%= t("user.dashboard.welcome", name: current_user.name) %></p>
