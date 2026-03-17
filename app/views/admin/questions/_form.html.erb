@@ -84,7 +84,6 @@
     <div class="lg:col-span-2 space-y-6">
       
       <% correct_idx = question.answers.to_a.index(&:is_correct) || 0 %>
-      <input type="hidden" name="question[correct_index]" id="question_correct_index" value="<%= correct_idx %>">
       
       <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-2xl shadow-sm ring-1 ring-gray-900/5 overflow-hidden">
         <%# Tabs Header %>
@@ -126,10 +125,16 @@
 
               <%# Answers Section %>
               <div>
-                <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
-                  <%= ui_icon("list-bullet", classes: "w-5 h-5 text-indigo-500") %>
-                  <%= t("admin.question.form.answers_label") %>
-                </h4>
+                <div class="mb-4 flex items-center justify-between gap-3">
+                  <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+                    <%= ui_icon("list-bullet", classes: "w-5 h-5 text-indigo-500") %>
+                    <%= t("admin.question.form.answers_label") %>
+                  </h4>
+                  <div class="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">
+                    <%= ui_icon("check-circle", classes: "h-4 w-4") %>
+                    <span><%= t("admin.question.form.correct") %>: #<span id="correct-answer-index"><%= correct_idx + 1 %></span></span>
+                  </div>
+                </div>
                 
                 <div class="grid grid-cols-1 gap-2">
                   <% 4.times do |i| %>
@@ -140,8 +145,8 @@
                                  <%= is_checked ? 'bg-indigo-50/50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 ring-1 ring-indigo-500 dark:ring-indigo-500' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700' %>">
                       
                       <%# Invisible actual radio button %>
-                      <input type="radio" name="temp_correct_tab_<%= locale %>" value="<%= i %>"
-                             <%= "checked" if is_checked %>
+                       <input type="radio" name="question[correct_index]" value="<%= i %>"
+                         <%= "checked" if i == correct_idx %>
                              onchange="syncCorrectAnswer(<%= i %>)"
                              class="answer-radio-<%= i %> sr-only">
 
@@ -218,12 +223,15 @@
     }
 
     function syncCorrectAnswer(index) {
-      document.getElementById('question_correct_index').value = index;
-      
       // Update radio visually across all tabs
-      document.querySelectorAll('input[type="radio"][name^="temp_correct_tab_"]').forEach(function(r) {
-        if (r.value == index) r.checked = true;
+      document.querySelectorAll('input[type="radio"][name="question[correct_index]"]').forEach(function(r) {
+        r.checked = (r.value === String(index));
       });
+
+      const correctAnswerIndexBadge = document.getElementById('correct-answer-index');
+      if (correctAnswerIndexBadge) {
+        correctAnswerIndexBadge.textContent = String(index + 1);
+      }
 
       // Update styling dynamically
       for(let i=0; i<4; i++) {
