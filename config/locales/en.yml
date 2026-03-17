@@ -67,6 +67,7 @@ en:
       logout: Logout
     topic:
       index_title: Manage Topics
+      show_title: Topic Details
       topics_count: Topics (%{count})
       title: Topics
       list_title: Topic List
@@ -99,11 +100,14 @@ en:
         en: English
         ja: Japanese
         actions: Actions
+        view: View
         edit: Edit
         delete: Delete
         confirm_delete: Delete this topic?
+        untranslated: Not translated yet
     question:
       index_title: Question Bank
+      show_title: Question Details
       questions_count: Questions (%{count})
       add_new: "＋ Add Question"
       import: Import CSV/JSON
@@ -135,6 +139,8 @@ en:
         change_to_archive: Archive
         update_status: Update Status ▾
         no_questions: No questions
+        untranslated: Not translated yet
+        view: View
       form:
         new_title: Add New Question
         edit_title: Edit Question

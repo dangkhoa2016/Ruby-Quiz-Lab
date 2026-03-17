@@ -41,7 +41,10 @@ module ApplicationHelper
   end
 
   def admin_current_heading
-    content_for?(:page_heading) ? content_for(:page_heading) : admin_page_heading
+    return content_for(:page_heading) if content_for?(:page_heading)
+    return content_for(:page_title) if content_for?(:page_title)
+
+    admin_page_heading
   end
 
   def admin_browser_title
@@ -55,7 +58,16 @@ module ApplicationHelper
     crumbs = [{ label: dashboard_label, path: admin_root_path }]
     section_path = admin_index_path_for_controller
     crumbs << { label: admin_section_label, path: section_path }
-    crumbs << { label: admin_action_label, path: nil }
+
+    current_label = if content_for?(:page_heading)
+                      content_for(:page_heading)
+                    elsif content_for?(:page_title)
+                      content_for(:page_title)
+                    else
+                      admin_action_label
+                    end
+
+    crumbs << { label: current_label, path: nil }
     crumbs
   end
 

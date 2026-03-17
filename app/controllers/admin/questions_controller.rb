@@ -1,5 +1,5 @@
 class Admin::QuestionsController < Admin::BaseController
-  before_action :set_question, only: [:edit, :update, :destroy, :update_status]
+  before_action :set_question, only: [:show, :edit, :update, :destroy, :update_status]
 
   def index
     scope = Question.includes(:topic, :created_by_user).order(created_at: :desc)
@@ -11,6 +11,8 @@ class Admin::QuestionsController < Admin::BaseController
     @question = Question.new
     @topics   = Topic.includes(:topic_translations).order(:slug)
   end
+
+  def show; end
 
   def create
     @question = Question.new(question_params)

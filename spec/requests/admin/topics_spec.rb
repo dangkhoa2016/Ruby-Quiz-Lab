@@ -21,6 +21,15 @@ RSpec.describe "Admin::Topics", type: :request do
   describe "CRUD" do
     before { sign_in admin }
 
+    it "shows topic details" do
+      topic = create(:topic, slug: "ruby-topic", name_vi: "Ruby cơ bản")
+
+      get admin_topic_path(topic)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("ruby-topic")
+    end
+
     it "creates a topic with translations" do
       expect {
         post admin_topics_path, params: {

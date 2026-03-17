@@ -82,7 +82,9 @@
 
     <%# Right Panel: Question Content (Multi-Language) %>
     <div class="lg:col-span-2 space-y-6">
-      
+      <% active_locale = I18n.available_locales.include?(I18n.locale) ? I18n.locale : I18n.available_locales.first %>
+      <% active_tab_index = I18n.available_locales.index(active_locale) || 0 %>
+
       <% correct_idx = question.answers.to_a.index(&:is_correct) || 0 %>
       
       <div class="bg-white dark:bg-gray-800/80 backdrop-blur-md rounded-2xl shadow-sm ring-1 ring-gray-900/5 overflow-hidden">
@@ -91,7 +93,7 @@
           <nav class="-mb-px flex space-x-4 sm:space-x-8 overflow-x-auto" aria-label="Tabs">
             <% I18n.available_locales.each_with_index do |locale, index| %>
               <button type="button" onclick="switchTab(<%= index %>)" id="tab-btn-<%= index %>" 
-                      class="<%= index == 0 ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600' %> 
+                      class="<%= index == active_tab_index ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600' %> 
                              whitespace-nowrap py-4 px-2 border-b-2 font-semibold text-sm transition-colors flex items-center gap-2">
                 <span class="text-lg"><%= locale_flag(locale) %></span> <%= locale_display_name(locale) %>
               </button>
@@ -103,8 +105,8 @@
         <div class="p-6">
           <% I18n.available_locales.each_with_index do |locale, index| %>
             <% locale_name = locale_display_name(locale) %>
-            
-            <div id="tab-panel-<%= index %>" class="<%= index == 0 ? 'block' : 'hidden' %>">
+
+            <div id="tab-panel-<%= index %>" class="<%= index == active_tab_index ? 'block' : 'hidden' %>">
               
               <%# Question Input %>
               <div class="mb-8">

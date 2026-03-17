@@ -1,12 +1,10 @@
 <% content_for :page_title, t("admin.topic.edit_title", slug: @topic.slug) %>
 
-<div class="max-w-3xl mx-auto">
-  <%= render "admin/shared/section_header",
-             title: t("admin.topic.edit_title", slug: @topic.slug),
-             back_path: admin_topics_path,
-             back_label: t("admin.topic.form.cancel") %>
+<%= render "admin/shared/section_header",
+            title: t("admin.topic.edit_title", slug: @topic.slug),
+            back_path: admin_topics_path,
+            back_label: t("admin.topic.form.cancel") %>
 
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
-    <%= render "form", topic: @topic %>
-  </div>
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+  <%= render "form", topic: @topic %>
 </div>

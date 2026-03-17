@@ -67,6 +67,7 @@ ja:
       logout: ログアウト
     topic:
       index_title: トピック管理
+      show_title: トピックの詳細
       topics_count: トピック (%{count})
       title: トピック
       list_title: トピックリスト
@@ -99,11 +100,14 @@ ja:
         en: 英語
         ja: 日本語
         actions: 操作
+        view: 詳細
         edit: 編集
         delete: 削除
         confirm_delete: このトピックを削除しますか？
+        untranslated: 未翻訳
     question:
       index_title: 問題バンク
+      show_title: 問題の詳細
       questions_count: 問題 (%{count})
       add_new: "＋ 問題を追加"
       import: CSV/JSON をインポート
@@ -135,6 +139,8 @@ ja:
         change_to_archive: アーカイブする
         update_status: ステータス更新 ▾
         no_questions: 質問はありません
+        untranslated: 未翻訳
+        view: 詳細
       form:
         new_title: 新しい問題を追加
         edit_title: 問題の編集

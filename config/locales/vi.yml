@@ -67,6 +67,7 @@ vi:
       logout: Đăng xuất
     topic:
       index_title: Quản lý chủ đề
+      show_title: Chi tiết chủ đề
       topics_count: Chủ đề (%{count})
       title: Chủ đề
       list_title: Danh sách chủ đề
@@ -99,11 +100,14 @@ vi:
         en: English
         ja: 日本語
         actions: Thao tác
+        view: Xem
         edit: Sửa
         delete: Xóa
         confirm_delete: Xóa chủ đề này?
+        untranslated: Chưa được dịch
     question:
       index_title: Ngân hàng câu hỏi
+      show_title: Chi tiết câu hỏi
       questions_count: Câu hỏi (%{count})
       add_new: "＋ Thêm câu hỏi"
       import: Import CSV/JSON
@@ -135,6 +139,8 @@ vi:
         change_to_archive: Lưu trữ
         update_status: Cập nhật TT ▾
         no_questions: Không có câu hỏi nào
+        untranslated: Chưa được dịch
+        view: Xem
       form:
         new_title: Thêm câu hỏi mới
         edit_title: Sửa câu hỏi

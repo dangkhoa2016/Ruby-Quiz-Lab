@@ -34,7 +34,12 @@
 
       <!-- Question Text -->
       <div class="text-sm font-medium text-gray-900 dark:text-gray-100 line-clamp-3 break-words min-h-[3.5rem]">
-        <%= q.text_for(:vi) %>
+        <% localized_question_text = q.text_for(I18n.locale) %>
+        <% if localized_question_text.present? %>
+          <%= localized_question_text %>
+        <% else %>
+          <span class="italic text-gray-500 dark:text-gray-400"><%= t("admin.question.table.untranslated") %></span>
+        <% end %>
       </div>
 
       <!-- Footer with Level and Actions -->
@@ -66,6 +71,10 @@
 
           <%= link_to edit_admin_question_path(q), class: "inline-flex p-1.5 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-md", title: t("admin.question.table.edit") do %>
             <%= ui_icon("pencil-square", classes: "h-4 w-4") %>
+          <% end %>
+
+          <%= link_to admin_question_path(q), class: "inline-flex p-1.5 text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-900/30 hover:bg-sky-100 dark:hover:bg-sky-900/50 rounded-md", title: t("admin.question.table.view", default: "View") do %>
+            <%= ui_icon("eye", classes: "h-4 w-4") %>
           <% end %>
           
           <%= link_to admin_question_path(q), data: { turbo_method: :delete, turbo_confirm: t("admin.question.table.confirm_delete") }, class: "inline-flex p-1.5 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-md", title: t("admin.question.table.delete") do %>

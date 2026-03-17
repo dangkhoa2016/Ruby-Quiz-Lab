@@ -18,6 +18,15 @@ RSpec.describe Admin::QuestionsController, type: :controller do
     end
   end
 
+  describe 'GET #show' do
+    it 'returns successful response and renders show template' do
+      get :show, params: { id: question.id }
+
+      expect(response).to have_http_status(:success)
+      expect(response).to render_template(:show)
+    end
+  end
+
   describe 'PATCH #update_status' do
     before do
       question.update!(

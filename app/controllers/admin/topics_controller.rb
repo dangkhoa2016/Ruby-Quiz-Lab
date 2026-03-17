@@ -1,5 +1,5 @@
 class Admin::TopicsController < Admin::BaseController
-  before_action :set_topic, only: [:edit, :update, :destroy]
+  before_action :set_topic, only: [:show, :edit, :update, :destroy]
 
   def index
     @topics = Topic.order(:slug)
@@ -9,6 +9,8 @@ class Admin::TopicsController < Admin::BaseController
   def new
     @topic = Topic.new
   end
+
+  def show; end
 
   def create
     @topic = Topic.new(topic_params)
