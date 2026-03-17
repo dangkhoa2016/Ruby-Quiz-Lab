@@ -159,12 +159,20 @@ en:
         updated_success: Question updated successfully.
         deleted_success: Question deleted.
         status_changed: Question status changed to %{status}.
+        publish_warning_title: Publish warning
+        publish_blocked_toast: "Saved successfully, but this question cannot be published yet: %{reasons}."
+        publish_blocked_status: This question cannot be published because it is incomplete.
         import_started: Importing... Check back in a few seconds.
         file_missing: Please select a file.
         format_invalid: Only .csv or .json files are supported.
         status_invalid: Invalid status.
         archive: Archive
         update_status: Update TT ▾
+      publish_blockers:
+        missing_question_translations: Missing question text in one or more languages
+        insufficient_answers: At least 4 answers are required
+        missing_answer_translations: One or more answers are missing text in one or more languages
+        missing_correct_answer: A correct answer has not been selected
       import_files:
         upload_title: Upload CSV or JSON file
         select_file: Select file

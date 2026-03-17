@@ -7,6 +7,43 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   around_action :switch_locale
+  helper_method :toast_messages
+
+  def add_toast(message, type: :info, title: nil, now: false)
+    target = now ? flash.now : flash
+    target[:toasts] ||= []
+    target[:toasts] << {
+      message: message.to_s,
+      type: type.to_s,
+      title: title.presence
+    }
+  end
+
+  def toast_messages
+    Array.wrap(flash[:toasts]).filter_map do |toast|
+      attrs = case toast
+      when String
+        { message: toast, type: "info" }
+      when ActionController::Parameters
+        toast.to_h.symbolize_keys
+      when Hash
+        toast.symbolize_keys
+      else
+        nil
+      end
+
+      next if attrs.nil?
+
+      message = attrs[:message].to_s
+      next if message.blank?
+
+      {
+        message: message,
+        type: attrs[:type].presence || "info",
+        title: attrs[:title].presence
+      }
+    end
+  end
 
   private
 

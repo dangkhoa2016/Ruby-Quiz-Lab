@@ -19,13 +19,34 @@ RSpec.describe Admin::QuestionsController, type: :controller do
   end
 
   describe 'PATCH #update_status' do
+    before do
+      question.update!(
+        text_vi: 'Cau hoi VI',
+        text_en: 'Question EN',
+        text_ja: '質問 JA'
+      )
+
+      4.times do |idx|
+        question.answers.create!(
+          text_vi: "Dap an #{idx + 1} VI",
+          text_en: "Answer #{idx + 1} EN",
+          text_ja: "回答 #{idx + 1} JA",
+          is_correct: idx.zero?
+        )
+      end
+    end
+
     it 'updates status and redirects' do
+      expect(QuestionPool).to receive(:refresh_for!).with(question)
+
       patch :update_status, params: { id: question.id, status: 'published' }
       expect(question.reload.status).to eq('published')
       expect(response).to be_redirect
     end
 
     it 'does not update status with invalid value' do
+      expect(QuestionPool).not_to receive(:refresh_for!)
+
       patch :update_status, params: { id: question.id, status: 'invalid_status' }
       expect(question.reload.status).to eq('draft') # Default or whatever it was
       expect(flash[:alert]).to be_present

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe QuestionPool, type: :model do
   describe 'associations' do
-    it { should belong_to(:topic).optional }
+    it { should belong_to(:topic) }
   end
 
   describe '.refresh_for!' do

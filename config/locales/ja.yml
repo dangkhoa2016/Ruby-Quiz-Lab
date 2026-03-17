@@ -159,12 +159,20 @@ ja:
         updated_success: 問題を正常に更新しました。
         deleted_success: 問題を削除しました。
         status_changed: 問題のステータスを %{status} に変更しました。
+        publish_warning_title: 公開に関する警告
+        publish_blocked_toast: "保存は完了しましたが、この問題はまだ公開できません: %{reasons}。"
+        publish_blocked_status: この問題は未完成のため公開できません。
         import_started: インポート中... 数秒後に再度確認してください。
         file_missing: ファイルを選択してください。
         format_invalid: ".csv または .json ファイルのみサポートされています"
         status_invalid: 無効なステータスです。
         archive: アーカイブする
         update_status: ステータス更新 ▾
+      publish_blockers:
+        missing_question_translations: 1つ以上の言語で問題文が不足しています
+        insufficient_answers: 回答は少なくとも4つ必要です
+        missing_answer_translations: 1つ以上の回答で言語テキストが不足しています
+        missing_correct_answer: 正解が選択されていません
       import_files:
         upload_title: CSVまたはJSONファイルをアップロード
         select_file: ファイルを選択

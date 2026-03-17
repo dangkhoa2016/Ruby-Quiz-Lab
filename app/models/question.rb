@@ -14,7 +14,30 @@ class Question < ApplicationRecord
   # RSpec validations require
   validates :text, presence: true
 
+  def publish_blockers
+    blockers = []
+    locales = I18n.available_locales
+    kept_answers = answers.reject(&:marked_for_destruction?)
+
+    blockers << :missing_question_translations if locales.any? { |locale| text_for(locale).blank? }
+    blockers << :insufficient_answers if kept_answers.size < 4
+    blockers << :missing_answer_translations if kept_answers.any? { |answer| locales.any? { |locale| answer_text_for(answer, locale).blank? } }
+    blockers << :missing_correct_answer unless kept_answers.any?(&:is_correct)
+
+    blockers
+  end
+
+  def publishable?
+    publish_blockers.empty?
+  end
+
   def text_for(locale)
     Mobility.with_locale(locale) { text }
+  end
+
+  private
+
+  def answer_text_for(answer, locale)
+    Mobility.with_locale(locale) { answer.text }
   end
 end

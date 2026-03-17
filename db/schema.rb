@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_14_081711) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_17_090000) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -47,7 +47,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_081711) do
     t.integer "level"
     t.json "question_ids"
     t.integer "topic_id", null: false
+    t.index ["topic_id", "level"], name: "index_question_pools_on_topic_id_and_level_unique", unique: true, where: "level IS NOT NULL"
     t.index ["topic_id"], name: "index_question_pools_on_topic_id"
+    t.index ["topic_id"], name: "index_question_pools_on_topic_id_unique_when_level_null", unique: true, where: "level IS NULL"
   end
 
   create_table "question_translations", force: :cascade do |t|

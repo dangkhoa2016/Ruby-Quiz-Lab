@@ -159,12 +159,20 @@ vi:
         updated_success: Cập nhật câu hỏi thành công.
         deleted_success: Đã xóa câu hỏi.
         status_changed: Đã chuyển trạng thái câu hỏi thành %{status}.
+        publish_warning_title: Cảnh báo xuất bản
+        publish_blocked_toast: "Đã lưu thành công, nhưng câu hỏi này chưa thể xuất bản: %{reasons}."
+        publish_blocked_status: Không thể xuất bản câu hỏi vì dữ liệu chưa đầy đủ.
         import_started: Đang import... Kiểm tra lại sau vài giây.
         file_missing: Vui lòng chọn file.
         format_invalid: Chỉ hỗ trợ file .csv hoặc .json
         status_invalid: Trạng thái không hợp lệ.
         archive: Lưu trữ
         update_status: Cập nhật TT ▾
+      publish_blockers:
+        missing_question_translations: Thiếu nội dung câu hỏi ở một hoặc nhiều ngôn ngữ
+        insufficient_answers: Cần ít nhất 4 đáp án
+        missing_answer_translations: Có đáp án bị thiếu nội dung ở một hoặc nhiều ngôn ngữ
+        missing_correct_answer: Chưa chọn đáp án đúng
       import_files:
         upload_title: Tải lên file CSV hoặc JSON
         select_file: Chọn file

@@ -15,6 +15,8 @@ class Admin::QuestionsController < Admin::BaseController
   def create
     @question = Question.new(question_params)
     @question.created_by_user = current_user
+    apply_publish_rules(@question)
+
     if @question.save
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.created_success")
@@ -29,7 +31,10 @@ class Admin::QuestionsController < Admin::BaseController
   end
 
   def update
-    if @question.update(question_params)
+    @question.assign_attributes(question_params)
+    apply_publish_rules(@question)
+
+    if @question.save
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.updated_success")
     else
@@ -46,7 +51,15 @@ class Admin::QuestionsController < Admin::BaseController
   def update_status
     new_status = params[:status]
     if Question.statuses.key?(new_status)
+      if new_status == "published" && @question.publish_blockers.any?
+        add_publish_warning_toast(@question)
+        redirect_back fallback_location: admin_questions_path,
+                      alert: I18n.t("admin.question.messages.publish_blocked_status")
+        return
+      end
+
       @question.update!(status: new_status)
+      QuestionPool.refresh_for!(@question)
       status_label = I18n.t("admin.question.filter.#{new_status}", default: new_status.to_s)
       redirect_back fallback_location: admin_questions_path,
                     notice: I18n.t("admin.question.messages.status_changed", status: status_label)
@@ -88,11 +101,12 @@ class Admin::QuestionsController < Admin::BaseController
       :topic_id,
       :level,
       :status,
+      :correct_index,
       :text_vi, :text_en, :text_ja,
       answers_attributes: [:id, :text_vi, :text_en, :text_ja, :is_correct]
     )
-    
-    correct_index = params.dig(:question, :correct_index).to_s
+
+    correct_index = raw.delete(:correct_index).to_s
     if raw[:answers_attributes].present?
       raw[:answers_attributes].each do |idx, ans|
         ans[:is_correct] = (idx == correct_index)
@@ -107,5 +121,28 @@ class Admin::QuestionsController < Admin::BaseController
     FileUtils.mkdir_p(tmp.dirname)
     File.binwrite(tmp, uploaded_file.read)
     tmp.to_s
+  end
+
+  def apply_publish_rules(question)
+    blockers = question.publish_blockers
+    return if blockers.empty?
+
+    if question.published?
+      question.status = :draft
+    end
+
+    add_publish_warning_toast(question, blockers)
+  end
+
+  def add_publish_warning_toast(question, blockers = nil)
+    blockers ||= question.publish_blockers
+    return if blockers.empty?
+
+    reasons = blockers.map { |reason| I18n.t("admin.question.publish_blockers.#{reason}") }
+    add_toast(
+      I18n.t("admin.question.messages.publish_blocked_toast", reasons: reasons.join(" • ")),
+      type: :warning,
+      title: I18n.t("admin.question.messages.publish_warning_title")
+    )
   end
 end
