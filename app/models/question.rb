@@ -32,6 +32,11 @@ class Question < ApplicationRecord
   end
 
   def text_for(locale)
+    if association(:translations).loaded?
+      translation = translations.find { |item| item.locale.to_s == locale.to_s }
+      return translation&.text
+    end
+
     Mobility.with_locale(locale) { text }
   end
 

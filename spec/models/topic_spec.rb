@@ -63,5 +63,15 @@ RSpec.describe Topic, type: :model do
         expect(topic.name_for(:ja)).to eq(topic.slug)
       end
     end
+
+    context "when translations are preloaded" do
+      it "uses preloaded translations without calling Mobility lookup" do
+        Mobility.with_locale(:vi) { topic.update!(name: "Chu de preload") }
+        preloaded_topic = Topic.includes(:translations).find(topic.id)
+
+        expect(Mobility).not_to receive(:with_locale)
+        expect(preloaded_topic.name_for(:vi)).to eq("Chu de preload")
+      end
+    end
   end
 end

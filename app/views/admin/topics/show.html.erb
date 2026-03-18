@@ -30,7 +30,7 @@
     </div>
 
     <% I18n.available_locales.each_with_index do |locale, index| %>
-      <% localized_name = Mobility.with_locale(locale) { @topic.name } %>
+      <% localized_name = @topic.name_for(locale) %>
       <div id="topic-detail-tab-panel-<%= index %>" class="<%= index == active_tab_index ? 'block' : 'hidden' %>">
         <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
           <%= t("admin.topic.form.name_placeholder", lang: locale_display_name(locale)) %>

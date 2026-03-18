@@ -2,14 +2,15 @@ class Admin::QuestionsController < Admin::BaseController
   before_action :set_question, only: [:show, :edit, :update, :destroy, :update_status]
 
   def index
-    scope = Question.includes(:topic, :created_by_user).order(created_at: :desc)
+    scope = Question.includes(:created_by_user, :translations, topic: :translations)
+                    .order(created_at: :desc)
     @pagy, @questions = pagy(scope, items: 20)
-    @topics = Topic.includes(:topic_translations).order(:slug)
+    @topics = Topic.includes(:translations).order(:slug)
   end
 
   def new
     @question = Question.new
-    @topics   = Topic.includes(:topic_translations).order(:slug)
+    @topics   = Topic.includes(:translations).order(:slug)
   end
 
   def show; end
@@ -23,13 +24,13 @@ class Admin::QuestionsController < Admin::BaseController
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.created_success")
     else
-      @topics = Topic.includes(:topic_translations).order(:slug)
+      @topics = Topic.includes(:translations).order(:slug)
       render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @topics = Topic.includes(:topic_translations).order(:slug)
+    @topics = Topic.includes(:translations).order(:slug)
   end
 
   def update
@@ -40,7 +41,7 @@ class Admin::QuestionsController < Admin::BaseController
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.updated_success")
     else
-      @topics = Topic.includes(:topic_translations).order(:slug)
+      @topics = Topic.includes(:translations).order(:slug)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -103,7 +104,11 @@ class Admin::QuestionsController < Admin::BaseController
   private
 
   def set_question
-    @question = Question.find(params[:id])
+    scope = Question.all
+    if %w[show edit update].include?(action_name)
+      scope = scope.includes(:translations, answers: :translations)
+    end
+    @question = scope.find(params[:id])
   end
 
   def question_params

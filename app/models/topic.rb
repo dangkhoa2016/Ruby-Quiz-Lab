@@ -16,6 +16,11 @@ class Topic < ApplicationRecord
                    format: { with: /\A[a-z0-9_-]+\z/, message: :invalid_slug_format }
 
   def name_for(locale)
+    if association(:translations).loaded?
+      translation = translations.find { |item| item.locale.to_s == locale.to_s }
+      return translation&.name.presence || slug
+    end
+
     Mobility.with_locale(locale) { name } || slug
   end
 

@@ -25,6 +25,33 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       expect(response).to have_http_status(:success)
       expect(response).to render_template(:show)
     end
+
+    it 'preloads question and answer translations' do
+      question.answers.create!(text_vi: 'Dap an', text_en: 'Answer', text_ja: '回答', is_correct: true)
+
+      get :show, params: { id: question.id }
+
+      loaded_question = assigns(:question)
+      expect(loaded_question.association(:translations)).to be_loaded
+      expect(loaded_question.association(:answers)).to be_loaded
+      expect(loaded_question.answers.first.association(:translations)).to be_loaded
+    end
+  end
+
+  describe 'GET #edit' do
+    it 'preloads topic, question and answer translations for form rendering' do
+      question.answers.create!(text_vi: 'Dap an', text_en: 'Answer', text_ja: '回答', is_correct: true)
+
+      get :edit, params: { id: question.id }
+
+      loaded_question = assigns(:question)
+      topics = assigns(:topics)
+
+      expect(response).to have_http_status(:success)
+      expect(loaded_question.association(:translations)).to be_loaded
+      expect(loaded_question.answers.first.association(:translations)).to be_loaded
+      expect(topics.first.association(:translations)).to be_loaded
+    end
   end
 
   describe 'PATCH #update_status' do

@@ -24,11 +24,29 @@ RSpec.describe Question, type: :model do
     let(:question) { create(:question, :with_translations) }
 
     it "accesses translations correctly" do
-      I18n.locale = :vi
-      expect(question.text).to eq("Vietnamese Question?")
+      I18n.with_locale(:vi) do
+        expect(question.text).to eq("Vietnamese Question?")
+      end
 
-      I18n.locale = :ja
-      expect(question.text).to eq("日本の質問ですか？")
+      I18n.with_locale(:ja) do
+        expect(question.text).to eq("日本の質問ですか？")
+      end
+    end
+  end
+
+  describe "#text_for" do
+    let(:question) { create(:question, :with_translations) }
+
+    it "returns localized text" do
+      expect(question.text_for(:vi)).to eq("Vietnamese Question?")
+      expect(question.text_for(:ja)).to eq("日本の質問ですか？")
+    end
+
+    it "uses preloaded translations without Mobility lookup" do
+      preloaded_question = Question.includes(:translations).find(question.id)
+
+      expect(Mobility).not_to receive(:with_locale)
+      expect(preloaded_question.text_for(:vi)).to eq("Vietnamese Question?")
     end
   end
 end

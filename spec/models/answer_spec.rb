@@ -19,11 +19,29 @@ RSpec.describe Answer, type: :model do
     let(:answer) { create(:answer, :with_translations) }
 
     it "accesses translations correctly" do
-      I18n.locale = :vi
-      expect(answer.text).to eq("Random Vietnamese Answer")
+      I18n.with_locale(:vi) do
+        expect(answer.text).to eq("Random Vietnamese Answer")
+      end
 
-      I18n.locale = :ja
-      expect(answer.text).to eq("答えはランダムです")
+      I18n.with_locale(:ja) do
+        expect(answer.text).to eq("答えはランダムです")
+      end
+    end
+  end
+
+  describe "#text_for" do
+    let(:answer) { create(:answer, :with_translations) }
+
+    it "returns localized text" do
+      expect(answer.text_for(:vi)).to eq("Random Vietnamese Answer")
+      expect(answer.text_for(:ja)).to eq("答えはランダムです")
+    end
+
+    it "uses preloaded translations without Mobility lookup" do
+      preloaded_answer = Answer.includes(:translations).find(answer.id)
+
+      expect(Mobility).not_to receive(:with_locale)
+      expect(preloaded_answer.text_for(:vi)).to eq("Random Vietnamese Answer")
     end
   end
 end

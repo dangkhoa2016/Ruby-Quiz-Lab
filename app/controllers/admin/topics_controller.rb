@@ -2,7 +2,7 @@ class Admin::TopicsController < Admin::BaseController
   before_action :set_topic, only: [:show, :edit, :update, :destroy]
 
   def index
-    @topics = Topic.order(:slug)
+    @topics = Topic.includes(:translations, :questions).order(:slug)
     @pagy, @topics = pagy(@topics)
   end
 
@@ -44,7 +44,9 @@ class Admin::TopicsController < Admin::BaseController
   private
 
   def set_topic
-    @topic = Topic.find(params[:id])
+    scope = Topic.all
+    scope = scope.includes(:translations) if action_name == "show"
+    @topic = scope.find(params[:id])
   end
 
   def topic_params
