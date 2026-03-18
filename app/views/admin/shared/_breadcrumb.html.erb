@@ -1,8 +1,8 @@
-<% if breadcrumbs.present? %>
-  <nav aria-label="Breadcrumb" class="hidden sm:block mb-0.5">
-    <ol class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+<% if breadcrumbs.present? && breadcrumbs.size > 1 %>
+  <nav aria-label="Breadcrumb" class="hidden sm:block min-w-0">
+    <ol class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 min-w-0">
       <% breadcrumbs.each_with_index do |crumb, index| %>
-        <li class="truncate">
+        <li class="truncate max-w-[18rem] lg:max-w-[28rem]">
           <% if crumb[:path].present? && index < breadcrumbs.length - 1 %>
             <%= link_to crumb[:label], crumb[:path], class: "hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" %>
           <% else %>

@@ -53,21 +53,11 @@ module ApplicationHelper
 
   def admin_breadcrumbs
     dashboard_label = t("admin.layout.menu.dashboard")
-    return [{ label: dashboard_label, path: nil }] if controller_name == "dashboard" && action_name == "index"
+    return [] if controller_name == "dashboard" && action_name == "index"
 
     crumbs = [{ label: dashboard_label, path: admin_root_path }]
     section_path = admin_index_path_for_controller
-    crumbs << { label: admin_section_label, path: section_path }
-
-    current_label = if content_for?(:page_heading)
-                      content_for(:page_heading)
-                    elsif content_for?(:page_title)
-                      content_for(:page_title)
-                    else
-                      admin_action_label
-                    end
-
-    crumbs << { label: current_label, path: nil }
+    crumbs << { label: admin_section_label, path: section_path || nil }
     crumbs
   end
 

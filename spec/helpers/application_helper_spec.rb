@@ -31,24 +31,23 @@ RSpec.describe ApplicationHelper, type: :helper do
       allow(helper).to receive(:action_name).and_return('show')
     end
 
-    it 'uses page_title as current breadcrumb label when provided' do
+    it 'returns only hierarchy breadcrumbs without current page label' do
       helper.content_for(:page_title, 'Topic Details')
 
       crumbs = helper.admin_breadcrumbs
 
-      expect(crumbs.size).to eq(3)
-      expect(crumbs.last[:label]).to eq('Topic Details')
-      expect(crumbs.last[:path]).to be_nil
+      expect(crumbs.size).to eq(2)
+      expect(crumbs.first[:path]).to eq(helper.admin_root_path)
+      expect(crumbs.last[:label]).to eq(helper.admin_section_label)
     end
 
-    it 'returns dashboard-only breadcrumb for dashboard index' do
+    it 'returns no breadcrumbs for dashboard index' do
       allow(helper).to receive(:controller_name).and_return('dashboard')
       allow(helper).to receive(:action_name).and_return('index')
 
       crumbs = helper.admin_breadcrumbs
 
-      expect(crumbs.size).to eq(1)
-      expect(crumbs.first[:path]).to be_nil
+      expect(crumbs).to eq([])
     end
   end
 end
