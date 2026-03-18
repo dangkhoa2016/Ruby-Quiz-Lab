@@ -14,6 +14,7 @@ ja:
       topic:
         slug: スラグ
         name: トピック名
+        name_en: トピック名 (英語)
         description: 説明
         status: ステータス
       question:
@@ -84,6 +85,7 @@ ja:
         submit: 保存
         slug: スラグ (一意のキー)
         slug_placeholder: 例：mathematics
+        slug_auto_hint: 英語のトピック名を入力すると、スラグは空欄時に自動生成されます。
         translation_title: 言語別のトピック名
         name_placeholder: トピック名 (%{lang})
         save: 保存

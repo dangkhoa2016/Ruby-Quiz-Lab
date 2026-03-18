@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :topic do
-    slug { Faker::Internet.unique.slug.gsub(/[^a-z0-9_-]/, '') }
+    sequence(:name_en) { |n| "Topic #{n}" }
+    slug { nil }
     status { 0 }
 
     trait :with_translations do

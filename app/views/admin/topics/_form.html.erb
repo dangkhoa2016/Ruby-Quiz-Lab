@@ -12,7 +12,11 @@
 
   <div>
     <%= f.label :slug, t("admin.topic.form.slug"), class: ui_label_class %>
-    <%= f.text_field :slug, class: ui_input_underline_class, placeholder: t("admin.topic.form.slug_placeholder") %>
+    <%= f.text_field :slug,
+          class: ui_input_underline_class,
+          placeholder: t("admin.topic.form.slug_placeholder"),
+          data: { topic_slug_target: "slug" } %>
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400"><%= t("admin.topic.form.slug_auto_hint") %></p>
   </div>
 
   <div class="border rounded-md shadow-sm bg-white dark:bg-gray-800">
@@ -32,11 +36,47 @@
         <% locale_name = locale_display_name(locale) %>
         <div id="<%= tab_prefix %>-tab-panel-<%= index %>" class="<%= index == active_tab_index ? 'block' : 'hidden' %>">
           <%= f.label "name_#{locale}", t("admin.topic.form.name_placeholder", lang: locale_name), class: ui_label_class %>
-          <%= f.text_field "name_#{locale}", class: ui_input_underline_class, placeholder: t("admin.topic.form.name_placeholder", lang: locale_name) %>
+          <%= f.text_field "name_#{locale}",
+                class: ui_input_underline_class,
+                placeholder: t("admin.topic.form.name_placeholder", lang: locale_name),
+                data: (locale.to_s == "en" ? { topic_slug_target: "englishName" } : {}) %>
         </div>
       <% end %>
     </div>
   </div>
+
+  <script>
+    (() => {
+      const slugInput = document.querySelector('input[data-topic-slug-target="slug"]');
+      const englishNameInput = document.querySelector('input[data-topic-slug-target="englishName"]');
+      if (!slugInput || !englishNameInput) return;
+
+      const toSlug = (value) => {
+        return value
+          .toString()
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-');
+      };
+
+      let slugTouched = slugInput.value.trim().length > 0;
+
+      slugInput.addEventListener('input', () => {
+        slugTouched = true;
+      });
+
+      englishNameInput.addEventListener('input', () => {
+        if (slugTouched) return;
+        slugInput.value = toSlug(englishNameInput.value);
+      });
+
+      if (!slugTouched && englishNameInput.value.trim().length > 0) {
+        slugInput.value = toSlug(englishNameInput.value);
+      }
+    })();
+  </script>
 
   <div class="flex items-center">
     <%= f.check_box :status, { class: ui_checkbox_class }, 1, 0 %>

@@ -14,6 +14,7 @@ vi:
       topic:
         slug: Slug
         name: Tên chủ đề
+        name_en: Tên chủ đề (English)
         description: Mô tả
         status: Trạng thái
       question:
@@ -84,6 +85,7 @@ vi:
         submit: Lưu thay đổi
         slug: Slug (khoá duy nhất)
         slug_placeholder: 'vi-du: mathematics'
+        slug_auto_hint: Slug sẽ tự sinh từ tên tiếng Anh nếu để trống.
         translation_title: Tên chủ đề theo ngôn ngữ
         name_placeholder: Tên chủ đề (%{lang})
         save: Lưu

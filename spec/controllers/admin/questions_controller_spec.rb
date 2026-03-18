@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Admin::QuestionsController, type: :controller do
   ActiveJob::Base.queue_adapter = :test
   let(:admin) { User.create!(name: 'Admin User', email: "admin_#{SecureRandom.hex(4)}@example.com", password: 'password', role: 'admin') }
-  let(:topic) { Topic.create!(slug: "ruby_#{SecureRandom.hex(4)}") }
+  let(:topic) { Topic.create!(slug: "ruby_#{SecureRandom.hex(4)}", name_en: "Ruby") }
   let(:question) { Question.create!(topic: topic, created_by_user: admin, level: 'easy', text: 'Sample text', text_en: 'Sample text EN') }
 
   before do

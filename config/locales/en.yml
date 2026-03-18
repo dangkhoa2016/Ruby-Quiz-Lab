@@ -14,6 +14,7 @@ en:
       topic:
         slug: Slug
         name: Topic Name
+        name_en: Topic Name (English)
         description: Description
         status: Status
       question:
@@ -84,6 +85,7 @@ en:
         submit: Submit
         slug: Slug (unique key)
         slug_placeholder: e.g., mathematics
+        slug_auto_hint: Slug is generated automatically from the English topic name when left blank.
         translation_title: Topic Name by Language
         name_placeholder: Topic Name (%{lang})
         save: Save
