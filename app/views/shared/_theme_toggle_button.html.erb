@@ -8,7 +8,7 @@
   var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
   // Change the icons inside the button based on previous settings
-  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
       themeToggleLightIcon.classList.remove('hidden');
   } else {
       themeToggleDarkIcon.classList.remove('hidden');

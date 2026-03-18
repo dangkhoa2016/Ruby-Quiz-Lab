@@ -146,8 +146,7 @@
                       <%# Invisible actual radio button %>
                        <input type="radio" name="question[correct_index]" value="<%= i %>"
                          <%= "checked" if i == correct_idx %>
-                             onchange="syncCorrectAnswer(<%= i %>)"
-                             class="answer-radio-<%= i %> sr-only">
+                             class="answer-radio answer-radio-<%= i %> sr-only">
 
                       <% if locale == I18n.available_locales.first && answer.persisted? %>
                         <input type="hidden" name="question[answers_attributes][<%= i %>][id]" value="<%= answer.id %>">
@@ -172,12 +171,12 @@
                             <% end %>
                           </div>
                           
-                          <div class="mt-1" onclick="event.preventDefault();">
+                          <div class="mt-1">
                             <input type="text"
                                name="question[answers_attributes][<%= i %>][text_<%= locale %>]"
                                value="<%= answer.send("text_#{locale}") %>"
                                placeholder="<%= t("admin.question.form.answer_placeholder", num: i + 1, lang: locale_name) %>"
-                               class="<%= ui_input_underline_class(is_checked ? 'text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30' : 'text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>">
+                             class="answer-text-input <%= ui_input_underline_class(is_checked ? 'text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30' : 'text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>">
                           </div>
                         </div>
                       </div>
@@ -196,46 +195,59 @@
   </div>
 
   <script>
-    window.answerInputCheckedClass = "<%= j ui_input_underline_class('text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30') %>";
-    window.answerInputDefaultClass = "<%= j ui_input_underline_class('text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>";
-    window.answerCheckedIconHtml = "<%= j ui_icon('check-small', classes: 'h-3.5 w-3.5') %>";
+    (() => {
+      const answerInputCheckedClass = "<%= j ui_input_underline_class('text-indigo-900 dark:text-indigo-200 group-hover:bg-indigo-50/50 dark:group-hover:bg-indigo-900/30') %>";
+      const answerInputDefaultClass = "<%= j ui_input_underline_class('text-gray-900 dark:text-gray-100 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/50') %>";
+      const answerCheckedIconHtml = "<%= j ui_icon('check-small', classes: 'h-3.5 w-3.5') %>";
 
-    function syncCorrectAnswer(index) {
-      // Update radio visually across all tabs
-      document.querySelectorAll('input[type="radio"][name="question[correct_index]"]').forEach(function(r) {
-        r.checked = (r.value === String(index));
+      const syncCorrectAnswer = (index) => {
+        // Keep radio selection in sync across all locale tabs.
+        document.querySelectorAll('input[type="radio"][name="question[correct_index]"]').forEach((radio) => {
+          radio.checked = (radio.value === String(index));
+        });
+
+        const correctAnswerIndexBadge = document.getElementById('correct-answer-index');
+        if (correctAnswerIndexBadge) {
+          correctAnswerIndexBadge.textContent = String(index + 1);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          document.querySelectorAll('.answer-card-' + i).forEach((card) => {
+            const circle = card.querySelector('.rounded-full');
+            const titleDiv = card.querySelector('.uppercase');
+            const inputField = card.querySelector('input[type="text"]');
+            if (!circle || !titleDiv || !inputField) return;
+
+            if (i === index) {
+              card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-indigo-50/50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 ring-1 ring-indigo-500 dark:ring-indigo-500";
+              circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-transparent bg-indigo-600 text-white";
+              circle.innerHTML = answerCheckedIconHtml;
+              titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-indigo-700 dark:text-indigo-400";
+              titleDiv.innerHTML = "<span># " + (i + 1) + "</span> <span class='bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px]'><%= j t('admin.question.form.correct') %></span>";
+              inputField.className = "answer-text-input " + answerInputCheckedClass;
+            } else {
+              card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700";
+              circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 group-hover:border-indigo-400";
+              circle.innerHTML = "";
+              titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-gray-500 dark:text-gray-400";
+              titleDiv.innerHTML = "<span># " + (i + 1) + "</span>";
+              inputField.className = "answer-text-input " + answerInputDefaultClass;
+            }
+          });
+        }
+      };
+
+      document.querySelectorAll('.answer-radio').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (radio.checked) syncCorrectAnswer(Number(radio.value));
+        });
       });
 
-      const correctAnswerIndexBadge = document.getElementById('correct-answer-index');
-      if (correctAnswerIndexBadge) {
-        correctAnswerIndexBadge.textContent = String(index + 1);
-      }
-
-      // Update styling dynamically
-      for(let i=0; i<4; i++) {
-        document.querySelectorAll('.answer-card-' + i).forEach(function(card) {
-          const circle = card.querySelector('.rounded-full');
-          const titleDiv = card.querySelector('.uppercase');
-          const inputField = card.querySelector('input[type="text"]');
-          
-          if(i == index) {
-            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-indigo-50/50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 ring-1 ring-indigo-500 dark:ring-indigo-500";
-            circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-transparent bg-indigo-600 text-white";
-            circle.innerHTML = window.answerCheckedIconHtml;
-            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-indigo-700 dark:text-indigo-400";
-            titleDiv.innerHTML = "<span># " + (i+1) + "</span> <span class='bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px]'><%= j t('admin.question.form.correct') %></span>";
-            inputField.className = window.answerInputCheckedClass;
-          } else {
-            card.className = "answer-card-" + i + " group relative flex cursor-pointer rounded-xl border p-4 shadow-sm focus:outline-none transition-all duration-200 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:border-indigo-200 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-700";
-            circle.className = "h-5 w-5 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 group-hover:border-indigo-400";
-            circle.innerHTML = "";
-            titleDiv.className = "text-xs font-semibold uppercase tracking-wider mb-1.5 flex items-center justify-between text-gray-500 dark:text-gray-400";
-            titleDiv.innerHTML = "<span># " + (i+1) + "</span>";
-            inputField.className = window.answerInputDefaultClass;
-          }
-        });
-      }
-    }
+      document.querySelectorAll('.answer-text-input').forEach((input) => {
+        input.addEventListener('click', (event) => event.stopPropagation());
+        input.addEventListener('mousedown', (event) => event.stopPropagation());
+      });
+    })();
   </script>
 
   <div class="flex justify-end gap-3 pt-6">

@@ -71,7 +71,7 @@
           });
 
           var delay = parseInt(toast.dataset.toastDelay || "5000", 10);
-          window.setTimeout(function() { hideToast(toast); }, delay);
+          setTimeout(function() { hideToast(toast); }, delay);
 
           var closeButton = toast.querySelector("[data-toast-close]");
           if (closeButton) {

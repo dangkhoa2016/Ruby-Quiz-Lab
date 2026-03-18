@@ -9,10 +9,16 @@
 <% button_inactive_class = local_assigns[:button_inactive_class].presence || "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600" %>
 
 <div class="<%= wrapper_class %>">
-  <nav class="<%= nav_class %>" aria-label="Tabs">
+  <nav class="<%= nav_class %>" aria-label="Tabs"
+       data-locale-tabs-nav
+       data-locale-tab-prefix="<%= tab_prefix %>"
+       data-locale-tab-total-tabs="<%= locales.size %>"
+       data-locale-tab-active-index="<%= active_tab_index %>"
+       data-locale-tab-animate-class="<%= animate_class %>">
     <% locales.each_with_index do |locale, index| %>
       <button type="button"
-              onclick="switchLocaleTab('<%= j tab_prefix %>', <%= index %>, <%= locales.size %>, '<%= j animate_class %>')"
+              data-locale-tab-trigger
+              data-locale-tab-index="<%= index %>"
               id="<%= tab_prefix %>-tab-btn-<%= index %>"
               class="<%= index == active_tab_index ? button_active_class : button_inactive_class %> <%= button_base_class %>">
         <span class="text-lg"><%= locale_flag(locale) %></span> <%= locale_display_name(locale) %>
@@ -22,29 +28,48 @@
 </div>
 
 <script>
-  window.switchLocaleTab = window.switchLocaleTab || function(prefix, activeIndex, totalTabs, animateClass) {
-    for (let i = 0; i < totalTabs; i++) {
-      const btn = document.getElementById(prefix + '-tab-btn-' + i);
-      const panel = document.getElementById(prefix + '-tab-panel-' + i);
-      if (!btn || !panel) continue;
+  (() => {
+    document.querySelectorAll('[data-locale-tabs-nav]').forEach((nav) => {
+      if (nav.dataset.localeTabsBound === 'true') return;
+      nav.dataset.localeTabsBound = 'true';
 
-      if (i === activeIndex) {
-        btn.classList.add('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
-        btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
-        panel.classList.remove('hidden');
-        if (animateClass) {
-          panel.classList.remove(animateClass);
-          void panel.offsetWidth;
-          panel.classList.add(animateClass);
+      const prefix = nav.dataset.localeTabPrefix;
+      const totalTabs = Number(nav.dataset.localeTabTotalTabs || 0);
+      const animateClass = nav.dataset.localeTabAnimateClass || '';
+
+      const switchLocaleTab = (activeIndex) => {
+        for (let i = 0; i < totalTabs; i++) {
+          const btn = document.getElementById(prefix + '-tab-btn-' + i);
+          const panel = document.getElementById(prefix + '-tab-panel-' + i);
+          if (!btn || !panel) continue;
+
+          if (i === activeIndex) {
+            btn.classList.add('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+            btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+            panel.classList.remove('hidden');
+            if (animateClass) {
+              panel.classList.remove(animateClass);
+              void panel.offsetWidth;
+              panel.classList.add(animateClass);
+            }
+          } else {
+            btn.classList.remove('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
+            btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+            panel.classList.add('hidden');
+            if (animateClass) {
+              panel.classList.remove(animateClass);
+            }
+          }
         }
-      } else {
-        btn.classList.remove('border-indigo-500', 'text-indigo-600', 'dark:text-indigo-400');
-        btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
-        panel.classList.add('hidden');
-        if (animateClass) {
-          panel.classList.remove(animateClass);
-        }
-      }
-    }
-  };
+      };
+
+      nav.querySelectorAll('[data-locale-tab-trigger]').forEach((button) => {
+        button.addEventListener('click', () => {
+          switchLocaleTab(Number(button.dataset.localeTabIndex));
+        });
+      });
+
+      switchLocaleTab(Number(nav.dataset.localeTabActiveIndex || 0));
+    });
+  })();
 </script>
