@@ -171,6 +171,8 @@ ja:
         publish_blocked_toast: "保存は完了しましたが、この問題はまだ公開できません: %{reasons}。"
         publish_blocked_status: この問題は未完成のため公開できません。
         import_started: インポート中... 数秒後に再度確認してください。
+        import_queue_unavailable: インポートキューに一時的に接続できません。数分後に再度お試しください。
+        import_topic_not_found: "slug '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
         file_missing: ファイルを選択してください。
         format_invalid: ".csv または .json ファイルのみサポートされています"
         status_invalid: 無効なステータスです。

@@ -18,11 +18,17 @@ class ImportQuestionsService
 
     ActiveRecord::Base.transaction do
       rows.each_with_index do |row, idx|
-        question = build_question(row)
-        if question.save
-          success_count += 1
-        else
-          errors << { row: idx + 2, messages: question.errors.full_messages }
+        row_number = row_number_for(idx)
+
+        begin
+          question = build_question(row)
+          if question.save
+            success_count += 1
+          else
+            errors << { row: row_number, messages: question.errors.full_messages }
+          end
+        rescue StandardError => e
+          errors << { row: row_number, messages: [e.message] }
         end
       end
       raise ActiveRecord::Rollback if errors.any?
@@ -67,6 +73,11 @@ class ImportQuestionsService
 
   def build_question(row)
     topic = Topic.find_by(slug: row["topic_slug"])
+    if topic.nil?
+      slug = row["topic_slug"].presence || "(blank)"
+      raise ArgumentError, I18n.t("admin.question.messages.import_topic_not_found", slug: slug)
+    end
+
     question_text = normalized_text(row["text"])
 
     answers_attributes = (row["answers"] || []).map do |ans|
@@ -89,6 +100,10 @@ class ImportQuestionsService
       status:             :draft,
       created_by_user:    @admin
     )
+  end
+
+  def row_number_for(index)
+    @format == "csv" ? index + 2 : index + 1
   end
 
   def normalized_text(text_hash)

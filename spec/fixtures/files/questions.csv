@@ -1,1 +1,3 @@
-topic_slug,level\nruby,easy
+topic_slug,level,text_vi,text_en,text_ja,answer1_vi,answer1_en,answer1_ja,answer1_correct,answer2_vi,answer2_en,answer2_ja,answer2_correct,answer3_vi,answer3_en,answer3_ja,answer3_correct,answer4_vi,answer4_en,answer4_ja,answer4_correct
+ruby-core,easy,2+2=?,2+2=?,2+2=?,3,3,3,false,4,4,4,true,5,5,5,false,6,6,6,false
+ruby-core,medium,3+4=?,3+4=?,3+4=?,6,6,6,false,7,7,7,true,8,8,8,false,9,9,9,false

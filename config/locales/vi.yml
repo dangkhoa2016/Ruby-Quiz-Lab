@@ -171,6 +171,8 @@ vi:
         publish_blocked_toast: "Đã lưu thành công, nhưng câu hỏi này chưa thể xuất bản: %{reasons}."
         publish_blocked_status: Không thể xuất bản câu hỏi vì dữ liệu chưa đầy đủ.
         import_started: Đang import... Kiểm tra lại sau vài giây.
+        import_queue_unavailable: Hệ thống import tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
+        import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong file import."
         file_missing: Vui lòng chọn file.
         format_invalid: Chỉ hỗ trợ file .csv hoặc .json
         status_invalid: Trạng thái không hợp lệ.

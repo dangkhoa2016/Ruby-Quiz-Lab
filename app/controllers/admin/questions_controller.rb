@@ -90,6 +90,14 @@ class Admin::QuestionsController < Admin::BaseController
     ImportQuestionsJob.perform_later(file_path, format, current_user.id)
     redirect_to admin_questions_path,
                 notice: t("admin.question.messages.import_started")
+  rescue StandardError => e
+    if queue_unavailable_error?(e)
+      Rails.logger.warn("[QuestionImport] Queue unavailable: #{e.class}: #{e.message}")
+      redirect_to import_admin_questions_path,
+                  alert: t("admin.question.messages.import_queue_unavailable")
+    else
+      raise
+    end
   end
 
   private
@@ -146,5 +154,28 @@ class Admin::QuestionsController < Admin::BaseController
       type: :warning,
       title: I18n.t("admin.question.messages.publish_warning_title")
     )
+  end
+
+  def queue_unavailable_error?(error)
+    queue_error_classes = [
+      "RedisClient::CannotConnectError",
+      "RedisClient::ConnectionError",
+      "RedisClient::UnsupportedServer",
+      "RedisClient::CommandError",
+      "Redis::CannotConnectError",
+      "Errno::ECONNREFUSED"
+    ]
+
+    current = error
+    while current
+      return true if queue_error_classes.include?(current.class.name)
+      if current.message.to_s.include?("requires Redis 6+") ||
+         current.message.to_s.include?("unknown command `HELLO`")
+        return true
+      end
+      current = current.cause
+    end
+
+    false
   end
 end

@@ -113,12 +113,6 @@ RSpec.describe Admin::QuestionsController, type: :controller do
   describe 'POST #import' do
     let(:file) { fixture_file_upload('spec/fixtures/files/questions.csv', 'text/csv') }
 
-    before do
-      # Need a dummy file to upload
-      FileUtils.mkdir_p Rails.root.join('spec/fixtures/files')
-      File.write Rails.root.join('spec/fixtures/files/questions.csv'), 'topic_slug,level\nruby,easy'
-    end
-
     it 'enqueues ImportQuestionsJob and redirects' do
       expect {
         post :import, params: { file: file }

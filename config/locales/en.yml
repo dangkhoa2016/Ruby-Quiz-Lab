@@ -171,6 +171,8 @@ en:
         publish_blocked_toast: "Saved successfully, but this question cannot be published yet: %{reasons}."
         publish_blocked_status: This question cannot be published because it is incomplete.
         import_started: Importing... Check back in a few seconds.
+        import_queue_unavailable: The import queue is temporarily unavailable. Please try again in a few minutes.
+        import_topic_not_found: "Topic with slug '%{slug}' was not found. Please verify topic_slug in your import file."
         file_missing: Please select a file.
         format_invalid: Only .csv or .json files are supported.
         status_invalid: Invalid status.

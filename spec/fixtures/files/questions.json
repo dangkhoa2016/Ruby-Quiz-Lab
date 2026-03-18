@@ -1,33 +1,95 @@
 [
   {
-    "topic_slug": "ruby",
+    "topic_slug": "ruby-core",
     "level": "easy",
     "text": {
-      "en": "What is Ruby?",
-      "vi": "Ruby là gì?",
-      "ja": "Rubyとは何ですか？"
+      "vi": "2+3=?",
+      "en": "2+3=?",
+      "ja": "2+3=?"
     },
     "answers": [
       {
-        "text": { "en": "A programming language", "vi": "Là ngôn ngữ lập trình", "ja": "プログラミング言語" },
+        "id": 1,
+        "text": { "vi": "4", "en": "4", "ja": "4" },
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": { "vi": "5", "en": "5", "ja": "5" },
         "correct": true
       },
       {
-        "text": { "en": "A stone", "vi": "Là một loại đá", "ja": "石" },
+        "id": 3,
+        "text": { "vi": "6", "en": "6", "ja": "6" },
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": { "vi": "7", "en": "7", "ja": "7" },
         "correct": false
       }
     ]
   },
   {
-    "topic_slug": "ruby",
+    "topic_slug": "ruby-core",
     "level": "medium",
     "text": {
-      "en": "What is attr_accessor?",
-      "vi": "attr_accessor là gì?"
+      "vi": "10-4=?",
+      "en": "10-4=?",
+      "ja": "10-4=?"
     },
     "answers": [
-      { "text": { "en": "Creates getter and setter", "vi": "Tạo getter và setter" }, "correct": true },
-      { "text": { "en": "Creates only getter", "vi": "Chỉ tạo getter" }, "correct": false }
+      {
+        "id": 1,
+        "text": { "vi": "5", "en": "5", "ja": "5" },
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": { "vi": "6", "en": "6", "ja": "6" },
+        "correct": true
+      },
+      {
+        "id": 3,
+        "text": { "vi": "7", "en": "7", "ja": "7" },
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": { "vi": "8", "en": "8", "ja": "8" },
+        "correct": false
+      }
+    ]
+  },
+  {
+    "topic_slug": "ruby-core",
+    "level": "hard",
+    "text": {
+      "vi": "3*4=?",
+      "en": "3*4=?",
+      "ja": "3*4=?"
+    },
+    "answers": [
+      {
+        "id": 1,
+        "text": { "vi": "10", "en": "10", "ja": "10" },
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": { "vi": "11", "en": "11", "ja": "11" },
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": { "vi": "12", "en": "12", "ja": "12" },
+        "correct": true
+      },
+      {
+        "id": 4,
+        "text": { "vi": "13", "en": "13", "ja": "13" },
+        "correct": false
+      }
     ]
   }
 ]
