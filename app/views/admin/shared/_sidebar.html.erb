@@ -1,11 +1,24 @@
 <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-indigo-800 text-white transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-300 ease-in-out">
   <div class="h-full flex flex-col">
-    <div class="flex items-center justify-between p-6">
-      <h1 class="text-2xl font-bold truncate"><%= t("admin.layout.title") %></h1>
-      <!-- Close button for mobile -->
-      <button onclick="toggleSidebar()" class="lg:hidden text-white/70 hover:text-white p-1 focus:outline-none shrink-0 border border-transparent rounded-md focus:ring-2 focus:ring-indigo-300">
-        <%= ui_icon("x-mark", classes: "w-6 h-6") %>
-      </button>
+    <div class="p-4 pb-3">
+      <div class="relative overflow-hidden rounded-2xl border border-indigo-500/70 bg-gradient-to-br from-indigo-700 via-indigo-800 to-indigo-900 px-3 py-3 shadow-lg">
+        <div class="absolute -right-6 -top-8 h-20 w-20 rounded-full bg-cyan-300/20 blur-2xl"></div>
+        <div class="absolute -left-8 -bottom-10 h-20 w-20 rounded-full bg-fuchsia-300/15 blur-2xl"></div>
+
+        <div class="relative flex items-start gap-3">
+          <%= image_tag "/icon.png", alt: "RubyQuiz logo", class: "h-10 w-10 shrink-0 rounded-xl border border-white/20 bg-white/10 p-1 shadow-sm" %>
+
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-200/90">Admin Console</p>
+            <h1 class="mt-1 text-lg font-extrabold leading-tight text-white break-words"><%= t("admin.layout.title") %></h1>
+          </div>
+
+          <!-- Close button for mobile -->
+          <button onclick="toggleSidebar()" class="lg:hidden text-white/70 hover:text-white p-1 focus:outline-none shrink-0 border border-transparent rounded-md focus:ring-2 focus:ring-indigo-300">
+            <%= ui_icon("x-mark", classes: "w-6 h-6") %>
+          </button>
+        </div>
+      </div>
     </div>
 
     <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
