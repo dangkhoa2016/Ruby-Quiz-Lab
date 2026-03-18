@@ -184,6 +184,7 @@ ja:
       import_files:
         upload_title: CSVまたはJSONファイルをアップロード
         select_file: ファイルを選択
+        submit_button: インポート開始
         csv_format: CSVフォーマット例
         json_format: JSONフォーマット例
 

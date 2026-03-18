@@ -184,6 +184,7 @@ vi:
       import_files:
         upload_title: Tải lên file CSV hoặc JSON
         select_file: Chọn file
+        submit_button: Bắt đầu import
         csv_format: Format CSV mẫu
         json_format: Format JSON mẫu
 

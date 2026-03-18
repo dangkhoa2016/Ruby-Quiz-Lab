@@ -184,6 +184,7 @@ en:
       import_files:
         upload_title: Upload CSV or JSON file
         select_file: Select file
+        submit_button: Start import
         csv_format: Sample CSV format
         json_format: Sample JSON format
 
