@@ -74,4 +74,48 @@ RSpec.describe "Admin::Topics", type: :request do
       expect(flash[:alert]).to be_present
     end
   end
+
+  describe "GET /admin/topics/options" do
+    context "when current user is not admin" do
+      it "redirects student to root" do
+        sign_in student
+
+        get options_admin_topics_path, params: { q: "ruby" }
+
+        expect(response).to redirect_to(root_path)
+      end
+    end
+
+    context "when current user is admin" do
+      before { sign_in admin }
+
+      it "returns paginated JSON payload" do
+        create_list(:topic, 25)
+
+        get options_admin_topics_path, params: { page: 1 }
+
+        expect(response).to have_http_status(:success)
+        payload = JSON.parse(response.body)
+        expect(payload).to include("items", "pagination")
+        expect(payload["items"].size).to eq(20)
+        expect(payload.dig("pagination", "has_next")).to eq(true)
+        expect(payload.dig("pagination", "next_page")).to eq(2)
+      end
+
+      it "filters by slug or translation name with case-insensitive matching" do
+        topic_slug_match = create(:topic, slug: "ruby-arrays", name_en: "Ruby Arrays")
+        topic_name_match = create(:topic, slug: "collections", name_en: "Array Collections")
+        topic_non_match = create(:topic, slug: "sql-basics", name_en: "SQL Basics")
+
+        get options_admin_topics_path, params: { q: "ArRaY" }
+
+        expect(response).to have_http_status(:success)
+        payload = JSON.parse(response.body)
+        returned_ids = payload.fetch("items").map { |item| item.fetch("id") }
+
+        expect(returned_ids).to include(topic_slug_match.id, topic_name_match.id)
+        expect(returned_ids).not_to include(topic_non_match.id)
+      end
+    end
+  end
 end

@@ -151,6 +151,10 @@ vi:
           header: 'Có %{count} lỗi ngăn câu hỏi này được lưu:'
         topic_label: Chủ đề
         no_topic: Không có chủ đề
+        topic_placeholder: Chọn chủ đề
+        topic_search_placeholder: Tìm theo tên hoặc slug...
+        topic_empty_message: Không tìm thấy chủ đề phù hợp
+        topic_loading_message: Đang tải chủ đề...
         level_label: Độ khó (Level)
         status_label: Trạng thái
         question_text_label: Nội dung câu hỏi

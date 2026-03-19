@@ -151,6 +151,10 @@ ja:
           header: "%{count}つのエラーによりこの問題の保存がブロックされました:"
         topic_label: トピック
         no_topic: トピックなし
+        topic_placeholder: トピックを選択
+        topic_search_placeholder: 名前またはslugで検索...
+        topic_empty_message: 条件に一致するトピックがありません
+        topic_loading_message: トピックを読み込み中...
         level_label: 難易度 (レベル)
         status_label: ステータス
         question_text_label: 問題文

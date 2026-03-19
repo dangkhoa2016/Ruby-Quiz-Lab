@@ -41,6 +41,29 @@ class Admin::TopicsController < Admin::BaseController
     end
   end
 
+  def options
+    scope = Topic.left_outer_joins(:topic_translations)
+                 .includes(:translations)
+                 .distinct
+                 .order(:slug)
+
+    if params[:q].present?
+      keyword = params[:q].to_s.strip.downcase
+      query = "%#{Topic.sanitize_sql_like(keyword)}%"
+      scope = scope.where("LOWER(topics.slug) LIKE :query OR LOWER(topic_translations.name) LIKE :query", query: query)
+    end
+
+    @pagy, topics = pagy(scope, items: 20)
+
+    render json: {
+      items: topics.map { |topic| topic_option_payload(topic) },
+      pagination: {
+        next_page: @pagy.next,
+        has_next: @pagy.next.present?
+      }
+    }
+  end
+
   private
 
   def set_topic
@@ -51,5 +74,12 @@ class Admin::TopicsController < Admin::BaseController
 
   def topic_params
     params.require(:topic).permit(:slug, :name_vi, :name_en, :name_ja, :status)
+  end
+
+  def topic_option_payload(topic)
+    {
+      id: topic.id,
+      text: topic.name_for(I18n.locale)
+    }
   end
 end

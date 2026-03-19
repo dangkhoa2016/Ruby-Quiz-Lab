@@ -151,6 +151,10 @@ en:
           header: "%{count} errors prohibited this question from being saved:"
         topic_label: Topic
         no_topic: No topic
+        topic_placeholder: Select a topic
+        topic_search_placeholder: Search by name or slug...
+        topic_empty_message: No matching topics found
+        topic_loading_message: Loading topics...
         level_label: Level
         status_label: Status
         question_text_label: Question Text

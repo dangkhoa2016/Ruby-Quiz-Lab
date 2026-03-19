@@ -5,7 +5,11 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#index"
 
-    resources :topics
+    resources :topics do
+      collection do
+        get :options
+      end
+    end
     resources :questions do
       collection do
         get  :import

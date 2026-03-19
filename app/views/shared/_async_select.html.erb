@@ -1,0 +1,73 @@
+<% field = local_assigns.fetch(:field) %>
+<% fetch_url = local_assigns.fetch(:fetch_url) %>
+<% selected_id = local_assigns[:selected_id].presence || form.object.public_send(field) %>
+<% has_selected = selected_id.present? %>
+<% selected_text = local_assigns[:selected_text].to_s.presence %>
+<% label_text = local_assigns[:label] %>
+<% placeholder = local_assigns[:placeholder].presence || t("shared.async_select.placeholder", default: "Select") %>
+<% search_placeholder = local_assigns[:search_placeholder].presence || t("shared.async_select.search_placeholder", default: "Search...") %>
+<% empty_message = local_assigns[:empty_message].presence || t("shared.async_select.empty_message", default: "No results") %>
+<% loading_message = local_assigns[:loading_message].presence || t("shared.async_select.loading_message", default: "Loading...") %>
+<% clear_label = local_assigns[:clear_label] %>
+<% wrapper_class = local_assigns[:wrapper_class].presence || "" %>
+<% label_class = local_assigns[:label_class].presence || ui_label_class("text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2") %>
+
+<div class="<%= wrapper_class %>" data-controller="async-select" data-async-select-url-value="<%= fetch_url %>">
+  <% if label_text.present? %>
+    <%= form.label field, label_text, class: label_class %>
+  <% end %>
+
+  <div class="relative">
+    <%= form.hidden_field field, value: selected_id, data: { async_select_target: "hidden" } %>
+
+    <button type="button"
+            data-action="click->async-select#toggle"
+            class="<%= ui_select_class("text-left flex items-center justify-between gap-3") %>">
+      <span data-async-select-target="triggerLabel" class="truncate <%= selected_text.present? ? 'text-gray-900 dark:text-gray-100' : 'text-gray-400 dark:text-gray-500' %>">
+        <%= selected_text || placeholder %>
+      </span>
+      <span class="text-gray-400">
+        <%= ui_icon("chevron-down", classes: "h-4 w-4") %>
+      </span>
+    </button>
+
+    <div data-async-select-target="panel"
+         class="hidden absolute left-0 right-0 z-40 mt-2 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
+      <div class="p-2 border-b border-gray-100 dark:border-gray-700">
+        <input type="search"
+               data-async-select-target="search"
+               data-action="input->async-select#onSearch"
+               class="<%= ui_input_class("py-2") %>"
+               placeholder="<%= search_placeholder %>">
+      </div>
+
+      <% if clear_label.present? %>
+        <button type="button"
+                data-async-select-target="clear"
+                data-action="click->async-select#clearSelection"
+                class="<%= class_names('w-full px-3 py-2 text-left text-sm font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700/70 border-b border-gray-100 dark:border-gray-700', ('hidden' unless has_selected)) %>">
+          <%= clear_label %>
+        </button>
+      <% end %>
+
+      <div data-async-select-target="options"
+           data-action="scroll->async-select#onScroll"
+           class="max-h-60 overflow-y-auto py-1">
+      </div>
+
+      <p data-async-select-target="empty"
+         class="hidden px-3 py-3 text-sm text-gray-500 dark:text-gray-400">
+        <%= empty_message %>
+      </p>
+
+      <div data-async-select-target="loading"
+           class="hidden flex items-center gap-2 px-3 py-3 text-sm text-gray-500 dark:text-gray-400">
+        <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-indigo-500"></span>
+        <span><%= loading_message %></span>
+      </div>
+    </div>
+  </div>
+
+  <span data-async-select-target="placeholder"
+        class="hidden"><%= placeholder %></span>
+</div>

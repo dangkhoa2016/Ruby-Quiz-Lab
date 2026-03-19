@@ -28,18 +28,17 @@
         
         <div class="space-y-6">
           <%# Topic %>
-          <div>
-            <%= f.label :topic_id, t("admin.question.form.topic_label"), class: "block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2" %>
-            <div class="relative">
-              <%= f.select :topic_id,
-                    options_from_collection_for_select(@topics, :id, ->(t) { t.name_for(I18n.locale) }, question.topic_id),
-                    { include_blank: t("admin.question.form.no_topic") },
-                    class: ui_select_class %>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
-                <%= ui_icon("chevron-down", classes: "h-4 w-4") %>
-              </div>
-            </div>
-          </div>
+          <%= render "shared/async_select",
+                     form: f,
+                     field: :topic_id,
+                     label: t("admin.question.form.topic_label"),
+                     fetch_url: options_admin_topics_path,
+                     selected_text: question.topic&.name_for(I18n.locale),
+                     placeholder: t("admin.question.form.topic_placeholder"),
+                     search_placeholder: t("admin.question.form.topic_search_placeholder"),
+                     empty_message: t("admin.question.form.topic_empty_message"),
+                     loading_message: t("admin.question.form.topic_loading_message"),
+                     clear_label: t("admin.question.form.no_topic") %>
 
           <%# Level %>
           <div>

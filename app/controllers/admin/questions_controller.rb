@@ -5,12 +5,10 @@ class Admin::QuestionsController < Admin::BaseController
     scope = Question.includes(:created_by_user, :translations, topic: :translations)
                     .order(created_at: :desc)
     @pagy, @questions = pagy(scope, items: 20)
-    @topics = Topic.includes(:translations).order(:slug)
   end
 
   def new
     @question = Question.new
-    @topics   = Topic.includes(:translations).order(:slug)
   end
 
   def show; end
@@ -24,13 +22,11 @@ class Admin::QuestionsController < Admin::BaseController
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.created_success")
     else
-      @topics = Topic.includes(:translations).order(:slug)
       render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @topics = Topic.includes(:translations).order(:slug)
   end
 
   def update
@@ -41,7 +37,6 @@ class Admin::QuestionsController < Admin::BaseController
       QuestionPool.refresh_for!(@question)
       redirect_to admin_questions_path, notice: t("admin.question.messages.updated_success")
     else
-      @topics = Topic.includes(:translations).order(:slug)
       render :edit, status: :unprocessable_entity
     end
   end
