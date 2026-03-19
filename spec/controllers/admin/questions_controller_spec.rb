@@ -98,11 +98,11 @@ RSpec.describe Admin::QuestionsController, type: :controller do
     end
 
     context 'with invalid parameters' do
-      it 'renders new template and returns unprocessable_entity' do
+      it 'renders new template and returns unprocessable_content' do
         expect {
           post :create, params: { question: { level: 'easy' } } # Missing topic_id & text
         }.to change(Question, :count).by(0)
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -117,10 +117,10 @@ RSpec.describe Admin::QuestionsController, type: :controller do
     end
 
     context 'with invalid params' do
-      it 'does not update and returns unprocessable_entity' do
+      it 'does not update and returns unprocessable_content' do
         patch :update, params: { id: question.id, question: { topic_id: nil, text_en: '', text_vi: '', text_ja: '' } }
         expect(question.reload.topic_id).not_to be_nil
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
