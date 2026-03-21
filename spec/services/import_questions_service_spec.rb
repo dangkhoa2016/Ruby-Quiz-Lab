@@ -66,5 +66,34 @@ RSpec.describe ImportQuestionsService do
       expect(Question.count).to eq(0)
       expect(File.exist?(invalid_json_path)).to be_falsey
     end
+
+    it 'tracks validating and saving progress in batches' do
+      question_import = QuestionImport.create!(
+        admin: admin,
+        file_name: 'questions.json',
+        file_format: 'json',
+        status: :queued
+      )
+
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_prepend_to)
+
+      stub_const('ImportQuestionsService::SAVE_BATCH_SIZE', 2)
+      stub_const('ImportQuestionsService::PROGRESS_BATCH_SIZE', 1)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin, progress: question_import)
+
+      expect(result.success_count).to eq(3)
+
+      question_import.reload
+      expect(question_import).to be_stage_saving
+      expect(question_import.total_rows).to eq(3)
+      expect(question_import.processed_rows).to eq(3)
+      expect(question_import.save_batch_size).to eq(2)
+      expect(question_import.save_total_batches).to eq(2)
+      expect(question_import.save_processed_batches).to eq(2)
+      expect(question_import.success_count).to eq(3)
+      expect(question_import.error_count).to eq(0)
+    end
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_19_103000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_21_091500) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -54,6 +54,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_103000) do
     t.text "last_error"
     t.integer "processed_rows", default: 0, null: false
     t.string "provider_job_id"
+    t.integer "save_batch_size", default: 50, null: false
+    t.integer "save_processed_batches", default: 0, null: false
+    t.integer "save_total_batches", default: 0, null: false
+    t.integer "stage", default: 0, null: false
     t.datetime "started_at"
     t.integer "status", default: 0, null: false
     t.integer "success_count", default: 0, null: false

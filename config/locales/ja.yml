@@ -1,6 +1,9 @@
 ---
 ja:
   app_name: RubyQuizLab
+  time:
+    formats:
+      short: "%Y/%m/%d %H:%M"
   nav:
     login: ログイン
     logout: ログアウト
@@ -203,23 +206,32 @@ ja:
       import_progress:
         title: 最新のインポート進捗
         empty: 最近のインポート履歴はありません。
+        timeline:
+          uploading: アップロード中
+          processing: 処理中
+          validating: 検証中
+          saving: 保存中
+        timeline_states:
+          completed: 完了
+          active: 実行中
+          pending: 待機中
         statuses:
           queued: キュー待ち
           processing: 処理中
           completed: 完了
           failed: 失敗
         stages:
-          queued: キュー待ち
-          preparing: 準備中
+          queued: アップロード完了、処理待ち
+          processing: ファイル処理中
           validating: データ検証中
-          persisting: データベース保存中
+          saving: データベース保存中
           completed: 完了
           failed: 失敗
         stage_descriptions:
-          queued: Sidekiq がこのインポートを処理するのを待っています。
-          preparing: インポートファイルを開いて処理の準備をしています。
-          validating: "%{processed}/%{total} 行を検証しました。現在の進捗はファイル解析と検証工程を表しています。"
-          persisting: "検証が完了しました。Sidekiq が %{count} 件の有効な問題をデータベースに保存しています。"
+          queued: ファイルのアップロードは完了しました。バックグラウンドワーカーの開始を待っています。
+          processing: インポートファイルを開き、内容を解析して総レコード数を計算しています。
+          validating: "正しいレコードは保存待ちとして準備されます。"
+          saving: "1バッチ最大 %{batch_size} 件で、バッチ %{current_batch}/%{total_batches} をデータベースへ保存しています。"
           completed: インポートは正常に完了しました。
           failed: 検証または処理中のエラーによりインポートが停止しました。
         rows: "%{processed}/%{total} 行"
@@ -228,12 +240,25 @@ ja:
         error_count: "エラー: %{count}"
         eta: "残り目安: %{value}"
         finished_at: "完了時刻: %{value}"
+        validation_counter: "%{current}/%{total} レコード"
+        saving_counter: "バッチ %{current}/%{total} • %{batch_size} 件/バッチ"
+        batch_summary: "%{size} 件ごとのバッチで保存中。%{current}/%{total} バッチ完了。"
         running_hint: "インポート実行中: %{processed}/%{total}"
+        detail_bars:
+          validating: 検証進捗
+          saving: 保存進捗
+        upload:
+          detail_label: アップロードデータ
+          waiting: ファイルをサーバーへアップロード中です。完了後にバックグラウンド処理へ移行します。
+          progress: "%{loaded} / %{total}"
+          progress_without_total: "%{loaded} をアップロード済み"
         metrics:
+          overall: 全体進捗
           progress: 進捗
+          stage: 現在の工程
           succeeded: 成功
-          validated: 検証済み
-          imported: 保存済み
+          valid: 有効
+          imported: インポート済み
           errors: エラー
           eta: 残り時間
           finished: 完了時刻
@@ -241,7 +266,7 @@ ja:
         flash:
           success_title: インポート完了
           error_title: インポート失敗
-          success_message: "%{file_name} のインポートが完了しました。成功: %{count} 件、エラー: %{errors} 件。"
+          success_message: "%{file_name} のインポートが完了しました。%{count} 件をインポートし、エラーは %{errors} 件でした。"
           error_message: "%{file_name} のインポートは %{errors} 件のエラーで失敗しました。詳細: %{reason}"
           unknown_error: インポート中に不明なエラーが発生しました。
 

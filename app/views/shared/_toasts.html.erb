@@ -13,6 +13,10 @@
     function hideToast(toast) {
       if (!toast || toast.dataset.toastClosing === "1") return;
       toast.dataset.toastClosing = "1";
+      if (toast.__toastHideTimeoutId) {
+        clearTimeout(toast.__toastHideTimeoutId);
+        toast.__toastHideTimeoutId = null;
+      }
       toast.classList.remove("opacity-100", "translate-x-0");
       toast.classList.add("opacity-0", "translate-x-8");
       setTimeout(function() { toast.remove(); }, 260);
@@ -28,17 +32,23 @@
       });
 
       var delay = parseInt(toast.dataset.toastDelay || "5000", 10);
-      setTimeout(function() { hideToast(toast); }, delay);
-
-      var closeButton = toast.querySelector("[data-toast-close]");
-      if (closeButton) {
-        closeButton.addEventListener("click", function() { hideToast(toast); });
-      }
+      toast.__toastHideTimeoutId = setTimeout(function() { hideToast(toast); }, delay);
     }
 
     window.initializeToastStack = function(root) {
       (root || document).querySelectorAll("[data-toast]").forEach(setupToast);
     };
+
+    document.addEventListener("click", function(event) {
+      var closeButton = event.target.closest("[data-toast-close]");
+      if (!closeButton) return;
+
+      var toast = closeButton.closest("[data-toast]");
+      if (!toast) return;
+
+      event.preventDefault();
+      hideToast(toast);
+    });
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function() {

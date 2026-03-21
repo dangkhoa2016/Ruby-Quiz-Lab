@@ -1,5 +1,6 @@
 class ImportQuestionsService
   PROGRESS_BATCH_SIZE = 5
+  SAVE_BATCH_SIZE = QuestionImport::SAVE_BATCH_SIZE
 
   Result = Struct.new(:success_count, :errors, keyword_init: true)
 
@@ -19,13 +20,7 @@ class ImportQuestionsService
     staged_questions = []
     errors = []
 
-    @progress&.update!(
-      total_rows: rows.size,
-      processed_rows: 0,
-      success_count: 0,
-      error_count: 0,
-      last_error: nil
-    )
+    @progress&.mark_validating!(total_rows: rows.size)
 
     rows.each_with_index do |row, idx|
       row_number = row_number_for(idx)
@@ -51,9 +46,7 @@ class ImportQuestionsService
     end
 
     if errors.empty?
-      ActiveRecord::Base.transaction do
-        staged_questions.each(&:save!)
-      end
+      persist_in_batches(staged_questions, errors)
     else
       staged_questions.clear
     end
@@ -61,6 +54,7 @@ class ImportQuestionsService
     final_success_count = errors.any? ? 0 : staged_questions.size
 
     @progress&.update!(
+      stage: errors.any? ? :validating : :saving,
       processed_rows: rows.size,
       success_count: final_success_count,
       error_count: errors.size,
@@ -187,10 +181,33 @@ class ImportQuestionsService
     return if @progress.blank?
     return unless force
 
-    @progress.update!(
+    @progress.update_validation_progress!(
       processed_rows: processed_rows,
       success_count: success_count,
       error_count: error_count
     )
+  end
+
+  def persist_in_batches(staged_questions, errors)
+    return if staged_questions.empty?
+
+    total_batches = (staged_questions.size.to_f / SAVE_BATCH_SIZE).ceil
+    @progress&.mark_saving!(
+      total_batches: total_batches,
+      batch_size: SAVE_BATCH_SIZE,
+      success_count: staged_questions.size,
+      error_count: errors.size
+    )
+
+    staged_questions.each_slice(SAVE_BATCH_SIZE).with_index(1) do |batch, batch_index|
+      ActiveRecord::Base.transaction do
+        batch.each(&:save!)
+      end
+
+      @progress&.update_saving_progress!(
+        save_processed_batches: batch_index,
+        error_count: errors.size
+      )
+    end
   end
 end

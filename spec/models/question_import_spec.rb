@@ -60,5 +60,81 @@ RSpec.describe QuestionImport, type: :model do
 
       expect(question_import.percent_complete).to eq(100)
     end
+
+    it 'keeps queued imports at the upload checkpoint' do
+      queued_import = described_class.new(status: :queued, stage: :queued)
+
+      expect(queued_import.percent_complete).to eq(25)
+    end
+
+    it 'treats legacy processing state as the start of validating' do
+      processing_import = described_class.new(status: :processing, stage: :processing, total_rows: 100)
+
+      expect(processing_import.percent_complete).to eq(35)
+      expect(processing_import.stage_label).to eq(
+        I18n.t('admin.question.import_progress.stages.validating')
+      )
+    end
+
+    it 'maps validating progress into the overall progress bar' do
+      question_import = described_class.new(
+        status: :processing,
+        stage: :validating,
+        total_rows: 100,
+        processed_rows: 40
+      )
+
+      expect(question_import.validating_progress_percent).to eq(40)
+      expect(question_import.percent_complete).to eq(51)
+    end
+
+    it 'maps saving batch progress into the overall progress bar' do
+      question_import = described_class.new(
+        status: :processing,
+        stage: :saving,
+        save_total_batches: 4,
+        save_processed_batches: 2
+      )
+
+      expect(question_import.saving_progress_percent).to eq(50)
+      expect(question_import.percent_complete).to eq(85)
+    end
+  end
+
+  describe '#update_saving_progress!' do
+    it 'keeps the validated success count while saving batches progress' do
+      question_import = described_class.create!(
+        file_name: 'questions.json',
+        file_format: 'json',
+        status: :processing,
+        stage: :saving,
+        success_count: 16,
+        error_count: 0,
+        save_total_batches: 4,
+        save_processed_batches: 0
+      )
+
+      question_import.update_saving_progress!(save_processed_batches: 1, error_count: 0)
+
+      expect(question_import.reload.success_count).to eq(16)
+      expect(question_import.save_processed_batches).to eq(1)
+    end
+  end
+
+  describe '#stage_timeline_state' do
+    it 'marks all timeline stages completed when the import is completed' do
+      question_import = described_class.new(
+        status: :completed,
+        stage: :completed,
+        total_rows: 16,
+        processed_rows: 16,
+        save_total_batches: 1,
+        save_processed_batches: 1
+      )
+
+      expect(question_import.stage_timeline_state('uploading')).to eq(:completed)
+      expect(question_import.stage_timeline_state('validating')).to eq(:completed)
+      expect(question_import.stage_timeline_state('saving')).to eq(:completed)
+    end
   end
 end

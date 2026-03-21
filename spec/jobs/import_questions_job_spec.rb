@@ -35,6 +35,8 @@ RSpec.describe ImportQuestionsJob, type: :job do
       }.to change(ActivityLog, :count).by(1)
 
       expect(ImportQuestionsService).to have_received(:call)
+      expect(question_import.reload).to be_completed
+      expect(question_import).to be_stage_completed
       expect(Current.locale).to be_nil
     end
 
@@ -55,6 +57,7 @@ RSpec.describe ImportQuestionsJob, type: :job do
       }.to change(ActivityLog, :count).by(1)
 
       expect(question_import.reload).to be_failed
+      expect(question_import).to be_stage_queued
       expect(question_import.last_error).to eq('The JSON file is invalid.')
     end
   end

@@ -1,6 +1,9 @@
 ---
 vi:
   app_name: RubyQuizLab
+  time:
+    formats:
+      short: "%H:%M %d/%m/%Y"
   nav:
     login: Đăng nhập
     logout: Đăng xuất
@@ -29,7 +32,7 @@ vi:
         topic:
           attributes:
             slug:
-              invalid_slug_format: chỉ dùng chữ thường, số, gạch dưới
+              invalid_slug_format: chỉ được dùng chữ thường, số và dấu gạch dưới
   errors:
     messages:
       inclusion: không hợp lệ (không có trong danh sách)
@@ -64,7 +67,7 @@ vi:
         list: Danh sách
         new: Thêm mới
         edit: Chỉnh sửa
-        import: Import
+        import: Nhập dữ liệu
       logout: Đăng xuất
     topic:
       index_title: Quản lý chủ đề
@@ -112,7 +115,7 @@ vi:
       show_title: Chi tiết câu hỏi
       questions_count: Câu hỏi (%{count})
       add_new: "＋ Thêm câu hỏi"
-      import: Import CSV/JSON
+      import: Nhập câu hỏi từ CSV/JSON
       filter:
         topic: Chủ đề
         all_topics: Tất cả chủ đề
@@ -174,9 +177,9 @@ vi:
         publish_warning_title: Cảnh báo xuất bản
         publish_blocked_toast: "Đã lưu thành công, nhưng câu hỏi này chưa thể xuất bản: %{reasons}."
         publish_blocked_status: Không thể xuất bản câu hỏi vì dữ liệu chưa đầy đủ.
-        import_started: Đang import... Kiểm tra lại sau vài giây.
-        import_queue_unavailable: Hệ thống import tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
-        import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong file import."
+        import_started: Hệ thống đang bắt đầu nhập dữ liệu. Vui lòng kiểm tra lại sau vài giây.
+        import_queue_unavailable: Hệ thống nhập dữ liệu tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
+        import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong tệp nhập liệu."
         import_json_invalid: File JSON không hợp lệ.
         import_json_root_array: File JSON phải chứa một mảng các câu hỏi.
         import_json_question_object: Mỗi phần tử JSON phải là một object chứa dữ liệu câu hỏi.
@@ -197,53 +200,75 @@ vi:
         upload_title: Tải lên file CSV hoặc JSON
         select_file: Chọn file
         encoding_hint: CSV/JSON, UTF-8
-        submit_button: Bắt đầu import
+        submit_button: Bắt đầu nhập dữ liệu
         csv_format: Format CSV mẫu
         json_format: Format JSON mẫu
       import_progress:
-        title: Tiến trình import gần nhất
-        empty: Chưa có phiên import nào gần đây.
+        title: Tiến trình nhập dữ liệu gần nhất
+        empty: Chưa có lần nhập dữ liệu nào gần đây.
+        timeline:
+          uploading: Đang tải lên
+          processing: Đang xử lý
+          validating: Đang kiểm tra
+          saving: Đang lưu
+        timeline_states:
+          completed: Xong
+          active: Đang chạy
+          pending: Chờ
         statuses:
           queued: Đang xếp hàng
           processing: Đang xử lý
           completed: Hoàn tất
           failed: Thất bại
         stages:
-          queued: Đang xếp hàng
-          preparing: Đang chuẩn bị
+          queued: Đã tải lên xong, đang chờ xử lý
+          processing: Đang xử lý file
           validating: Đang kiểm tra dữ liệu
-          persisting: Đang ghi vào cơ sở dữ liệu
+          saving: Đang lưu vào cơ sở dữ liệu
           completed: Hoàn tất
           failed: Thất bại
         stage_descriptions:
-          queued: Tác vụ đang chờ Sidekiq nhận xử lý.
-          preparing: Đang mở file import và khởi tạo tiến trình.
-          validating: Đã kiểm tra %{processed}/%{total} dòng. Tiến trình đang phản ánh giai đoạn đọc và xác thực dữ liệu.
-          persisting: Đã kiểm tra xong toàn bộ dữ liệu. Sidekiq đang ghi %{count} câu hỏi hợp lệ vào cơ sở dữ liệu.
-          completed: Đã import hoàn tất toàn bộ dữ liệu.
-          failed: Import dừng lại vì phát hiện lỗi trong dữ liệu hoặc trong lúc xử lý.
+          queued: File đã tải lên thành công. Tác vụ đang chờ worker nhận xử lý.
+          processing: Đang mở tệp dữ liệu, đọc nội dung và chuẩn bị thống kê tổng số bản ghi.
+          validating: Mỗi bản ghi hợp lệ sẽ được đưa vào hàng chờ lưu.
+          saving: Đang lưu lô %{current_batch}/%{total_batches} vào cơ sở dữ liệu, mỗi lô tối đa %{batch_size} bản ghi.
+          completed: Đã nhập xong toàn bộ dữ liệu.
+          failed: Quá trình nhập dữ liệu dừng lại vì phát hiện lỗi trong dữ liệu hoặc trong lúc xử lý.
         rows: "%{processed}/%{total} dòng"
         percent: "%{value}%"
         success_count: "Thành công: %{count}"
         error_count: "Lỗi: %{count}"
         eta: "Ước tính còn: %{value}"
         finished_at: "Kết thúc lúc: %{value}"
-        running_hint: "Import đang chạy: %{processed}/%{total}"
+        validation_counter: "%{current}/%{total} bản ghi"
+        saving_counter: "Lô %{current}/%{total} • %{batch_size} bản ghi/lô"
+        batch_summary: "Đang lưu theo lô %{size} bản ghi. Hoàn thành %{current}/%{total} lô."
+        running_hint: "Đang nhập dữ liệu: %{processed}/%{total}"
+        detail_bars:
+          validating: Tiến trình kiểm tra
+          saving: Tiến trình lưu
+        upload:
+          detail_label: Dữ liệu tải lên
+          waiting: File đang được tải lên máy chủ. Khi tải lên xong, hệ thống sẽ chuyển sang xử lý nền.
+          progress: "%{loaded} / %{total}"
+          progress_without_total: "%{loaded} đã tải lên"
         metrics:
+          overall: Tiến độ tổng
           progress: Tiến độ
+          stage: Giai đoạn hiện tại
           succeeded: Thành công
-          validated: Hợp lệ
-          imported: Đã import
+          valid: Hợp lệ
+          imported: Đã nhập
           errors: Lỗi
           eta: Thời gian còn lại
           finished: Hoàn tất lúc
           not_available: Chưa có
         flash:
-          success_title: Import hoàn tất
-          error_title: Import thất bại
-          success_message: "Đã import xong %{file_name}: %{count} câu hỏi thành công, %{errors} lỗi."
-          error_message: "Import %{file_name} thất bại với %{errors} lỗi. Chi tiết: %{reason}"
-          unknown_error: Đã xảy ra lỗi không xác định trong quá trình import.
+          success_title: Nhập dữ liệu hoàn tất
+          error_title: Nhập dữ liệu thất bại
+          success_message: "Đã nhập xong %{file_name}: %{count} câu hỏi đã được thêm, %{errors} lỗi."
+          error_message: "Không thể nhập %{file_name}; phát hiện %{errors} lỗi. Chi tiết: %{reason}"
+          unknown_error: Đã xảy ra lỗi không xác định trong quá trình nhập dữ liệu.
 
   home:
     index:

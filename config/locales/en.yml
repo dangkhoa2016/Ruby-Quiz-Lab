@@ -1,6 +1,9 @@
 ---
 en:
   app_name: RubyQuizLab
+  time:
+    formats:
+      short: "%Y-%m-%d %H:%M"
   nav:
     login: Login
     logout: Logout
@@ -203,23 +206,32 @@ en:
       import_progress:
         title: Latest import progress
         empty: There are no recent imports yet.
+        timeline:
+          uploading: Uploading
+          processing: Processing
+          validating: Validating
+          saving: Saving
+        timeline_states:
+          completed: Done
+          active: Active
+          pending: Pending
         statuses:
           queued: Queued
           processing: Processing
           completed: Completed
           failed: Failed
         stages:
-          queued: Queued
-          preparing: Preparing file
+          queued: Uploaded, waiting to process
+          processing: Processing file
           validating: Validating rows
-          persisting: Saving to database
+          saving: Saving to database
           completed: Completed
           failed: Failed
         stage_descriptions:
-          queued: The import is waiting for Sidekiq to pick it up.
-          preparing: Opening the import file and preparing the job.
-          validating: "%{processed}/%{total} rows validated. Progress currently reflects file parsing and validation."
-          persisting: "Validation finished. Sidekiq is now writing %{count} valid questions to the database."
+          queued: The file upload finished successfully. The import is waiting for a background worker.
+          processing: Opening the import file, parsing its contents, and calculating record totals.
+          validating: "Each valid record is prepared for persistence."
+          saving: "Saving batch %{current_batch}/%{total_batches} to the database with up to %{batch_size} records per batch."
           completed: The import finished successfully.
           failed: The import stopped because validation or processing failed.
         rows: "%{processed}/%{total} rows"
@@ -228,11 +240,24 @@ en:
         error_count: "Errors: %{count}"
         eta: "ETA: %{value}"
         finished_at: "Finished at: %{value}"
+        validation_counter: "%{current}/%{total} records"
+        saving_counter: "Batch %{current}/%{total} • %{batch_size} records/batch"
+        batch_summary: "Saving in batches of %{size} records. %{current}/%{total} batches completed."
         running_hint: "Import running: %{processed}/%{total}"
+        detail_bars:
+          validating: Validation progress
+          saving: Save progress
+        upload:
+          detail_label: Upload payload
+          waiting: Uploading the file to the server. Background processing starts as soon as the upload completes.
+          progress: "%{loaded} / %{total}"
+          progress_without_total: "%{loaded} uploaded"
         metrics:
+          overall: Overall progress
           progress: Progress
+          stage: Current stage
           succeeded: Succeeded
-          validated: Validated
+          valid: Valid
           imported: Imported
           errors: Errors
           eta: Time left
@@ -241,7 +266,7 @@ en:
         flash:
           success_title: Import completed
           error_title: Import failed
-          success_message: "%{file_name} finished importing: %{count} questions succeeded, %{errors} errors."
+          success_message: "%{file_name} finished importing: %{count} questions imported, %{errors} errors."
           error_message: "%{file_name} failed to import with %{errors} errors. Details: %{reason}"
           unknown_error: An unknown error occurred during import.
 

@@ -52,6 +52,9 @@ class ApplicationController < ActionController::Base
     locale = locale.to_s.to_sym
     locale = I18n.default_locale unless I18n.available_locales.include?(locale)
     session[:locale] = locale
+    Current.locale = locale
     I18n.with_locale(locale, &action)
+  ensure
+    Current.reset
   end
 end
