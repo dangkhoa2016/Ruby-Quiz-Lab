@@ -18,6 +18,16 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       get :index
       expect(response).to be_successful
     end
+
+    it 'resets Current.locale after the request completes' do
+      expect(Current.locale).to be_nil
+
+      get :index, params: { locale: :ja }
+
+      expect(response).to be_successful
+      expect(session[:locale].to_s).to eq('ja')
+      expect(Current.locale).to be_nil
+    end
   end
 
   describe 'GET #show' do

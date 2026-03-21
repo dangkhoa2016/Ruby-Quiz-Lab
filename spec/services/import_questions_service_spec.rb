@@ -8,6 +8,51 @@ RSpec.describe ImportQuestionsService do
   let(:temp_json_path) { Rails.root.join('tmp', 'test_questions_service.json') }
   let(:temp_csv_path) { Rails.root.join('tmp', 'test_questions_service.csv') }
   let(:invalid_json_path) { Rails.root.join('tmp', 'test_invalid_questions_service.json') }
+  let(:valid_json_question) do
+    {
+      'topic_slug' => topic.slug,
+      'level' => 'easy',
+      'text' => {
+        'vi' => '2+2 bằng bao nhiêu?',
+        'en' => '2+2=?',
+        'ja' => '2+2=?'
+      },
+      'answers' => [
+        {
+          'text' => {
+            'vi' => '3',
+            'en' => '3',
+            'ja' => '3'
+          },
+          'correct' => false
+        },
+        {
+          'text' => {
+            'vi' => '4',
+            'en' => '4',
+            'ja' => '4'
+          },
+          'correct' => true
+        },
+        {
+          'text' => {
+            'vi' => '5',
+            'en' => '5',
+            'ja' => '5'
+          },
+          'correct' => false
+        },
+        {
+          'text' => {
+            'vi' => '6',
+            'en' => '6',
+            'ja' => '6'
+          },
+          'correct' => false
+        }
+      ]
+    }
+  end
 
   before do
     topic
@@ -23,6 +68,10 @@ RSpec.describe ImportQuestionsService do
   end
 
   describe '.call' do
+    def write_temp_json(payload)
+      File.write(temp_json_path, JSON.dump(payload))
+    end
+
     it 'imports questions from json and returns result' do
       result = ImportQuestionsService.call(temp_json_path, 'json', admin)
 
@@ -67,6 +116,89 @@ RSpec.describe ImportQuestionsService do
       expect(File.exist?(invalid_json_path)).to be_falsey
     end
 
+    it 'returns a friendly error when the JSON is malformed' do
+      File.write(invalid_json_path, '[{"topic_slug":"ruby-core",]')
+
+      expect {
+        ImportQuestionsService.call(invalid_json_path, 'json', admin)
+      }.to raise_error(ArgumentError, I18n.t('admin.question.messages.import_json_invalid'))
+
+      expect(Question.count).to eq(0)
+      expect(File.exist?(invalid_json_path)).to be_falsey
+    end
+
+    it 'returns row errors when the json structure is valid but the data is invalid' do
+      payload = [valid_json_question.deep_dup]
+      payload.first['level'] = 'legendary'
+      write_temp_json(payload)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(0)
+      expect(result.errors).to contain_exactly(
+        hash_including(
+          row: 1,
+          messages: include(a_string_including('is not a valid level'))
+        )
+      )
+      expect(Question.count).to eq(0)
+      expect(File.exist?(temp_json_path)).to be_falsey
+    end
+
+    it 'returns row errors when topic_slug does not exist' do
+      payload = [valid_json_question.deep_dup]
+      payload.first['topic_slug'] = 'missing-topic'
+      write_temp_json(payload)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(0)
+      expect(result.errors).to contain_exactly(
+        row: 1,
+        messages: [I18n.t('admin.question.messages.import_topic_not_found', slug: 'missing-topic')]
+      )
+      expect(Question.count).to eq(0)
+      expect(File.exist?(temp_json_path)).to be_falsey
+    end
+
+    it 'returns validation errors when required fields are missing' do
+      payload = [valid_json_question.deep_dup]
+      payload.first.delete('text')
+      write_temp_json(payload)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(0)
+      expect(result.errors).to contain_exactly(
+        hash_including(
+          row: 1,
+          messages: include(a_string_matching(/blank|khong duoc de trong|không được để trống/i))
+        )
+      )
+      expect(Question.count).to eq(0)
+      expect(File.exist?(temp_json_path)).to be_falsey
+    end
+
+    it 'fills missing locale values from the available text fallback' do
+      payload = [valid_json_question.deep_dup]
+      payload.first['text'] = { 'vi' => 'Chi co tieng Viet' }
+      payload.first['answers'].each_with_index do |answer, index|
+        answer['text'] = { 'vi' => "Lua chon #{index + 1}" }
+      end
+      write_temp_json(payload)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(1)
+      question = Question.order(:id).last
+      expect(question.text_vi).to eq('Chi co tieng Viet')
+      expect(question.text_en).to eq('Chi co tieng Viet')
+      expect(question.text_ja).to eq('Chi co tieng Viet')
+      expect(question.answers.first.text_vi).to eq('Lua chon 1')
+      expect(question.answers.first.text_en).to eq('Lua chon 1')
+      expect(question.answers.first.text_ja).to eq('Lua chon 1')
+    end
+
     it 'tracks validating and saving progress in batches' do
       question_import = QuestionImport.create!(
         admin: admin,
@@ -77,6 +209,7 @@ RSpec.describe ImportQuestionsService do
 
       allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
       allow(Turbo::StreamsChannel).to receive(:broadcast_prepend_to)
+      allow(question_import).to receive(:rendered_latest_import_status).and_return('<div>ok</div>')
 
       stub_const('ImportQuestionsService::SAVE_BATCH_SIZE', 2)
       stub_const('ImportQuestionsService::PROGRESS_BATCH_SIZE', 1)
@@ -94,6 +227,62 @@ RSpec.describe ImportQuestionsService do
       expect(question_import.save_processed_batches).to eq(2)
       expect(question_import.success_count).to eq(3)
       expect(question_import.error_count).to eq(0)
+    end
+
+    it 'calls progress hooks for validating and saving stages' do
+      payload = 3.times.map do |index|
+        valid_json_question.deep_dup.tap do |row|
+          row['text']['vi'] = "Cau hoi #{index + 1}"
+          row['text']['en'] = "Question #{index + 1}"
+          row['text']['ja'] = "質問 #{index + 1}"
+        end
+      end
+      write_temp_json(payload)
+
+      progress = instance_double(QuestionImport)
+      allow(progress).to receive(:mark_validating!)
+      allow(progress).to receive(:update_validation_progress!)
+      allow(progress).to receive(:mark_saving!)
+      allow(progress).to receive(:update_saving_progress!)
+      allow(progress).to receive(:update!)
+
+      stub_const('ImportQuestionsService::SAVE_BATCH_SIZE', 2)
+      stub_const('ImportQuestionsService::PROGRESS_BATCH_SIZE', 2)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin, progress: progress)
+
+      expect(result.success_count).to eq(3)
+      expect(progress).to have_received(:mark_validating!).with(total_rows: 3)
+      expect(progress).to have_received(:update_validation_progress!).with(processed_rows: 2, success_count: 2, error_count: 0)
+      expect(progress).to have_received(:update_validation_progress!).with(processed_rows: 3, success_count: 3, error_count: 0)
+      expect(progress).to have_received(:mark_saving!).with(total_batches: 2, batch_size: 2, success_count: 3, error_count: 0)
+      expect(progress).to have_received(:update_saving_progress!).with(save_processed_batches: 1, error_count: 0)
+      expect(progress).to have_received(:update_saving_progress!).with(save_processed_batches: 2, error_count: 0)
+      expect(progress).to have_received(:update!).with(stage: :saving, processed_rows: 3, success_count: 3, error_count: 0, last_error: nil)
+    end
+
+    it 'does not enter the saving stage when validation errors are present' do
+      payload = [valid_json_question.deep_dup]
+      payload.first['level'] = 'legendary'
+      write_temp_json(payload)
+
+      progress = instance_double(QuestionImport)
+      allow(progress).to receive(:mark_validating!)
+      allow(progress).to receive(:update_validation_progress!)
+      allow(progress).to receive(:mark_saving!)
+      allow(progress).to receive(:update_saving_progress!)
+      allow(progress).to receive(:update!)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin, progress: progress)
+
+      expect(result.success_count).to eq(0)
+      expect(progress).to have_received(:mark_validating!).with(total_rows: 1)
+      expect(progress).to have_received(:update_validation_progress!).with(processed_rows: 1, success_count: 0, error_count: 1)
+      expect(progress).not_to have_received(:mark_saving!)
+      expect(progress).not_to have_received(:update_saving_progress!)
+      expect(progress).to have_received(:update!).with(
+        hash_including(stage: :validating, processed_rows: 1, success_count: 0, error_count: 1, last_error: a_string_including('valid level'))
+      )
     end
   end
 end
