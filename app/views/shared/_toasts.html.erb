@@ -8,7 +8,8 @@
 
 <script>
   (function() {
-    if (window.initializeToastStack) return;
+    if (document.documentElement.dataset.toastStackBound === "1") return;
+    document.documentElement.dataset.toastStackBound = "1";
 
     function hideToast(toast) {
       if (!toast || toast.dataset.toastClosing === "1") return;
@@ -35,9 +36,9 @@
       toast.__toastHideTimeoutId = setTimeout(function() { hideToast(toast); }, delay);
     }
 
-    window.initializeToastStack = function(root) {
+    function initializeToastStack(root) {
       (root || document).querySelectorAll("[data-toast]").forEach(setupToast);
-    };
+    }
 
     document.addEventListener("click", function(event) {
       var closeButton = event.target.closest("[data-toast-close]");
@@ -52,10 +53,10 @@
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function() {
-        window.initializeToastStack(document);
+        initializeToastStack(document);
       }, { once: true });
     } else {
-      window.initializeToastStack(document);
+      initializeToastStack(document);
     }
 
     var observer = new MutationObserver(function(mutations) {
@@ -65,7 +66,7 @@
           if (node.matches("[data-toast]")) {
             setupToast(node);
           } else {
-            window.initializeToastStack(node);
+            initializeToastStack(node);
           }
         });
       });

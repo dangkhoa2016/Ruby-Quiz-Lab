@@ -1,6 +1,22 @@
 <% content_for :page_title, t("admin.question.import") %>
 
-<div class="max-w-5xl mx-auto space-y-8">
+<% question_import_strings = {
+  select_file: t("admin.question.import_files.select_file"),
+  uploading: t("admin.question.import_progress.timeline.uploading"),
+  upload_waiting: t("admin.question.import_progress.upload.waiting"),
+  validating: t("admin.question.import_progress.timeline.validating"),
+  saving: t("admin.question.import_progress.timeline.saving"),
+  active: t("admin.question.import_progress.timeline_states.active"),
+  pending: t("admin.question.import_progress.timeline_states.pending"),
+  overall: t("admin.question.import_progress.metrics.overall"),
+  detail_label: t("admin.question.import_progress.upload.detail_label"),
+  upload_progress: t("admin.question.import_progress.upload.progress", loaded: "__LOADED__", total: "__TOTAL__"),
+  upload_progress_without_total: t("admin.question.import_progress.upload.progress_without_total", loaded: "__LOADED__")
+   } %>
+
+<div class="max-w-5xl mx-auto space-y-8"
+  data-controller="question-import"
+  data-question-import-strings="<%= json_escape(question_import_strings.to_json) %>">
   <%= render "admin/shared/section_header",
              title: t("admin.question.import"),
              back_path: admin_questions_path,
@@ -9,7 +25,15 @@
   <%# Upload form %>
   <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 md:p-8">
 
-    <%= form_with url: import_admin_questions_path, method: :post, multipart: true, class: "space-y-4", data: { import_form: true } do |f| %>
+    <%= form_with url: import_admin_questions_path,
+                  method: :post,
+                  multipart: true,
+                  class: "space-y-4",
+                  data: {
+                    import_form: true,
+                    question_import_target: "form",
+                    action: "change->question-import#fileChanged submit->question-import#submit"
+                  } do |f| %>
       <div class="rounded-xl border border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/40 p-5 md:p-6">
         <%= f.label :file, t("admin.question.import_files.select_file"), class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
           <%= f.file_field :file, accept: ".csv,.json", required: true,
@@ -24,7 +48,7 @@
   </div>
 
   <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 md:p-8 space-y-3">
-    <div id="client-import-upload-status"></div>
+    <div id="client-import-upload-status" data-question-import-target="uploadStatus"></div>
     <%= render "admin/questions/latest_import_status", latest_question_import: @latest_question_import %>
   </div>
 
@@ -62,285 +86,3 @@ mathematics,easy,2+2=?,2+2=?,2+2=?,3,3,3,false,4,4,4,true,5,5,5,false,6,6,6,fals
   </div>
 
 </div>
-
-<script>
-  (function() {
-    function disconnectImportStatusSubscription() {
-      if (window.__questionImportStatusSubscription) {
-        window.__questionImportStatusSubscription.unsubscribe();
-        window.__questionImportStatusSubscription = null;
-      }
-    }
-
-    function importFormElement() {
-      return document.querySelector("form[data-import-form='true']");
-    }
-
-    function clearImportFlash() {
-      var flashRegion = document.getElementById("admin-flash");
-      if (flashRegion) flashRegion.innerHTML = "";
-    }
-
-    function uploadStatusRegion() {
-      return document.getElementById("client-import-upload-status");
-    }
-
-    function latestImportStatusRegion() {
-      return document.getElementById("latest-question-import-status");
-    }
-
-    function clearUploadStatus() {
-      var region = uploadStatusRegion();
-      if (region) region.innerHTML = "";
-    }
-
-    function formatBytes(value) {
-      if (!value || value < 0) return "0 B";
-
-      var units = ["B", "KB", "MB", "GB"];
-      var size = value;
-      var unitIndex = 0;
-
-      while (size >= 1024 && unitIndex < units.length - 1) {
-        size = size / 1024;
-        unitIndex += 1;
-      }
-
-      var precision = unitIndex === 0 ? 0 : 1;
-      return size.toFixed(precision) + " " + units[unitIndex];
-    }
-
-    function uploadStatusMarkup(fileName, percent, loaded, total) {
-      var safeName = fileName || "<%= j t("admin.question.import_files.select_file") %>";
-      var computedPercent = typeof percent === "number" ? Math.max(1, Math.min(100, percent)) : 5;
-      var detail = total > 0
-        ? "<%= j t("admin.question.import_progress.upload.progress", loaded: "__LOADED__", total: "__TOTAL__") %>"
-            .replace("__LOADED__", formatBytes(loaded))
-            .replace("__TOTAL__", formatBytes(total))
-        : "<%= j t("admin.question.import_progress.upload.progress_without_total", loaded: "__LOADED__") %>"
-            .replace("__LOADED__", formatBytes(loaded));
-
-      return "" +
-        '<div class="rounded-2xl border border-sky-300/20 bg-sky-950/40 p-5 shadow-[0_24px_60px_-32px_rgba(14,116,144,0.55)]">' +
-          '<div class="flex flex-wrap items-start justify-between gap-4">' +
-            '<div class="min-w-0">' +
-              '<div class="flex items-center gap-2">' +
-                '<p class="truncate text-base font-semibold text-white">' + safeName + '</p>' +
-                '<span class="inline-flex h-2.5 w-2.5 rounded-full bg-sky-400 animate-pulse"></span>' +
-              '</div>' +
-              '<p class="mt-1 text-xs text-slate-300"><%= j t("admin.question.import_progress.timeline.uploading") %></p>' +
-              '<p class="mt-2 text-sm text-slate-200"><%= j t("admin.question.import_progress.upload.waiting") %></p>' +
-            '</div>' +
-            '<span class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 ring-1 ring-sky-400/30">' +
-              '<span class="h-2 w-2 rounded-full bg-sky-300 animate-pulse"></span>' +
-              '<%= j t("admin.question.import_progress.timeline.uploading") %>' +
-            '</span>' +
-          '</div>' +
-          '<div class="mt-5 grid gap-3 sm:grid-cols-3">' +
-            '<div class="rounded-xl border border-sky-400/40 bg-sky-400/15 px-3 py-3 text-sky-100">' +
-              '<p class="text-[11px] uppercase tracking-[0.18em] text-current/70"><%= j t("admin.question.import_progress.timeline.uploading") %></p>' +
-              '<p class="mt-1 text-sm font-semibold"><%= j t("admin.question.import_progress.timeline_states.active") %></p>' +
-            '</div>' +
-            '<div class="rounded-xl border border-white/10 bg-slate-900/70 px-3 py-3 text-slate-400">' +
-              '<p class="text-[11px] uppercase tracking-[0.18em] text-current/70"><%= j t("admin.question.import_progress.timeline.validating") %></p>' +
-              '<p class="mt-1 text-sm font-semibold"><%= j t("admin.question.import_progress.timeline_states.pending") %></p>' +
-            '</div>' +
-            '<div class="rounded-xl border border-white/10 bg-slate-900/70 px-3 py-3 text-slate-400">' +
-              '<p class="text-[11px] uppercase tracking-[0.18em] text-current/70"><%= j t("admin.question.import_progress.timeline.saving") %></p>' +
-              '<p class="mt-1 text-sm font-semibold"><%= j t("admin.question.import_progress.timeline_states.pending") %></p>' +
-            '</div>' +
-          '</div>' +
-          '<div class="mt-5 overflow-hidden rounded-full bg-slate-950/70 p-1 shadow-inner shadow-slate-950/60">' +
-            '<div class="relative h-3 rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 transition-all duration-150" style="width: ' + computedPercent + '%"></div>' +
-          '</div>' +
-          '<div class="mt-2 flex items-center justify-between gap-4 text-xs text-slate-300">' +
-            '<span><%= j t("admin.question.import_progress.metrics.overall") %></span>' +
-            '<span class="font-semibold text-white">' + computedPercent + '%</span>' +
-          '</div>' +
-          '<div class="mt-4 rounded-xl bg-slate-900/70 px-3 py-3 ring-1 ring-white/5">' +
-            '<p class="text-[11px] uppercase tracking-[0.18em] text-slate-400"><%= j t("admin.question.import_progress.upload.detail_label") %></p>' +
-            '<p class="mt-1 text-sm font-semibold text-sky-100">' + detail + '</p>' +
-          '</div>' +
-        '</div>';
-    }
-
-    function renderUploadStatus(file, percent, loaded, total) {
-      var region = uploadStatusRegion();
-      if (!region) return;
-
-      region.innerHTML = uploadStatusMarkup(file && file.name, percent, loaded || 0, total || 0);
-    }
-
-    function submitImportWithProgress(form) {
-      var fileInput = form.querySelector("input[data-import-file-input='true']");
-      var submitButton = form.querySelector("input[type='submit'], button[type='submit']");
-      var file = fileInput && fileInput.files ? fileInput.files[0] : null;
-      var xhr = new XMLHttpRequest();
-      var csrfToken = document.querySelector("meta[name='csrf-token']");
-
-      xhr.open("POST", form.action, true);
-      xhr.setRequestHeader("Accept", "text/vnd.turbo-stream.html, text/html, application/xhtml+xml");
-      xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
-      if (csrfToken) xhr.setRequestHeader("X-CSRF-Token", csrfToken.content);
-
-      xhr.upload.addEventListener("progress", function(event) {
-        if (event.lengthComputable) {
-          renderUploadStatus(file, Math.round((event.loaded / event.total) * 100), event.loaded, event.total);
-        } else {
-          renderUploadStatus(file, 10, file && file.size ? Math.min(file.size, 1) : 1, file && file.size ? file.size : 0);
-        }
-      });
-
-      xhr.addEventListener("loadstart", function() {
-        renderUploadStatus(file, 3, 0, file && file.size ? file.size : 0);
-        form.dataset.importSubmitting = "true";
-        if (submitButton) submitButton.disabled = true;
-      });
-
-      xhr.addEventListener("load", function() {
-        form.dataset.importSubmitting = "false";
-        if (submitButton) submitButton.disabled = false;
-
-        if (xhr.responseText && xhr.getResponseHeader("Content-Type") && xhr.getResponseHeader("Content-Type").indexOf("turbo-stream") >= 0 && window.Turbo) {
-          clearUploadStatus();
-          window.Turbo.renderStreamMessage(xhr.responseText);
-          if (xhr.status >= 200 && xhr.status < 300) {
-            form.reset();
-          }
-          requestAnimationFrame(refreshImportUi);
-          return;
-        }
-
-        if (xhr.status >= 200 && xhr.status < 400 && xhr.responseURL && window.Turbo) {
-          clearUploadStatus();
-          window.Turbo.visit(xhr.responseURL);
-          return;
-        }
-
-        clearUploadStatus();
-      });
-
-      xhr.addEventListener("error", function() {
-        form.dataset.importSubmitting = "false";
-        if (submitButton) submitButton.disabled = false;
-        clearUploadStatus();
-      });
-
-      xhr.send(new FormData(form));
-    }
-
-    function refreshImportUi() {
-      if (typeof window.initializeToastStack === "function") {
-        window.initializeToastStack(document);
-      }
-    }
-
-    function replaceLatestImportStatus(html) {
-      var region = latestImportStatusRegion();
-      if (!region || !html) return;
-
-      region.outerHTML = html;
-      requestAnimationFrame(refreshImportUi);
-    }
-
-    function subscribeToImportStatus() {
-      var form = importFormElement();
-      if (!form || !window.App || !window.App.cable) return;
-
-      disconnectImportStatusSubscription();
-      window.__questionImportStatusSubscription = window.App.cable.subscriptions.create(
-        { channel: "QuestionImportsChannel" },
-        {
-          received: function(data) {
-            if (!data || !data.latest_import_status_html) return;
-            replaceLatestImportStatus(data.latest_import_status_html);
-          }
-        }
-      );
-    }
-
-    window.initializeImportStatusPage = function() {
-      if (importFormElement()) {
-        subscribeToImportStatus();
-      } else {
-        disconnectImportStatusSubscription();
-      }
-    };
-
-    window.handleImportFormChange = function(event) {
-      var fileInput = event.target;
-      if (!fileInput || !fileInput.matches("input[data-import-file-input='true']")) return;
-
-      if (fileInput.files && fileInput.files.length > 0) {
-        clearImportFlash();
-        clearUploadStatus();
-      }
-    };
-
-    window.handleImportFormSubmit = function(event) {
-      var form = event.target;
-      if (!form || !form.matches("form[data-import-form='true']")) return;
-
-      event.preventDefault();
-      event.stopImmediatePropagation();
-
-      if (form.dataset.importSubmitting === "true") return;
-      if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
-
-      var fileInput = form.querySelector("input[data-import-file-input='true']");
-      if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-        if (fileInput) fileInput.focus();
-        return;
-      }
-
-      clearImportFlash();
-      submitImportWithProgress(form);
-    };
-
-    if (!window.__importStatusPageEventsBound) {
-      document.addEventListener("change", function(event) {
-        if (typeof window.handleImportFormChange === "function") {
-          window.handleImportFormChange(event);
-        }
-      }, true);
-
-      document.addEventListener("submit", function(event) {
-        if (typeof window.handleImportFormSubmit === "function") {
-          window.handleImportFormSubmit(event);
-        }
-      }, true);
-
-      document.addEventListener("turbo:load", function() {
-        if (typeof window.initializeImportStatusPage === "function") {
-          window.initializeImportStatusPage();
-        }
-      });
-
-      document.addEventListener("turbo:render", function() {
-        if (typeof window.initializeImportStatusPage === "function") {
-          window.initializeImportStatusPage();
-        }
-      });
-
-      document.addEventListener("turbo:before-stream-render", function() {
-        requestAnimationFrame(refreshImportUi);
-      });
-
-      document.addEventListener("turbo:before-visit", function() {
-        disconnectImportStatusSubscription();
-      });
-
-      window.__importStatusPageEventsBound = true;
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", function() {
-        if (typeof window.initializeImportStatusPage === "function") {
-          window.initializeImportStatusPage();
-        }
-      }, { once: true });
-    } else {
-      window.initializeImportStatusPage();
-    }
-  })();
-</script>
