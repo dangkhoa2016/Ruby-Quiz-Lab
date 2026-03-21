@@ -20,6 +20,74 @@ Bundler.require(*Rails.groups)
 
 module RubyQuizLab
   class Application < Rails::Application
+    def self.env_flag(name, default:)
+      value = ENV[name]
+      return default if value.nil?
+
+      ActiveModel::Type::Boolean.new.cast(value)
+    end
+
+    def self.rails_log_enabled?(default: true)
+      env_flag("RAILS_LOG_ENABLED", default: default)
+    end
+
+    def self.sql_query_log_enabled?(default: Rails.env.development?)
+      env_flag("SQL_QUERY_LOG_ENABLED", default: default)
+    end
+
+    def self.verbose_query_logs_enabled?(default: Rails.env.development?)
+      env_flag("VERBOSE_QUERY_LOGS", default: default)
+    end
+
+    def self.build_stdout_logger(level:)
+      logger = ActiveSupport::Logger.new($stdout)
+      logger.level = normalize_log_level(level)
+      logger.formatter = Logger::Formatter.new
+      ActiveSupport::TaggedLogging.new(logger)
+    end
+
+    def self.build_logger(level:, log_path: nil, rotate: nil, stdout: true)
+      normalized_level = normalize_log_level(level)
+      loggers = []
+
+      if stdout
+        stdout_logger = ActiveSupport::Logger.new($stdout)
+        stdout_logger.level = normalized_level
+        stdout_logger.formatter = Logger::Formatter.new
+        loggers << stdout_logger
+      end
+
+      if log_path
+        log_path.dirname.mkpath
+        file_logger = if rotate
+          ActiveSupport::Logger.new(log_path, rotate.fetch(:count, 10), rotate.fetch(:size, 50.megabytes))
+        else
+          ActiveSupport::Logger.new(log_path)
+        end
+        file_logger.level = normalized_level
+        file_logger.formatter = Logger::Formatter.new
+        loggers << file_logger
+      end
+
+      return build_null_logger if loggers.empty?
+      return ActiveSupport::TaggedLogging.new(loggers.first) if loggers.one?
+
+      ActiveSupport::TaggedLogging.new(ActiveSupport::BroadcastLogger.new(*loggers))
+    end
+
+    def self.build_null_logger
+      logger = ActiveSupport::Logger.new(File::NULL)
+      logger.level = Logger::UNKNOWN
+      logger.formatter = Logger::Formatter.new
+      ActiveSupport::TaggedLogging.new(logger)
+    end
+
+    def self.normalize_log_level(level)
+      return level if level.is_a?(Integer)
+
+      Logger.const_get(level.to_s.upcase)
+    end
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 

@@ -35,10 +35,19 @@ Rails.application.configure do
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [ :request_id ]
-  config.logger   = ActiveSupport::TaggedLogging.logger(STDOUT)
 
   # Change to "debug" to log everything (including potentially personally-identifiable information!).
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
+  config.logger = if RubyQuizLab::Application.rails_log_enabled?(default: true)
+    RubyQuizLab::Application.build_logger(
+      level: config.log_level,
+      log_path: Rails.root.join("log", "#{Rails.env}.log")
+    )
+  else
+    RubyQuizLab::Application.build_null_logger
+  end
+
+  config.active_record.verbose_query_logs = RubyQuizLab::Application.verbose_query_logs_enabled?(default: false)
 
   # Prevent health checks from clogging up the logs.
   config.silence_healthcheck_path = "/up"
@@ -87,4 +96,10 @@ Rails.application.configure do
   #
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+
+  config.after_initialize do
+    ActiveRecord::Base.logger = if RubyQuizLab::Application.sql_query_log_enabled?(default: false)
+      RubyQuizLab::Application.rails_log_enabled?(default: true) ? Rails.logger : RubyQuizLab::Application.build_stdout_logger(level: config.log_level)
+    end
+  end
 end
