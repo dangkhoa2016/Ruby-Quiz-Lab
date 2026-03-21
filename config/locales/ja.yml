@@ -1,9 +1,7 @@
 ---
 ja:
   app_name: RubyQuizLab
-  time:
-    formats:
-      short: "%Y/%m/%d %H:%M"
+
   nav:
     login: ログイン
     logout: ログアウト
@@ -155,7 +153,7 @@ ja:
         topic_label: トピック
         no_topic: トピックなし
         topic_placeholder: トピックを選択
-        topic_search_placeholder: 名前またはslugで検索...
+        topic_search_placeholder: 名前またはスラッグで検索...
         topic_empty_message: 条件に一致するトピックがありません
         topic_loading_message: トピックを読み込み中...
         level_label: 難易度 (レベル)
@@ -179,13 +177,13 @@ ja:
         publish_blocked_status: この問題は未完成のため公開できません。
         import_started: インポート中... 数秒後に再度確認してください。
         import_queue_unavailable: インポートキューに一時的に接続できません。数分後に再度お試しください。
-        import_topic_not_found: "slug '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
+        import_topic_not_found: "スラッグ '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
         import_json_invalid: JSONファイルの形式が正しくありません。
         import_json_root_array: JSONファイルは問題オブジェクトの配列である必要があります。
         import_json_question_object: JSONの各要素は問題データを持つオブジェクトである必要があります。
         import_json_answers_array: 各問題には answers 配列が必要です。
         import_json_answer_object: answers の各要素はオブジェクトである必要があります。
-        import_text_structure_invalid: 問題文と回答文は locale キーを持つオブジェクトである必要があります。
+        import_text_structure_invalid: 問題文と回答文はロケールキーを持つオブジェクトである必要があります。
         file_missing: ファイルを選択してください。
         format_invalid: ".csv または .json ファイルのみサポートされています"
         status_invalid: 無効なステータスです。

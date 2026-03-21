@@ -1,9 +1,7 @@
 ---
 vi:
   app_name: RubyQuizLab
-  time:
-    formats:
-      short: "%H:%M %d/%m/%Y"
+
   nav:
     login: Đăng nhập
     logout: Đăng xuất
@@ -17,7 +15,7 @@ vi:
       topic:
         slug: Slug
         name: Tên chủ đề
-        name_en: Tên chủ đề (English)
+        name_en: Tên chủ đề (Tiếng Anh)
         description: Mô tả
         status: Trạng thái
       question:
@@ -102,7 +100,7 @@ vi:
         status_active: Hoạt động
         status_inactive: Bản nháp
         vi: Tiếng Việt
-        en: English
+        en: Tiếng Anh
         ja: 日本語
         actions: Thao tác
         view: Xem
@@ -119,7 +117,7 @@ vi:
       filter:
         topic: Chủ đề
         all_topics: Tất cả chủ đề
-        level: Độ khó (Level)
+        level: Độ khó
         all_levels: Tất cả
         easy: Dễ
         medium: Trung bình
@@ -158,7 +156,7 @@ vi:
         topic_search_placeholder: Tìm theo tên hoặc slug...
         topic_empty_message: Không tìm thấy chủ đề phù hợp
         topic_loading_message: Đang tải chủ đề...
-        level_label: Độ khó (Level)
+        level_label: Độ khó
         status_label: Trạng thái
         question_text_label: Nội dung câu hỏi
         question_placeholder: Câu hỏi bằng %{lang}
@@ -180,7 +178,7 @@ vi:
         import_started: Hệ thống đang bắt đầu nhập dữ liệu. Vui lòng kiểm tra lại sau vài giây.
         import_queue_unavailable: Hệ thống nhập dữ liệu tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
         import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong tệp nhập liệu."
-        import_json_invalid: File JSON không hợp lệ.
+        import_json_invalid: Tệp JSON không hợp lệ.
         import_json_root_array: File JSON phải chứa một mảng các câu hỏi.
         import_json_question_object: Mỗi phần tử JSON phải là một object chứa dữ liệu câu hỏi.
         import_json_answers_array: Mỗi câu hỏi phải có trường answers là một mảng.
@@ -197,12 +195,12 @@ vi:
         missing_answer_translations: Có đáp án bị thiếu nội dung ở một hoặc nhiều ngôn ngữ
         missing_correct_answer: Chưa chọn đáp án đúng
       import_files:
-        upload_title: Tải lên file CSV hoặc JSON
+        upload_title: Tải lên tệp CSV hoặc JSON
         select_file: Chọn file
         encoding_hint: CSV/JSON, UTF-8
         submit_button: Bắt đầu nhập dữ liệu
-        csv_format: Format CSV mẫu
-        json_format: Format JSON mẫu
+        csv_format: Định dạng CSV mẫu
+        json_format: Định dạng JSON mẫu
       import_progress:
         title: Tiến trình nhập dữ liệu gần nhất
         empty: Chưa có lần nhập dữ liệu nào gần đây.

@@ -1,3 +1,5 @@
+# Bản dịch bổ sung tại https://github.com/heartcombo/devise/wiki/I18n
+
 vi:
   activerecord:
     attributes:
@@ -9,7 +11,7 @@ vi:
         current_password: Mật khẩu hiện tại
         current_sign_in_at: Đăng nhập lúc
         current_sign_in_ip: Địa chỉ IP đăng nhập
-        email: Email
+        email: Địa chỉ email
         encrypted_password: Mật khẩu mã hoá
         failed_attempts: Số lần đăng nhập thất bại
         last_sign_in_at: Đăng nhập lần cuối
@@ -99,7 +101,7 @@ vi:
         title: Cập nhật %{resource}
         unhappy: Không hài lòng
         update: Cập nhật
-        we_need_your_current_password_to_confirm_your_changes: we need your current password to confirm your changes
+        we_need_your_current_password_to_confirm_your_changes: chúng tôi cần mật khẩu hiện tại của bạn để xác nhận các thay đổi
       new:
         sign_up: Đăng ký
       signed_up: Xin chào! Bạn đã đăng ký thành công.
