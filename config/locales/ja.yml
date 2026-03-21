@@ -175,7 +175,8 @@ ja:
         publish_warning_title: 公開に関する警告
         publish_blocked_toast: "保存は完了しましたが、この問題はまだ公開できません: %{reasons}。"
         publish_blocked_status: この問題は未完成のため公開できません。
-        import_started: インポート中... 数秒後に再度確認してください。
+        import_started: インポートを開始しました。数秒後に再度確認してください。
+        import_queued: アップロードが完了し、インポート待ちキューへ追加されました。
         import_queue_unavailable: インポートキューに一時的に接続できません。数分後に再度お試しください。
         import_topic_not_found: "スラッグ '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
         import_json_invalid: JSONファイルの形式が正しくありません。
@@ -202,7 +203,9 @@ ja:
         csv_format: CSVフォーマット例
         json_format: JSONフォーマット例
       import_progress:
-        title: 最新のインポート進捗
+        title: 最近のインポート状況
+        recent_title: 最近のインポート
+        recent_count: "%{count} 件"
         empty: 最近のインポート履歴はありません。
         timeline:
           uploading: アップロード中
@@ -242,6 +245,11 @@ ja:
         saving_counter: "バッチ %{current}/%{total} • %{batch_size} 件/バッチ"
         batch_summary: "%{size} 件ごとのバッチで保存中。%{current}/%{total} バッチ完了。"
         running_hint: "インポート実行中: %{processed}/%{total}"
+        queue_badges:
+          next: 次の実行予定
+          ready: このファイルの前に待機中のタスクはありません。
+          waiting: "前に %{count} 件待機しています"
+          position: "キュー #%{position}"
         detail_bars:
           validating: 検証進捗
           saving: 保存進捗

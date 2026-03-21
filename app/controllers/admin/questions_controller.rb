@@ -1,4 +1,6 @@
 class Admin::QuestionsController < Admin::BaseController
+  RECENT_IMPORT_LIMIT = QuestionImport::RECENT_IMPORT_LIMIT
+
   before_action :set_question, only: [:show, :edit, :update, :destroy, :update_status]
 
   def index
@@ -72,7 +74,7 @@ class Admin::QuestionsController < Admin::BaseController
   end
 
   def import
-    @latest_question_import = current_user.question_imports.order(created_at: :desc).first
+    load_question_import_history
     unless request.post?
       head :not_acceptable if request.format.turbo_stream?
 
@@ -96,22 +98,27 @@ class Admin::QuestionsController < Admin::BaseController
     end
 
     file_path = save_temp_file(params[:file])
+    locale = (Current.locale.presence || I18n.locale).to_s
     question_import = current_user.question_imports.create!(
       status: :queued,
       file_name: params[:file].original_filename,
-      file_format: format
+      file_format: format,
+      temp_file_path: file_path,
+      requested_locale: locale
     )
 
-    locale = Current.locale.presence || I18n.locale
-    job = ImportQuestionsJob.perform_later(file_path, format, current_user.id, question_import.id, locale.to_s)
-    question_import.update!(active_job_id: job.job_id, provider_job_id: job.provider_job_id)
-    @latest_question_import = question_import
+    dispatched_import = QuestionImport.dispatch_next_for_admin(current_user.id)
+    question_import.reload
+    load_question_import_history
 
-    respond_to_import_success(t("admin.question.messages.import_started"))
+    respond_to_import_success(
+      import_notice_message(question_import, dispatched_import),
+      toast_type: import_notice_type(question_import, dispatched_import)
+    )
   rescue StandardError => e
     File.delete(file_path) if defined?(file_path) && file_path.present? && File.exist?(file_path)
     question_import&.mark_failed!(error_message: e.message)
-    @latest_question_import = question_import if question_import.present?
+    load_question_import_history if current_user.present?
 
     if queue_unavailable_error?(e)
       question_import&.mark_failed!(error_message: queue_unavailable_message)
@@ -196,7 +203,10 @@ class Admin::QuestionsController < Admin::BaseController
         "latest-question-import-status",
         render_to_string(
           partial: "admin/questions/latest_import_status",
-          locals: { latest_question_import: @latest_question_import }
+          locals: {
+            latest_question_import: @latest_question_import,
+            recent_question_imports: @recent_question_imports
+          }
         )
       ),
       turbo_stream.replace(
@@ -233,11 +243,11 @@ class Admin::QuestionsController < Admin::BaseController
     render turbo_stream: turbo_streams, status: status
   end
 
-  def respond_to_import_success(message)
+  def respond_to_import_success(message, toast_type: "success")
     if request.format.turbo_stream?
       render_import_turbo_stream(
         toast: {
-          type: "success",
+          type: toast_type,
           message: message
         }
       )
@@ -252,5 +262,22 @@ class Admin::QuestionsController < Admin::BaseController
     else
       redirect_to import_admin_questions_path, alert: message
     end
+  end
+
+  def load_question_import_history
+    @recent_question_imports = current_user.question_imports.order(created_at: :desc, id: :desc).limit(RECENT_IMPORT_LIMIT).to_a
+    @latest_question_import = @recent_question_imports.first
+  end
+
+  def import_notice_message(question_import, dispatched_import)
+    if dispatched_import&.id == question_import.id
+      t("admin.question.messages.import_started")
+    else
+      t("admin.question.messages.import_queued")
+    end
+  end
+
+  def import_notice_type(question_import, dispatched_import)
+    dispatched_import&.id == question_import.id ? "success" : "info"
   end
 end

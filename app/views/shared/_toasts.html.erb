@@ -1,77 +1,10 @@
-<div id="toast-stack" class="fixed top-4 right-4 z-[120] w-[min(92vw,24rem)] space-y-3 pointer-events-none">
+<div id="toast-stack"
+     data-controller="toast-stack"
+     data-toast-stack-exit-duration-value="260"
+     class="fixed top-4 right-4 z-[120] w-[min(92vw,24rem)] space-y-3 pointer-events-none">
   <div id="live-toast-region" class="space-y-3">
     <% toast_messages.each_with_index do |toast, index| %>
       <%= render "shared/toast_item", toast: toast, delay: 15000 + (index * 350) %>
     <% end %>
   </div>
 </div>
-
-<script>
-  (function() {
-    if (document.documentElement.dataset.toastStackBound === "1") return;
-    document.documentElement.dataset.toastStackBound = "1";
-
-    function hideToast(toast) {
-      if (!toast || toast.dataset.toastClosing === "1") return;
-      toast.dataset.toastClosing = "1";
-      if (toast.__toastHideTimeoutId) {
-        clearTimeout(toast.__toastHideTimeoutId);
-        toast.__toastHideTimeoutId = null;
-      }
-      toast.classList.remove("opacity-100", "translate-x-0");
-      toast.classList.add("opacity-0", "translate-x-8");
-      setTimeout(function() { toast.remove(); }, 260);
-    }
-
-    function setupToast(toast) {
-      if (!toast || toast.dataset.toastInitialized === "1") return;
-      toast.dataset.toastInitialized = "1";
-
-      requestAnimationFrame(function() {
-        toast.classList.remove("opacity-0", "translate-x-8");
-        toast.classList.add("opacity-100", "translate-x-0");
-      });
-
-      var delay = parseInt(toast.dataset.toastDelay || "5000", 10);
-      toast.__toastHideTimeoutId = setTimeout(function() { hideToast(toast); }, delay);
-    }
-
-    function initializeToastStack(root) {
-      (root || document).querySelectorAll("[data-toast]").forEach(setupToast);
-    }
-
-    document.addEventListener("click", function(event) {
-      var closeButton = event.target.closest("[data-toast-close]");
-      if (!closeButton) return;
-
-      var toast = closeButton.closest("[data-toast]");
-      if (!toast) return;
-
-      event.preventDefault();
-      hideToast(toast);
-    });
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", function() {
-        initializeToastStack(document);
-      }, { once: true });
-    } else {
-      initializeToastStack(document);
-    }
-
-    var observer = new MutationObserver(function(mutations) {
-      mutations.forEach(function(mutation) {
-        mutation.addedNodes.forEach(function(node) {
-          if (!(node instanceof HTMLElement)) return;
-          if (node.matches("[data-toast]")) {
-            setupToast(node);
-          } else {
-            initializeToastStack(node);
-          }
-        });
-      });
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
-  })();
-</script>

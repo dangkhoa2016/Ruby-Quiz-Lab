@@ -156,6 +156,37 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       }.to have_enqueued_job(ImportQuestionsJob)
       expect(response).to redirect_to(import_admin_questions_path)
     end
+
+    it 'stores the import metadata in QuestionImport for later execution' do
+      post :import, params: { file: file, locale: :en }
+
+      question_import = QuestionImport.order(:created_at).last
+      expect(question_import.temp_file_path).to be_present
+      expect(question_import.requested_locale).to eq('en')
+      expect(question_import.file_format).to eq('csv')
+    end
+
+    it 'keeps a new import queued when another import is already processing' do
+      QuestionImport.create!(
+        admin: admin,
+        file_name: 'running.csv',
+        file_format: 'csv',
+        status: :processing,
+        stage: :validating,
+        active_job_id: 'running-job',
+        temp_file_path: 'tmp/running.csv',
+        requested_locale: 'en'
+      )
+
+      expect {
+        post :import, params: { file: file, locale: :en }
+      }.not_to have_enqueued_job(ImportQuestionsJob)
+
+      latest_import = QuestionImport.order(:created_at).last
+      expect(latest_import).to be_queued
+      expect(latest_import.active_job_id).to be_nil
+      expect(flash[:notice]).to eq(I18n.t('admin.question.messages.import_queued', locale: :en))
+    end
     
     it 'redirects back with alert if file missing' do
       post :import
@@ -191,6 +222,7 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       latest_import = QuestionImport.order(:created_at).last
       expect(latest_import).to be_failed
       expect(latest_import.last_error).to eq(I18n.t('admin.question.messages.import_queue_unavailable'))
+      expect(latest_import.temp_file_path).to be_present
     end
 
     it 'returns turbo stream directly when the queue is unavailable' do
@@ -217,6 +249,24 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       expect(response.body).to include('id="admin-flash"')
       expect(response.body).to include(I18n.t('admin.question.messages.import_started', locale: :en))
       expect(response).not_to be_redirect
+    end
+
+    it 'returns a queued message when the import is added behind another running import' do
+      QuestionImport.create!(
+        admin: admin,
+        file_name: 'running.csv',
+        file_format: 'csv',
+        status: :processing,
+        stage: :validating,
+        active_job_id: 'running-job',
+        temp_file_path: 'tmp/running.csv',
+        requested_locale: 'en'
+      )
+
+      post :import, params: { file: file, locale: :en }, format: :turbo_stream
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include(I18n.t('admin.question.messages.import_queued', locale: :en))
     end
   end
 

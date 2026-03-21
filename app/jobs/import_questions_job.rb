@@ -1,17 +1,21 @@
 class ImportQuestionsJob < ApplicationJob
   queue_as :default
 
-  def perform(file_path, format, admin_id, question_import_id = nil, locale = nil)
-    admin = User.find(admin_id)
-    progress = QuestionImport.find_by(id: question_import_id, admin_id: admin.id)
-    resolved_locale = resolve_locale(locale, admin)
+  def perform(question_import_id)
+    progress = QuestionImport.includes(:admin).find_by(id: question_import_id)
+    return if progress.blank?
+    admin = progress.admin
+    return if admin.blank?
+    return if stale_job?(progress)
+
+    resolved_locale = resolve_locale(progress.requested_locale, admin)
 
     Current.locale = resolved_locale
 
     I18n.with_locale(resolved_locale) do
-      progress&.mark_processing!
+      progress.mark_processing! unless progress.processing?
 
-      result = ImportQuestionsService.call(file_path, format, admin, progress: progress)
+      result = ImportQuestionsService.call(progress.temp_file_path, progress.file_format, admin, progress: progress)
 
       if result.errors.any?
         first_error = result.errors.first
@@ -29,8 +33,8 @@ class ImportQuestionsJob < ApplicationJob
 
       log_activity(
         admin: admin,
-        question_import_id: question_import_id,
-        format: format,
+        question_import_id: progress.id,
+        format: progress.file_format,
         success_count: result.success_count,
         error_count: result.errors.size,
         errors: result.errors.first(10)
@@ -41,8 +45,8 @@ class ImportQuestionsJob < ApplicationJob
 
     log_activity(
       admin: admin,
-      question_import_id: question_import_id,
-      format: format,
+      question_import_id: progress&.id,
+      format: progress&.file_format,
       success_count: 0,
       error_count: 1,
       errors: [{ row: nil, messages: [e.message] }]
@@ -53,6 +57,10 @@ class ImportQuestionsJob < ApplicationJob
   end
 
   private
+
+  def stale_job?(progress)
+    progress.active_job_id.present? && progress.active_job_id != job_id
+  end
 
   def log_activity(admin:, question_import_id:, format:, success_count:, error_count:, errors:)
     ActivityLog.create!(

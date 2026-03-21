@@ -175,7 +175,8 @@ en:
         publish_warning_title: Publish warning
         publish_blocked_toast: "Saved successfully, but this question cannot be published yet: %{reasons}."
         publish_blocked_status: This question cannot be published because it is incomplete.
-        import_started: Importing... Check back in a few seconds.
+        import_started: Import started. Check back in a few seconds.
+        import_queued: Upload complete. Your import was added to the queue.
         import_queue_unavailable: The import queue is temporarily unavailable. Please try again in a few minutes.
         import_topic_not_found: "Topic with slug '%{slug}' was not found. Please verify topic_slug in your import file."
         import_json_invalid: The JSON file is invalid.
@@ -202,7 +203,9 @@ en:
         csv_format: Sample CSV format
         json_format: Sample JSON format
       import_progress:
-        title: Latest import progress
+        title: Recent import activity
+        recent_title: Recent imports
+        recent_count: "%{count} items"
         empty: There are no recent imports yet.
         timeline:
           uploading: Uploading
@@ -242,6 +245,11 @@ en:
         saving_counter: "Batch %{current}/%{total} • %{batch_size} records/batch"
         batch_summary: "Saving in batches of %{size} records. %{current}/%{total} batches completed."
         running_hint: "Import running: %{processed}/%{total}"
+        queue_badges:
+          next: Next in queue
+          ready: No imports ahead of this file.
+          waiting: "%{count} imports ahead"
+          position: "Queue #%{position}"
         detail_bars:
           validating: Validation progress
           saving: Save progress

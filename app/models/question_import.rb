@@ -2,6 +2,7 @@ class QuestionImport < ApplicationRecord
   include ActionView::RecordIdentifier
   include ActionView::Helpers::DateHelper
 
+  RECENT_IMPORT_LIMIT = 5
   SAVE_BATCH_SIZE = 50
   QUEUED_PERCENT = 25
   VALIDATING_START_PERCENT = 35
@@ -35,6 +36,46 @@ class QuestionImport < ApplicationRecord
 
   after_commit :broadcast_progress, on: :update, if: :broadcastable_change?
   after_commit :broadcast_completion_feedback, on: :update, if: :terminal_status_change?
+  after_commit :enqueue_next_import, on: :update, if: :terminal_status_change?
+
+  scope :latest_first, -> { order(created_at: :desc, id: :desc) }
+  scope :execution_queue, -> { where(status: [:queued, :processing]).order(created_at: :asc, id: :asc) }
+  scope :queued_first, -> { where(status: :queued).order(created_at: :asc, id: :asc) }
+
+  def self.latest_for_admin(admin_id)
+    return if admin_id.blank?
+
+    where(admin_id: admin_id).latest_first.first
+  end
+
+  def self.recent_for_admin(admin_id, limit: RECENT_IMPORT_LIMIT)
+    return [] if admin_id.blank?
+
+    where(admin_id: admin_id).latest_first.limit(limit).to_a
+  end
+
+  def self.dispatch_next_for_admin(admin_id)
+    return if admin_id.blank?
+
+    admin = User.find_by(id: admin_id)
+    return if admin.blank?
+
+    dispatched_import = nil
+
+    admin.with_lock do
+      next if where(admin_id: admin_id, status: :processing).exists?
+
+      queued_import = where(admin_id: admin_id).queued_first.first
+      next if queued_import.blank?
+      next if queued_import.active_job_id.present?
+
+      job = ImportQuestionsJob.perform_later(queued_import.id)
+      queued_import.update!(active_job_id: job.job_id, provider_job_id: job.provider_job_id)
+      dispatched_import = queued_import
+    end
+
+    dispatched_import
+  end
 
   def percent_complete
     return 100 if completed? || failed?
@@ -264,6 +305,47 @@ class QuestionImport < ApplicationRecord
     end
   end
 
+  def queue_position
+    return nil unless queued?
+    return nil if admin_id.blank? || created_at.blank?
+
+    self.class.execution_queue
+              .where(admin_id: admin_id)
+              .where("created_at < ? OR (created_at = ? AND id <= ?)", created_at, created_at, id)
+              .count
+  end
+
+  def imports_ahead_count
+    position = queue_position
+    return nil if position.nil?
+
+    [position - 1, 0].max
+  end
+
+  def queue_badge_label
+    return nil unless queued?
+
+    with_admin_locale do
+      if imports_ahead_count.to_i.zero?
+        I18n.t("admin.question.import_progress.queue_badges.next")
+      else
+        I18n.t("admin.question.import_progress.queue_badges.position", position: queue_position)
+      end
+    end
+  end
+
+  def queue_detail_label
+    return nil unless queued?
+
+    with_admin_locale do
+      if imports_ahead_count.to_i.zero?
+        I18n.t("admin.question.import_progress.queue_badges.ready")
+      else
+        I18n.t("admin.question.import_progress.queue_badges.waiting", count: imports_ahead_count)
+      end
+    end
+  end
+
   def feedback_title
     return nil unless completed? || failed?
 
@@ -352,21 +434,27 @@ class QuestionImport < ApplicationRecord
   def broadcast_progress
     return if admin_id.blank?
 
+    latest_import = self.class.latest_for_admin(admin_id) || self
+    recent_imports = self.class.recent_for_admin(admin_id)
+
     safely_broadcast do
       Turbo::StreamsChannel.broadcast_replace_to(
         [admin, :question_imports],
         target: "latest-question-import-status",
         partial: "admin/questions/latest_import_status",
-        locals: { latest_question_import: self }
+        locals: {
+          latest_question_import: latest_import,
+          recent_question_imports: recent_imports
+        }
       )
 
       QuestionImportsChannel.broadcast_to(
         admin,
         {
-          latest_import_status_html: rendered_latest_import_status,
-          import_id: id,
-          status: status,
-          stage: stage
+          latest_import_status_html: rendered_latest_import_status(latest_import, recent_imports),
+          import_id: latest_import.id,
+          status: latest_import.status,
+          stage: latest_import.stage
         }
       )
     end
@@ -422,6 +510,14 @@ class QuestionImport < ApplicationRecord
     I18n.with_locale(locale, &block)
   end
 
+  def enqueue_next_import
+    self.class.dispatch_next_for_admin(admin_id)
+  rescue StandardError => error
+    raise unless QueueHealth.unavailable_error?(error)
+
+    Rails.logger.warn("[QuestionImport] Next import dispatch skipped: #{error.class}: #{error.message}")
+  end
+
   def safely_broadcast
     yield
   rescue StandardError => error
@@ -430,11 +526,14 @@ class QuestionImport < ApplicationRecord
     Rails.logger.warn("[QuestionImport] Broadcast skipped: #{error.class}: #{error.message}")
   end
 
-  def rendered_latest_import_status
+  def rendered_latest_import_status(question_import = self, recent_imports = nil)
     with_admin_locale do
       ApplicationController.render(
         partial: "admin/questions/latest_import_status",
-        locals: { latest_question_import: self }
+        locals: {
+          latest_question_import: question_import,
+          recent_question_imports: recent_imports || self.class.recent_for_admin(admin_id)
+        }
       )
     end
   end

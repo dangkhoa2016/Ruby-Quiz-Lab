@@ -315,7 +315,7 @@ RSpec.describe QuestionImport, type: :model do
         [admin, :question_imports],
         target: 'latest-question-import-status',
         partial: 'admin/questions/latest_import_status',
-        locals: { latest_question_import: question_import }
+        locals: { latest_question_import: question_import, recent_question_imports: [question_import] }
       )
       expect(QuestionImportsChannel).to have_received(:broadcast_to).with(
         admin,
@@ -326,6 +326,159 @@ RSpec.describe QuestionImport, type: :model do
           stage: 'validating'
         )
       )
+    end
+
+    it 'renders the newest import for the user when an older import broadcasts progress' do
+      older_import = described_class.create!(
+        admin: admin,
+        file_name: 'older.json',
+        file_format: 'json',
+        status: :queued,
+        stage: :queued
+      )
+      newer_import = described_class.create!(
+        admin: admin,
+        file_name: 'newer.json',
+        file_format: 'json',
+        status: :queued,
+        stage: :queued
+      )
+
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
+      allow(QuestionImportsChannel).to receive(:broadcast_to)
+      allow(older_import).to receive(:rendered_latest_import_status).with(newer_import, [newer_import, older_import]).and_return('<div>latest-user-status</div>')
+
+      older_import.update!(status: :processing, stage: :validating, total_rows: 10)
+
+      expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+        [admin, :question_imports],
+        target: 'latest-question-import-status',
+        partial: 'admin/questions/latest_import_status',
+        locals: { latest_question_import: newer_import, recent_question_imports: [newer_import, older_import] }
+      )
+      expect(QuestionImportsChannel).to have_received(:broadcast_to).with(
+        admin,
+        hash_including(
+          latest_import_status_html: '<div>latest-user-status</div>',
+          import_id: newer_import.id,
+          status: 'queued',
+          stage: 'queued'
+        )
+      )
+    end
+
+    it 'calculates queue position details for queued imports' do
+      QuestionImport.create!(
+        admin: admin,
+        file_name: 'running.json',
+        file_format: 'json',
+        status: :processing,
+        stage: :validating,
+        active_job_id: 'running-job')
+      queued_import = QuestionImport.create!(
+        admin: admin,
+        file_name: 'queued.json',
+        file_format: 'json',
+        status: :queued,
+        stage: :queued)
+
+      expect(queued_import.queue_position).to eq(2)
+      expect(queued_import.imports_ahead_count).to eq(1)
+    end
+  end
+
+  describe '.dispatch_next_for_admin' do
+    let(:admin) { create(:user, :admin) }
+
+    it 'enqueues the oldest queued import when no import is processing' do
+      older_import = described_class.create!(
+        admin: admin,
+        file_name: 'older.json',
+        file_format: 'json',
+        status: :queued,
+        temp_file_path: 'tmp/older.json',
+        requested_locale: 'en'
+      )
+      described_class.create!(
+        admin: admin,
+        file_name: 'newer.json',
+        file_format: 'json',
+        status: :queued,
+        temp_file_path: 'tmp/newer.json',
+        requested_locale: 'en'
+      )
+
+      queued_job = instance_double(ImportQuestionsJob, job_id: 'job-1', provider_job_id: 'provider-1')
+      allow(ImportQuestionsJob).to receive(:perform_later).with(older_import.id).and_return(queued_job)
+
+      dispatched_import = described_class.dispatch_next_for_admin(admin.id)
+
+      expect(dispatched_import).to eq(older_import)
+      expect(older_import.reload.active_job_id).to eq('job-1')
+      expect(older_import.provider_job_id).to eq('provider-1')
+    end
+
+    it 'does not enqueue another import while one is already processing' do
+      described_class.create!(
+        admin: admin,
+        file_name: 'running.json',
+        file_format: 'json',
+        status: :processing,
+        stage: :validating,
+        active_job_id: 'running-job',
+        temp_file_path: 'tmp/running.json',
+        requested_locale: 'en'
+      )
+      queued_import = described_class.create!(
+        admin: admin,
+        file_name: 'queued.json',
+        file_format: 'json',
+        status: :queued,
+        temp_file_path: 'tmp/queued.json',
+        requested_locale: 'en'
+      )
+
+      allow(ImportQuestionsJob).to receive(:perform_later)
+
+      dispatched_import = described_class.dispatch_next_for_admin(admin.id)
+
+      expect(dispatched_import).to be_nil
+      expect(ImportQuestionsJob).not_to have_received(:perform_later)
+      expect(queued_import.reload.active_job_id).to be_nil
+    end
+
+    it 'enqueues the next queued import after a terminal status update' do
+      finished_import = described_class.create!(
+        admin: admin,
+        file_name: 'finished.json',
+        file_format: 'json',
+        status: :processing,
+        stage: :saving,
+        active_job_id: 'job-finished',
+        temp_file_path: 'tmp/finished.json',
+        requested_locale: 'en'
+      )
+      queued_import = described_class.create!(
+        admin: admin,
+        file_name: 'queued.json',
+        file_format: 'json',
+        status: :queued,
+        temp_file_path: 'tmp/queued.json',
+        requested_locale: 'en'
+      )
+
+      queued_job = instance_double(ImportQuestionsJob, job_id: 'job-next', provider_job_id: 'provider-next')
+      allow(ImportQuestionsJob).to receive(:perform_later).with(queued_import.id).and_return(queued_job)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_prepend_to)
+      allow(QuestionImportsChannel).to receive(:broadcast_to)
+      allow(finished_import).to receive(:rendered_latest_import_status).and_return('<div>done</div>')
+
+      finished_import.mark_completed!(success_count: 1, error_count: 0)
+
+      expect(ImportQuestionsJob).to have_received(:perform_later).with(queued_import.id)
+      expect(queued_import.reload.active_job_id).to eq('job-next')
+      expect(queued_import.provider_job_id).to eq('provider-next')
     end
   end
 end

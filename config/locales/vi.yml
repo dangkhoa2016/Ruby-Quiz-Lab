@@ -175,7 +175,8 @@ vi:
         publish_warning_title: Cảnh báo xuất bản
         publish_blocked_toast: "Đã lưu thành công, nhưng câu hỏi này chưa thể xuất bản: %{reasons}."
         publish_blocked_status: Không thể xuất bản câu hỏi vì dữ liệu chưa đầy đủ.
-        import_started: Hệ thống đang bắt đầu nhập dữ liệu. Vui lòng kiểm tra lại sau vài giây.
+        import_started: Hệ thống đã bắt đầu nhập dữ liệu. Vui lòng kiểm tra lại sau vài giây.
+        import_queued: File đã tải lên xong và được đưa vào hàng đợi xử lý.
         import_queue_unavailable: Hệ thống nhập dữ liệu tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
         import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong tệp nhập liệu."
         import_json_invalid: Tệp JSON không hợp lệ.
@@ -202,7 +203,9 @@ vi:
         csv_format: Định dạng CSV mẫu
         json_format: Định dạng JSON mẫu
       import_progress:
-        title: Tiến trình nhập dữ liệu gần nhất
+        title: Hoạt động nhập dữ liệu gần đây
+        recent_title: Các lần nhập gần đây
+        recent_count: "%{count} mục"
         empty: Chưa có lần nhập dữ liệu nào gần đây.
         timeline:
           uploading: Đang tải lên
@@ -242,6 +245,11 @@ vi:
         saving_counter: "Lô %{current}/%{total} • %{batch_size} bản ghi/lô"
         batch_summary: "Đang lưu theo lô %{size} bản ghi. Hoàn thành %{current}/%{total} lô."
         running_hint: "Đang nhập dữ liệu: %{processed}/%{total}"
+        queue_badges:
+          next: Kế tiếp trong hàng đợi
+          ready: Không còn tác vụ nào đứng trước file này.
+          waiting: "Còn %{count} tác vụ phía trước"
+          position: "Hàng đợi #%{position}"
         detail_bars:
           validating: Tiến trình kiểm tra
           saving: Tiến trình lưu

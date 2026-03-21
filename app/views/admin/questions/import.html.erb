@@ -14,7 +14,7 @@
   upload_progress_without_total: t("admin.question.import_progress.upload.progress_without_total", loaded: "__LOADED__")
    } %>
 
-<div class="max-w-5xl mx-auto space-y-8"
+<div class="space-y-8"
   data-controller="question-import"
   data-question-import-strings="<%= json_escape(question_import_strings.to_json) %>">
   <%= render "admin/shared/section_header",
@@ -49,7 +49,9 @@
 
   <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 md:p-8 space-y-3">
     <div id="client-import-upload-status" data-question-import-target="uploadStatus"></div>
-    <%= render "admin/questions/latest_import_status", latest_question_import: @latest_question_import %>
+    <%= render "admin/questions/latest_import_status",
+               latest_question_import: @latest_question_import,
+               recent_question_imports: @recent_question_imports %>
   </div>
 
   <div class="grid gap-6 xl:grid-cols-2">
