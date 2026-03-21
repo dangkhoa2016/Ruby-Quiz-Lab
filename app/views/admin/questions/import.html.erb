@@ -1,7 +1,6 @@
 <% content_for :page_title, t("admin.question.import") %>
 
 <div class="max-w-5xl mx-auto space-y-8">
-
   <%= render "admin/shared/section_header",
              title: t("admin.question.import"),
              back_path: admin_questions_path,
@@ -10,17 +9,22 @@
   <%# Upload form %>
   <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 md:p-8">
 
-    <%= form_with url: import_admin_questions_path, method: :post, multipart: true, class: "space-y-4" do |f| %>
+    <%= form_with url: import_admin_questions_path, method: :post, multipart: true, class: "space-y-4", data: { import_form: true } do |f| %>
       <div class="rounded-xl border border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/40 p-5 md:p-6">
         <%= f.label :file, t("admin.question.import_files.select_file"), class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
         <%= f.file_field :file, accept: ".csv,.json",
+              data: { import_file_input: true },
               class: "block w-full text-sm text-gray-600 dark:text-gray-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 dark:file:bg-indigo-900/40 file:text-indigo-700 dark:file:text-indigo-300 hover:file:bg-indigo-100 dark:hover:file:bg-indigo-900/60" %>
-        <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">CSV/JSON, UTF-8</p>
+          <p class="mt-3 text-xs text-gray-500 dark:text-gray-400"><%= t("admin.question.import_files.encoding_hint") %></p>
       </div>
       <div class="flex items-center gap-3 pt-1">
         <%= f.submit t("admin.question.import_files.submit_button"), class: ui_button_class(:primary) %>
       </div>
     <% end %>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 md:p-8 space-y-3">
+    <%= render "admin/questions/latest_import_status", latest_question_import: @latest_question_import %>
   </div>
 
   <div class="grid gap-6 xl:grid-cols-2">
@@ -57,3 +61,61 @@ mathematics,easy,2+2=?,2+2=?,2+2=?,3,3,3,false,4,4,4,true,5,5,5,false,6,6,6,fals
   </div>
 
 </div>
+
+<script>
+  (function() {
+    if (window.initializeImportStatusPage) return;
+
+    function importFormElement() {
+      return document.querySelector("form[data-import-form='true']");
+    }
+
+    function clearImportFlash() {
+      var flashRegion = document.getElementById("admin-flash");
+      if (flashRegion) flashRegion.innerHTML = "";
+    }
+
+    function refreshImportUi() {
+      if (typeof window.initializeToastStack === "function") {
+        window.initializeToastStack(document);
+      }
+    }
+
+    window.initializeImportStatusPage = function() {
+      var form = importFormElement();
+      if (form && form.dataset.importFormInitialized !== "true") {
+        form.dataset.importFormInitialized = "true";
+
+        var fileInput = form.querySelector("input[data-import-file-input='true']");
+        if (fileInput) {
+          fileInput.addEventListener("change", function() {
+            if (fileInput.files && fileInput.files.length > 0) clearImportFlash();
+          });
+        }
+
+        form.addEventListener("submit", function() {
+          clearImportFlash();
+        });
+
+        form.addEventListener("turbo:submit-end", function(event) {
+          if (event.detail && event.detail.success) {
+            form.reset();
+            requestAnimationFrame(refreshImportUi);
+          }
+        });
+      }
+    };
+
+    document.addEventListener("turbo:load", window.initializeImportStatusPage);
+    document.addEventListener("turbo:render", window.initializeImportStatusPage);
+    document.addEventListener("turbo:before-stream-render", function() {
+      requestAnimationFrame(refreshImportUi);
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", window.initializeImportStatusPage, { once: true });
+    } else {
+      window.initializeImportStatusPage();
+    }
+  })();
+</script>

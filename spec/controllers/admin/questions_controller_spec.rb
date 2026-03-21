@@ -2,6 +2,8 @@ require 'rails_helper'
 
 RSpec.describe Admin::QuestionsController, type: :controller do
   ActiveJob::Base.queue_adapter = :test
+  render_views
+
   let(:admin) { User.create!(name: 'Admin User', email: "admin_#{SecureRandom.hex(4)}@example.com", password: 'password', role: 'admin') }
   let(:topic) { Topic.create!(slug: "ruby_#{SecureRandom.hex(4)}", name_en: "Ruby") }
   let(:question) { Question.create!(topic: topic, created_by_user: admin, level: 'easy', text: 'Sample text', text_en: 'Sample text EN') }
@@ -142,13 +144,78 @@ RSpec.describe Admin::QuestionsController, type: :controller do
       expect {
         post :import, params: { file: file }
       }.to have_enqueued_job(ImportQuestionsJob)
-      expect(response).to redirect_to(admin_questions_path)
+      expect(response).to redirect_to(import_admin_questions_path)
     end
     
     it 'redirects back with alert if file missing' do
       post :import
       expect(response).to redirect_to(import_admin_questions_path)
       expect(flash[:alert]).to be_present
+    end
+
+    it 'redirects with alert when the queue is unavailable before enqueueing' do
+      allow(QueueHealth).to receive(:available?).and_return(false)
+
+      expect {
+        post :import, params: { file: file }
+      }.not_to change(QuestionImport, :count)
+
+      expect(response).to redirect_to(import_admin_questions_path)
+      expect(flash[:alert]).to eq(I18n.t('admin.question.messages.import_queue_unavailable'))
+    end
+
+    it 'redirects with alert when enqueueing fails because Redis is unavailable' do
+      queue_error = Errno::ECONNREFUSED.new
+
+      allow(QueueHealth).to receive(:available?).and_return(true)
+      allow(ImportQuestionsJob).to receive(:perform_later).and_raise(queue_error)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to).and_raise(queue_error)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_prepend_to).and_raise(queue_error)
+
+      expect {
+        post :import, params: { file: file }
+      }.to change(QuestionImport, :count).by(1)
+
+      expect(response).to redirect_to(import_admin_questions_path)
+      expect(flash[:alert]).to eq(I18n.t('admin.question.messages.import_queue_unavailable'))
+      latest_import = QuestionImport.order(:created_at).last
+      expect(latest_import).to be_failed
+      expect(latest_import.last_error).to eq(I18n.t('admin.question.messages.import_queue_unavailable'))
+    end
+
+    it 'returns turbo stream directly when the queue is unavailable' do
+      allow(QueueHealth).to receive(:available?).and_return(false)
+
+      post :import, params: { file: file, locale: :en }, format: :turbo_stream
+
+      expect(response).to have_http_status(:service_unavailable)
+      expect(response.media_type).to eq(Mime[:turbo_stream].to_s)
+      expect(response.body).to include('target="admin-flash"')
+      expect(response.body).to include('id="admin-flash"')
+      expect(response.body).to include(I18n.t('admin.question.messages.import_queue_unavailable', locale: :en))
+      expect(response).not_to be_redirect
+    end
+
+    it 'returns turbo stream directly when the import starts successfully' do
+      post :import, params: { file: file, locale: :en }, format: :turbo_stream
+
+      expect(response).to have_http_status(:success)
+      expect(response.media_type).to eq(Mime[:turbo_stream].to_s)
+      expect(response.body).to include('target="latest-question-import-status"')
+      expect(response.body).to include('target="admin-flash"')
+      expect(response.body).to include('target="live-toast-region"')
+      expect(response.body).to include('id="admin-flash"')
+      expect(response.body).to include(I18n.t('admin.question.messages.import_started', locale: :en))
+      expect(response).not_to be_redirect
+    end
+  end
+
+  describe 'GET #import as turbo stream' do
+    it 'rejects the obsolete polling endpoint' do
+      get :import, params: { locale: :en }, format: :turbo_stream
+
+      expect(response).to have_http_status(:not_acceptable)
+      expect(response.body).to be_blank
     end
   end
 end

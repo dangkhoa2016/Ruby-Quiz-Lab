@@ -1,0 +1,27 @@
+<% if notice_message.present? %>
+  <div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-4 text-emerald-900 shadow-sm backdrop-blur dark:border-emerald-800/70 dark:bg-emerald-900/30 dark:text-emerald-100">
+    <div class="flex items-start gap-3">
+      <%= ui_icon("check-circle", classes: "mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-300") %>
+      <div>
+        <% if local_assigns[:notice_title].present? %>
+          <p class="text-sm font-semibold"><%= local_assigns[:notice_title] %></p>
+        <% end %>
+        <p class="mt-1 text-sm leading-6"><%= notice_message %></p>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% if alert_message.present? %>
+  <div class="mb-4 rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-4 text-rose-900 shadow-sm backdrop-blur dark:border-rose-800/70 dark:bg-rose-900/30 dark:text-rose-100">
+    <div class="flex items-start gap-3">
+      <%= ui_icon("exclamation-circle", classes: "mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-300") %>
+      <div>
+        <% if local_assigns[:alert_title].present? %>
+          <p class="text-sm font-semibold"><%= local_assigns[:alert_title] %></p>
+        <% end %>
+        <p class="mt-1 text-sm leading-6"><%= alert_message %></p>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -5,6 +5,10 @@ class Admin::QuestionsController < Admin::BaseController
     scope = Question.includes(:created_by_user, :translations, topic: :translations)
                     .order(created_at: :desc)
     @pagy, @questions = pagy(scope, items: 20)
+    @active_question_import = current_user.question_imports
+                                        .where(status: [:queued, :processing])
+                                        .order(created_at: :desc)
+                                        .first
   end
 
   def new
@@ -68,29 +72,51 @@ class Admin::QuestionsController < Admin::BaseController
   end
 
   def import
-    return unless request.post?
+    @latest_question_import = current_user.question_imports.order(created_at: :desc).first
+    unless request.post?
+      head :not_acceptable if request.format.turbo_stream?
+
+      return
+    end
 
     if params[:file].blank?
-      redirect_to import_admin_questions_path, alert: t("admin.question.messages.file_missing")
+      respond_to_import_error(t("admin.question.messages.file_missing"), status: :unprocessable_entity)
       return
     end
 
     format = File.extname(params[:file].original_filename).downcase.delete(".")
     unless %w[csv json].include?(format)
-      redirect_to import_admin_questions_path, alert: t("admin.question.messages.format_invalid")
+      respond_to_import_error(t("admin.question.messages.format_invalid"), status: :unprocessable_entity)
       return
     end
 
-    # Enqueue background job
+    unless QueueHealth.available?
+      respond_to_import_error(t("admin.question.messages.import_queue_unavailable"), status: :service_unavailable)
+      return
+    end
+
     file_path = save_temp_file(params[:file])
-    ImportQuestionsJob.perform_later(file_path, format, current_user.id)
-    redirect_to admin_questions_path,
-                notice: t("admin.question.messages.import_started")
+    question_import = current_user.question_imports.create!(
+      status: :queued,
+      file_name: params[:file].original_filename,
+      file_format: format
+    )
+
+    locale = Current.locale.presence || I18n.locale
+    job = ImportQuestionsJob.perform_later(file_path, format, current_user.id, question_import.id, locale.to_s)
+    question_import.update!(active_job_id: job.job_id, provider_job_id: job.provider_job_id)
+    @latest_question_import = question_import
+
+    respond_to_import_success(t("admin.question.messages.import_started"))
   rescue StandardError => e
+    File.delete(file_path) if defined?(file_path) && file_path.present? && File.exist?(file_path)
+    question_import&.mark_failed!(error_message: e.message)
+    @latest_question_import = question_import if question_import.present?
+
     if queue_unavailable_error?(e)
+      question_import&.mark_failed!(error_message: queue_unavailable_message)
       Rails.logger.warn("[QuestionImport] Queue unavailable: #{e.class}: #{e.message}")
-      redirect_to import_admin_questions_path,
-                  alert: t("admin.question.messages.import_queue_unavailable")
+      respond_to_import_error(queue_unavailable_message, status: :service_unavailable)
     else
       raise
     end
@@ -157,25 +183,74 @@ class Admin::QuestionsController < Admin::BaseController
   end
 
   def queue_unavailable_error?(error)
-    queue_error_classes = [
-      "RedisClient::CannotConnectError",
-      "RedisClient::ConnectionError",
-      "RedisClient::UnsupportedServer",
-      "RedisClient::CommandError",
-      "Redis::CannotConnectError",
-      "Errno::ECONNREFUSED"
+    QueueHealth.unavailable_error?(error)
+  end
+
+  def queue_unavailable_message
+    t("admin.question.messages.import_queue_unavailable")
+  end
+
+  def render_import_turbo_stream(notice_message: nil, alert_message: nil, toast: nil, status: :ok)
+    turbo_streams = [
+      turbo_stream.replace(
+        "latest-question-import-status",
+        render_to_string(
+          partial: "admin/questions/latest_import_status",
+          locals: { latest_question_import: @latest_question_import }
+        )
+      ),
+      turbo_stream.replace(
+        "admin-flash",
+        render_to_string(
+          partial: "admin/shared/flash",
+          locals: {
+            notice_message: notice_message,
+            alert_message: alert_message,
+            notice_title: nil,
+            alert_title: nil
+          }
+        )
+      )
     ]
 
-    current = error
-    while current
-      return true if queue_error_classes.include?(current.class.name)
-      if current.message.to_s.include?("requires Redis 6+") ||
-         current.message.to_s.include?("unknown command `HELLO`")
-        return true
-      end
-      current = current.cause
+    if toast.present?
+      turbo_streams << turbo_stream.prepend(
+        "live-toast-region",
+        render_to_string(
+          partial: "shared/toast_item",
+          locals: {
+            delay: toast[:delay] || 12000,
+            toast: {
+              type: toast[:type] || "info",
+              title: toast[:title],
+              message: toast[:message]
+            }
+          }
+        )
+      )
     end
 
-    false
+    render turbo_stream: turbo_streams, status: status
+  end
+
+  def respond_to_import_success(message)
+    if request.format.turbo_stream?
+      render_import_turbo_stream(
+        toast: {
+          type: "success",
+          message: message
+        }
+      )
+    else
+      redirect_to import_admin_questions_path, notice: message
+    end
+  end
+
+  def respond_to_import_error(message, status: :unprocessable_entity)
+    if request.format.turbo_stream?
+      render_import_turbo_stream(alert_message: message, status: status)
+    else
+      redirect_to import_admin_questions_path, alert: message
+    end
   end
 end

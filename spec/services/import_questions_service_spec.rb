@@ -7,6 +7,7 @@ RSpec.describe ImportQuestionsService do
   let(:csv_path) { Rails.root.join('spec', 'fixtures', 'files', 'questions.csv') }
   let(:temp_json_path) { Rails.root.join('tmp', 'test_questions_service.json') }
   let(:temp_csv_path) { Rails.root.join('tmp', 'test_questions_service.csv') }
+  let(:invalid_json_path) { Rails.root.join('tmp', 'test_invalid_questions_service.json') }
 
   before do
     topic
@@ -18,6 +19,7 @@ RSpec.describe ImportQuestionsService do
   after do
     File.delete(temp_json_path) if File.exist?(temp_json_path)
     File.delete(temp_csv_path) if File.exist?(temp_csv_path)
+    File.delete(invalid_json_path) if File.exist?(invalid_json_path)
   end
 
   describe '.call' do
@@ -52,6 +54,17 @@ RSpec.describe ImportQuestionsService do
       expect(q.answers.count).to eq(4)
 
       expect(File.exist?(temp_csv_path)).to be_falsey
+    end
+
+    it 'returns a friendly error when the JSON root is not an array' do
+      File.write(invalid_json_path, JSON.dump({ topic_slug: 'ruby-core' }))
+
+      expect {
+        ImportQuestionsService.call(invalid_json_path, 'json', admin)
+      }.to raise_error(ArgumentError, I18n.t('admin.question.messages.import_json_root_array'))
+
+      expect(Question.count).to eq(0)
+      expect(File.exist?(invalid_json_path)).to be_falsey
     end
   end
 end

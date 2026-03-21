@@ -177,6 +177,12 @@ vi:
         import_started: Đang import... Kiểm tra lại sau vài giây.
         import_queue_unavailable: Hệ thống import tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
         import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong file import."
+        import_json_invalid: File JSON không hợp lệ.
+        import_json_root_array: File JSON phải chứa một mảng các câu hỏi.
+        import_json_question_object: Mỗi phần tử JSON phải là một object chứa dữ liệu câu hỏi.
+        import_json_answers_array: Mỗi câu hỏi phải có trường answers là một mảng.
+        import_json_answer_object: Mỗi phần tử trong answers phải là một object.
+        import_text_structure_invalid: Nội dung câu hỏi và đáp án phải là object theo khóa ngôn ngữ.
         file_missing: Vui lòng chọn file.
         format_invalid: Chỉ hỗ trợ file .csv hoặc .json
         status_invalid: Trạng thái không hợp lệ.
@@ -190,9 +196,54 @@ vi:
       import_files:
         upload_title: Tải lên file CSV hoặc JSON
         select_file: Chọn file
+        encoding_hint: CSV/JSON, UTF-8
         submit_button: Bắt đầu import
         csv_format: Format CSV mẫu
         json_format: Format JSON mẫu
+      import_progress:
+        title: Tiến trình import gần nhất
+        empty: Chưa có phiên import nào gần đây.
+        statuses:
+          queued: Đang xếp hàng
+          processing: Đang xử lý
+          completed: Hoàn tất
+          failed: Thất bại
+        stages:
+          queued: Đang xếp hàng
+          preparing: Đang chuẩn bị
+          validating: Đang kiểm tra dữ liệu
+          persisting: Đang ghi vào cơ sở dữ liệu
+          completed: Hoàn tất
+          failed: Thất bại
+        stage_descriptions:
+          queued: Tác vụ đang chờ Sidekiq nhận xử lý.
+          preparing: Đang mở file import và khởi tạo tiến trình.
+          validating: Đã kiểm tra %{processed}/%{total} dòng. Tiến trình đang phản ánh giai đoạn đọc và xác thực dữ liệu.
+          persisting: Đã kiểm tra xong toàn bộ dữ liệu. Sidekiq đang ghi %{count} câu hỏi hợp lệ vào cơ sở dữ liệu.
+          completed: Đã import hoàn tất toàn bộ dữ liệu.
+          failed: Import dừng lại vì phát hiện lỗi trong dữ liệu hoặc trong lúc xử lý.
+        rows: "%{processed}/%{total} dòng"
+        percent: "%{value}%"
+        success_count: "Thành công: %{count}"
+        error_count: "Lỗi: %{count}"
+        eta: "Ước tính còn: %{value}"
+        finished_at: "Kết thúc lúc: %{value}"
+        running_hint: "Import đang chạy: %{processed}/%{total}"
+        metrics:
+          progress: Tiến độ
+          succeeded: Thành công
+          validated: Hợp lệ
+          imported: Đã import
+          errors: Lỗi
+          eta: Thời gian còn lại
+          finished: Hoàn tất lúc
+          not_available: Chưa có
+        flash:
+          success_title: Import hoàn tất
+          error_title: Import thất bại
+          success_message: "Đã import xong %{file_name}: %{count} câu hỏi thành công, %{errors} lỗi."
+          error_message: "Import %{file_name} thất bại với %{errors} lỗi. Chi tiết: %{reason}"
+          unknown_error: Đã xảy ra lỗi không xác định trong quá trình import.
 
   home:
     index:

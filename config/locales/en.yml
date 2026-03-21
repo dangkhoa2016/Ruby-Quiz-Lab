@@ -177,6 +177,12 @@ en:
         import_started: Importing... Check back in a few seconds.
         import_queue_unavailable: The import queue is temporarily unavailable. Please try again in a few minutes.
         import_topic_not_found: "Topic with slug '%{slug}' was not found. Please verify topic_slug in your import file."
+        import_json_invalid: The JSON file is invalid.
+        import_json_root_array: The JSON file must contain an array of question objects.
+        import_json_question_object: Each JSON entry must be an object containing question data.
+        import_json_answers_array: Each question must include an answers array.
+        import_json_answer_object: Each answer entry must be an object.
+        import_text_structure_invalid: Question and answer text must be objects keyed by locale.
         file_missing: Please select a file.
         format_invalid: Only .csv or .json files are supported.
         status_invalid: Invalid status.
@@ -190,9 +196,54 @@ en:
       import_files:
         upload_title: Upload CSV or JSON file
         select_file: Select file
+        encoding_hint: CSV/JSON, UTF-8
         submit_button: Start import
         csv_format: Sample CSV format
         json_format: Sample JSON format
+      import_progress:
+        title: Latest import progress
+        empty: There are no recent imports yet.
+        statuses:
+          queued: Queued
+          processing: Processing
+          completed: Completed
+          failed: Failed
+        stages:
+          queued: Queued
+          preparing: Preparing file
+          validating: Validating rows
+          persisting: Saving to database
+          completed: Completed
+          failed: Failed
+        stage_descriptions:
+          queued: The import is waiting for Sidekiq to pick it up.
+          preparing: Opening the import file and preparing the job.
+          validating: "%{processed}/%{total} rows validated. Progress currently reflects file parsing and validation."
+          persisting: "Validation finished. Sidekiq is now writing %{count} valid questions to the database."
+          completed: The import finished successfully.
+          failed: The import stopped because validation or processing failed.
+        rows: "%{processed}/%{total} rows"
+        percent: "%{value}%"
+        success_count: "Succeeded: %{count}"
+        error_count: "Errors: %{count}"
+        eta: "ETA: %{value}"
+        finished_at: "Finished at: %{value}"
+        running_hint: "Import running: %{processed}/%{total}"
+        metrics:
+          progress: Progress
+          succeeded: Succeeded
+          validated: Validated
+          imported: Imported
+          errors: Errors
+          eta: Time left
+          finished: Finished at
+          not_available: N/A
+        flash:
+          success_title: Import completed
+          error_title: Import failed
+          success_message: "%{file_name} finished importing: %{count} questions succeeded, %{errors} errors."
+          error_message: "%{file_name} failed to import with %{errors} errors. Details: %{reason}"
+          unknown_error: An unknown error occurred during import.
 
   home:
     index:

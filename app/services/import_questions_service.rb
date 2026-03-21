@@ -1,40 +1,73 @@
 class ImportQuestionsService
+  PROGRESS_BATCH_SIZE = 5
+
   Result = Struct.new(:success_count, :errors, keyword_init: true)
 
-  def self.call(file_path, format, admin)
-    new(file_path, format, admin).call
+  def self.call(file_path, format, admin, progress: nil)
+    new(file_path, format, admin, progress: progress).call
   end
 
-  def initialize(file_path, format, admin)
+  def initialize(file_path, format, admin, progress: nil)
     @file_path = file_path
     @format    = format
     @admin     = admin
+    @progress  = progress
   end
 
   def call
     rows = parse_file
-    success_count = 0
+    staged_questions = []
     errors = []
 
-    ActiveRecord::Base.transaction do
-      rows.each_with_index do |row, idx|
-        row_number = row_number_for(idx)
+    @progress&.update!(
+      total_rows: rows.size,
+      processed_rows: 0,
+      success_count: 0,
+      error_count: 0,
+      last_error: nil
+    )
 
-        begin
-          question = build_question(row)
-          if question.save
-            success_count += 1
-          else
-            errors << { row: row_number, messages: question.errors.full_messages }
-          end
-        rescue StandardError => e
-          errors << { row: row_number, messages: [e.message] }
+    rows.each_with_index do |row, idx|
+      row_number = row_number_for(idx)
+      processed_rows = idx + 1
+
+      begin
+        question = build_question(row)
+        if question.valid?
+          staged_questions << question
+        else
+          errors << { row: row_number, messages: question.errors.full_messages }
         end
+      rescue StandardError => e
+        errors << { row: row_number, messages: [e.message] }
       end
-      raise ActiveRecord::Rollback if errors.any?
+
+      persist_progress(
+        processed_rows: processed_rows,
+        success_count: staged_questions.size,
+        error_count: errors.size,
+        force: (processed_rows % PROGRESS_BATCH_SIZE).zero? || processed_rows == rows.size
+      )
     end
 
-    Result.new(success_count: success_count, errors: errors)
+    if errors.empty?
+      ActiveRecord::Base.transaction do
+        staged_questions.each(&:save!)
+      end
+    else
+      staged_questions.clear
+    end
+
+    final_success_count = errors.any? ? 0 : staged_questions.size
+
+    @progress&.update!(
+      processed_rows: rows.size,
+      success_count: final_success_count,
+      error_count: errors.size,
+      last_error: errors.first&.dig(:messages)&.first
+    )
+
+    Result.new(success_count: final_success_count, errors: errors)
   ensure
     File.delete(@file_path) if File.exist?(@file_path)
   end
@@ -68,10 +101,21 @@ class ImportQuestionsService
   end
 
   def parse_json
-    JSON.parse(File.read(@file_path))
+    payload = JSON.parse(File.read(@file_path))
+    unless payload.is_a?(Array)
+      raise ArgumentError, I18n.t("admin.question.messages.import_json_root_array")
+    end
+
+    payload
+  rescue JSON::ParserError
+    raise ArgumentError, I18n.t("admin.question.messages.import_json_invalid")
   end
 
   def build_question(row)
+    unless row.is_a?(Hash)
+      raise ArgumentError, I18n.t("admin.question.messages.import_json_question_object")
+    end
+
     topic = Topic.find_by(slug: row["topic_slug"])
     if topic.nil?
       slug = row["topic_slug"].presence || "(blank)"
@@ -79,14 +123,28 @@ class ImportQuestionsService
     end
 
     question_text = normalized_text(row["text"])
+    answers = row["answers"] || row[:answers]
+    unless answers.is_a?(Array)
+      raise ArgumentError, I18n.t("admin.question.messages.import_json_answers_array")
+    end
 
-    answers_attributes = (row["answers"] || []).map do |ans|
-      answer_text = normalized_text(ans["text"])
+    answers_attributes = answers.map do |ans|
+      unless ans.is_a?(Hash)
+        raise ArgumentError, I18n.t("admin.question.messages.import_json_answer_object")
+      end
+
+      answer_text = normalized_text(ans["text"] || ans[:text])
+      is_correct = if ans.key?("correct")
+        ans["correct"]
+      else
+        ans[:correct]
+      end
+
       {
         text_vi:    answer_text["vi"],
         text_en:    answer_text["en"],
         text_ja:    answer_text["ja"],
-        is_correct: ans["correct"]
+        is_correct: is_correct
       }
     end
 
@@ -108,6 +166,9 @@ class ImportQuestionsService
 
   def normalized_text(text_hash)
     text_hash ||= {}
+    unless text_hash.is_a?(Hash)
+      raise ArgumentError, I18n.t("admin.question.messages.import_text_structure_invalid")
+    end
 
     vi = text_hash["vi"] || text_hash[:vi]
     en = text_hash["en"] || text_hash[:en]
@@ -120,5 +181,16 @@ class ImportQuestionsService
       "en" => en.presence || fallback,
       "ja" => ja.presence || fallback
     }
+  end
+
+  def persist_progress(processed_rows:, success_count:, error_count:, force: false)
+    return if @progress.blank?
+    return unless force
+
+    @progress.update!(
+      processed_rows: processed_rows,
+      success_count: success_count,
+      error_count: error_count
+    )
   end
 end

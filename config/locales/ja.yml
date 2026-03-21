@@ -177,6 +177,12 @@ ja:
         import_started: インポート中... 数秒後に再度確認してください。
         import_queue_unavailable: インポートキューに一時的に接続できません。数分後に再度お試しください。
         import_topic_not_found: "slug '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
+        import_json_invalid: JSONファイルの形式が正しくありません。
+        import_json_root_array: JSONファイルは問題オブジェクトの配列である必要があります。
+        import_json_question_object: JSONの各要素は問題データを持つオブジェクトである必要があります。
+        import_json_answers_array: 各問題には answers 配列が必要です。
+        import_json_answer_object: answers の各要素はオブジェクトである必要があります。
+        import_text_structure_invalid: 問題文と回答文は locale キーを持つオブジェクトである必要があります。
         file_missing: ファイルを選択してください。
         format_invalid: ".csv または .json ファイルのみサポートされています"
         status_invalid: 無効なステータスです。
@@ -190,9 +196,54 @@ ja:
       import_files:
         upload_title: CSVまたはJSONファイルをアップロード
         select_file: ファイルを選択
+        encoding_hint: CSV/JSON、UTF-8
         submit_button: インポート開始
         csv_format: CSVフォーマット例
         json_format: JSONフォーマット例
+      import_progress:
+        title: 最新のインポート進捗
+        empty: 最近のインポート履歴はありません。
+        statuses:
+          queued: キュー待ち
+          processing: 処理中
+          completed: 完了
+          failed: 失敗
+        stages:
+          queued: キュー待ち
+          preparing: 準備中
+          validating: データ検証中
+          persisting: データベース保存中
+          completed: 完了
+          failed: 失敗
+        stage_descriptions:
+          queued: Sidekiq がこのインポートを処理するのを待っています。
+          preparing: インポートファイルを開いて処理の準備をしています。
+          validating: "%{processed}/%{total} 行を検証しました。現在の進捗はファイル解析と検証工程を表しています。"
+          persisting: "検証が完了しました。Sidekiq が %{count} 件の有効な問題をデータベースに保存しています。"
+          completed: インポートは正常に完了しました。
+          failed: 検証または処理中のエラーによりインポートが停止しました。
+        rows: "%{processed}/%{total} 行"
+        percent: "%{value}%"
+        success_count: "成功: %{count}"
+        error_count: "エラー: %{count}"
+        eta: "残り目安: %{value}"
+        finished_at: "完了時刻: %{value}"
+        running_hint: "インポート実行中: %{processed}/%{total}"
+        metrics:
+          progress: 進捗
+          succeeded: 成功
+          validated: 検証済み
+          imported: 保存済み
+          errors: エラー
+          eta: 残り時間
+          finished: 完了時刻
+          not_available: 未設定
+        flash:
+          success_title: インポート完了
+          error_title: インポート失敗
+          success_message: "%{file_name} のインポートが完了しました。成功: %{count} 件、エラー: %{errors} 件。"
+          error_message: "%{file_name} のインポートは %{errors} 件のエラーで失敗しました。詳細: %{reason}"
+          unknown_error: インポート中に不明なエラーが発生しました。
 
   home:
     index:

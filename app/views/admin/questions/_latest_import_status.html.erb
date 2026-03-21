@@ -1,0 +1,27 @@
+<div id="latest-question-import-status"
+     class="space-y-3">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100"><%= t("admin.question.import_progress.title") %></h2>
+    <% if latest_question_import.present? %>
+      <span class="text-xs text-gray-500 dark:text-gray-400"><%= l(latest_question_import.created_at, format: :short) %></span>
+    <% end %>
+  </div>
+
+  <% if latest_question_import.present? %>
+    <% if latest_question_import.feedback_message.present? %>
+      <% feedback_classes = latest_question_import.feedback_tone == "success" ?
+           "border-emerald-200 bg-emerald-50/90 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-900/30 dark:text-emerald-100" :
+           "border-rose-200 bg-rose-50/90 text-rose-900 dark:border-rose-800/70 dark:bg-rose-900/30 dark:text-rose-100" %>
+      <div class="rounded-2xl border px-4 py-4 shadow-sm backdrop-blur <%= feedback_classes %>">
+        <% if latest_question_import.feedback_title.present? %>
+          <p class="text-sm font-semibold"><%= latest_question_import.feedback_title %></p>
+        <% end %>
+        <p class="mt-1 text-sm leading-6"><%= latest_question_import.feedback_message %></p>
+      </div>
+    <% end %>
+
+    <%= render "admin/questions/import_progress", import_progress: latest_question_import %>
+  <% else %>
+    <p class="text-sm text-gray-500 dark:text-gray-400"><%= t("admin.question.import_progress.empty") %></p>
+  <% end %>
+</div>

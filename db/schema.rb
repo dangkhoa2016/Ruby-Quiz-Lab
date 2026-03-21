@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_17_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_19_103000) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -41,6 +41,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_17_090000) do
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "question_imports", force: :cascade do |t|
+    t.string "active_job_id"
+    t.integer "admin_id"
+    t.datetime "created_at", null: false
+    t.integer "error_count", default: 0, null: false
+    t.string "file_format", null: false
+    t.string "file_name", null: false
+    t.datetime "finished_at"
+    t.text "last_error"
+    t.integer "processed_rows", default: 0, null: false
+    t.string "provider_job_id"
+    t.datetime "started_at"
+    t.integer "status", default: 0, null: false
+    t.integer "success_count", default: 0, null: false
+    t.integer "total_rows", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["active_job_id"], name: "index_question_imports_on_active_job_id"
+    t.index ["admin_id"], name: "index_question_imports_on_admin_id"
+    t.index ["created_at"], name: "index_question_imports_on_created_at"
+    t.index ["provider_job_id"], name: "index_question_imports_on_provider_job_id"
+    t.index ["status"], name: "index_question_imports_on_status"
   end
 
   create_table "question_pools", force: :cascade do |t|
@@ -165,6 +188,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_17_090000) do
   add_foreign_key "activity_logs", "users", column: "admin_id"
   add_foreign_key "answer_translations", "answers"
   add_foreign_key "answers", "questions"
+  add_foreign_key "question_imports", "users", column: "admin_id"
   add_foreign_key "question_pools", "topics"
   add_foreign_key "question_translations", "questions"
   add_foreign_key "questions", "topics"

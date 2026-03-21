@@ -6,6 +6,9 @@
         head_content: safe_join([content_for(:head), render("shared/theme_toggle_script")].compact) %>
   </head>
   <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans antialiased transition-colors duration-200">
+    <%= turbo_stream_from [current_user, :question_imports],
+                id: "question-import-stream",
+                data: { turbo_permanent: true } if current_user %>
     <%= render "shared/toasts" %>
     <div class="min-h-screen flex relative">
       

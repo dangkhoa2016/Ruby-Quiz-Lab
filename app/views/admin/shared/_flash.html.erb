@@ -1,12 +1,7 @@
-<% if flash[:notice] %>
-  <div class="mb-4 bg-green-50/80 backdrop-blur border border-green-200 text-green-700 p-4 rounded-xl flex items-start shadow-sm">
-    <%= ui_icon("check-circle", classes: "w-5 h-5 text-green-500 mr-2.5 mt-0.5 shrink-0") %>
-    <div class="text-sm font-medium"><%= flash[:notice] %></div>
-  </div>
-<% end %>
-<% if flash[:alert] %>
-  <div class="mb-4 bg-red-50/80 backdrop-blur border border-red-200 text-red-700 p-4 rounded-xl flex items-start shadow-sm">
-    <%= ui_icon("exclamation-circle", classes: "w-5 h-5 text-red-500 mr-2.5 mt-0.5 shrink-0") %>
-    <div class="text-sm font-medium"><%= flash[:alert] %></div>
-  </div>
-<% end %>
+<div id="admin-flash">
+    <%= render "admin/shared/flash_messages",
+                         notice_message: local_assigns.key?(:notice_message) ? notice_message : flash[:notice],
+                         alert_message: local_assigns.key?(:alert_message) ? alert_message : flash[:alert],
+                         notice_title: local_assigns[:notice_title],
+                         alert_title: local_assigns[:alert_title] %>
+</div>
