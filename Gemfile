@@ -54,26 +54,29 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Code formatting with RuboCop and standard Ruby style [https://github.com/rspec/rspec-rails]
+  gem "rspec-rails"
+  # Test data generation and matchers for RSpec [https://github.com/thoughtbot/factory_bot_rails]
+  gem "factory_bot_rails"
+  # Fake data generator for Ruby [https://github.com/faker-ruby/faker]
+  gem "faker"
+  # Matchers for testing common Rails functionality [https://github.com/thoughtbot/shoulda-matchers]
+  gem "shoulda-matchers"
+  # Brings back `assigns` and `assert_template` to your Rails tests [https://github.com/rails/rails-controller-testing]
+  gem "rails-controller-testing"
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "dotenv-rails"
 end
 
-# Custom Gems for RubyQuizLab Phase 1
 gem "devise"
 gem "pundit"
 gem "mobility"
 gem "sidekiq"
 gem "redis"
-
-group :development, :test do
-  gem "rspec-rails"
-  gem "factory_bot_rails"
-  gem "faker"
-  gem "shoulda-matchers"
-  gem "rails-controller-testing"
-end
 
 gem "pagy", "~> 8.0"
