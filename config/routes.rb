@@ -1,4 +1,10 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
+  authenticate :user, lambda { |user| user.admin? } do
+    mount Sidekiq::Web => "/admin/sidekiq"
+  end
+
   devise_for :users, path: "admin/auth", controllers: { sessions: "admin/sessions" }
   devise_for :students, class_name: "User", path: "user/auth", controllers: { sessions: "user/sessions" }
   

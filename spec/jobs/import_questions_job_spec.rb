@@ -12,6 +12,24 @@ RSpec.describe ImportQuestionsJob, type: :job do
   end
 
   describe '#perform' do
+    it 'supports legacy jobs enqueued with file path, format, and admin id' do
+      allow(ImportQuestionsService).to receive(:call) do |file_path, format, service_admin, **kwargs|
+        expect(file_path).to eq('tmp/legacy.json')
+        expect(format).to eq('json')
+        expect(service_admin).to eq(admin)
+        expect(kwargs[:progress]).to be_nil
+
+        double(success_count: 2, errors: [])
+      end
+
+      expect {
+        described_class.perform_now('tmp/legacy.json', 'json', admin.id)
+      }.to change(ActivityLog, :count).by(1)
+
+      expect(ImportQuestionsService).to have_received(:call).with('tmp/legacy.json', 'json', admin, progress: nil)
+      expect(Current.locale).to be_nil
+    end
+
     it 'calls the service and logs activity' do
       question_import = QuestionImport.create!(
         admin: admin,
@@ -110,6 +128,34 @@ RSpec.describe ImportQuestionsJob, type: :job do
       described_class.perform_now(question_import.id)
 
       expect(ImportQuestionsService).to have_received(:call).with('tmp/persisted.csv', 'csv', admin, progress: question_import)
+    end
+
+    it 'supports legacy jobs enqueued with progress id and locale' do
+      question_import = QuestionImport.create!(
+        admin: admin,
+        file_name: 'questions.json',
+        file_format: 'json',
+        status: :queued,
+        temp_file_path: 'tmp/persisted.json',
+        requested_locale: 'ja',
+        active_job_id: 'legacy-job'
+      )
+
+      allow(ImportQuestionsService).to receive(:call) do |_path, _format, _admin, **kwargs|
+        expect(Current.locale).to eq(:ja)
+        expect(I18n.locale).to eq(:ja)
+        expect(kwargs[:progress]).to eq(question_import)
+
+        double(success_count: 1, errors: [])
+      end
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_prepend_to)
+      allow_any_instance_of(described_class).to receive(:job_id).and_return('legacy-job')
+
+      described_class.perform_now('tmp/legacy-arg.json', 'json', admin.id, question_import.id, 'en')
+
+      expect(ImportQuestionsService).to have_received(:call).with('tmp/persisted.json', 'json', admin, progress: question_import)
+      expect(question_import.reload).to be_completed
     end
   end
 end
