@@ -2,6 +2,10 @@ module ApplicationHelper
   include Pagy::Frontend
   include IconHelper
 
+  def turbo_prefetch_enabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch("RAILS_TURBO_PREFETCH", true))
+  end
+
   def admin_action_key
     case action_name
     when "index"

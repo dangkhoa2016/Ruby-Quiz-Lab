@@ -22,6 +22,7 @@ The environment variable list in this guide is based on the current code in:
 - `config/environments/development.rb`
 - `config/environments/production.rb`
 - `config/environments/test.rb`
+- `app/helpers/application_helper.rb`
 - `config/puma.rb`
 - `config/cable.yml`
 - `config/queue.yml`
@@ -109,6 +110,20 @@ Recommended values:
 - Development: `true`
 - Staging: `false`
 - Production: `false`
+
+#### `RAILS_TURBO_PREFETCH`
+
+Controls Rails Turbo link prefetching.
+
+The application currently treats this variable as `true` when it is not set.
+
+Set `RAILS_TURBO_PREFETCH=false` to disable prefetching across the app.
+
+Recommended values:
+
+- Development: `true`
+- Staging: `true`
+- Production: `true`
 
 #### `REDIS_URL`
 
@@ -226,6 +241,7 @@ RAILS_LOG_LEVEL=info
 RAILS_LOG_ENABLED=true
 SQL_QUERY_LOG_ENABLED=false
 VERBOSE_QUERY_LOGS=false
+RAILS_TURBO_PREFETCH=true
 SOLID_QUEUE_IN_PUMA=true
 ```
 
@@ -250,6 +266,7 @@ RAILS_LOG_LEVEL=info
 RAILS_LOG_ENABLED=true
 SQL_QUERY_LOG_ENABLED=false
 VERBOSE_QUERY_LOGS=false
+RAILS_TURBO_PREFETCH=true
 SOLID_QUEUE_IN_PUMA=true
 ```
 

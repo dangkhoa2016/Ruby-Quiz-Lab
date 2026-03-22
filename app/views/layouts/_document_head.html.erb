@@ -5,6 +5,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <%= csrf_meta_tags %>
 <%= csp_meta_tag %>
+<%= tag.meta name: "turbo-prefetch", content: "false" unless turbo_prefetch_enabled? %>
 
 <%= head_content %>
 

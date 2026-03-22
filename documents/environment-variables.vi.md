@@ -22,6 +22,7 @@ Danh sách biến môi trường trong tài liệu này được rút ra từ m�
 - `config/environments/development.rb`
 - `config/environments/production.rb`
 - `config/environments/test.rb`
+- `app/helpers/application_helper.rb`
 - `config/puma.rb`
 - `config/cable.yml`
 - `config/queue.yml`
@@ -109,6 +110,20 @@ Giá trị khuyến nghị:
 - Development: `true`
 - Staging: `false`
 - Production: `false`
+
+#### `RAILS_TURBO_PREFETCH`
+
+Điều khiển tính năng Turbo link prefetch của Rails.
+
+Mặc định ứng dụng đang coi biến này là `true` nếu không được thiết lập.
+
+Thiết lập `RAILS_TURBO_PREFETCH=false` để tắt prefetch toàn app.
+
+Giá trị khuyến nghị:
+
+- Development: `true`
+- Staging: `true`
+- Production: `true`
 
 #### `REDIS_URL`
 
@@ -226,6 +241,7 @@ RAILS_LOG_LEVEL=info
 RAILS_LOG_ENABLED=true
 SQL_QUERY_LOG_ENABLED=false
 VERBOSE_QUERY_LOGS=false
+RAILS_TURBO_PREFETCH=true
 SOLID_QUEUE_IN_PUMA=true
 ```
 
@@ -250,6 +266,7 @@ RAILS_LOG_LEVEL=info
 RAILS_LOG_ENABLED=true
 SQL_QUERY_LOG_ENABLED=false
 VERBOSE_QUERY_LOGS=false
+RAILS_TURBO_PREFETCH=true
 SOLID_QUEUE_IN_PUMA=true
 ```
 
