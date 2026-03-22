@@ -3,9 +3,9 @@
 ja:
   devise:
     confirmations:
-      confirmed: "メールアドレスの確認が完了しました。"
-      send_instructions: "数分以内に、メールアドレスの確認方法を記載したメールが届きます。"
-      send_paranoid_instructions: "入力したメールアドレスが登録されている場合、数分以内に確認方法を記載したメールが届きます。"
+      confirmed: "メールアドレスを確認しました。"
+      send_instructions: "数分以内に、メールアドレス確認のご案内をメールでお送りします。"
+      send_paranoid_instructions: "入力したメールアドレスが登録されている場合、数分以内に確認方法をご案内するメールをお送りします。"
     failure:
       already_authenticated: "すでにログインしています。"
       inactive: "アカウントはまだ有効化されていません。"
@@ -13,46 +13,46 @@ ja:
       locked: "アカウントはロックされています。"
       last_attempt: "アカウントがロックされるまで、あと 1 回試行できます。"
       not_found_in_database: "%{authentication_keys} またはパスワードが正しくありません。"
-      timeout: "セッションの有効期限が切れました。続行するには再度ログインしてください。"
-      unauthenticated: "続行するにはログインまたは登録が必要です。"
-      unconfirmed: "続行する前にメールアドレスを確認してください。"
+      timeout: "セッションの有効期限が切れました。もう一度ログインしてください。"
+      unauthenticated: "続行するには、ログインまたは登録してください。"
+      unconfirmed: "続行する前に、メールアドレスを確認してください。"
     mailer:
       confirmation_instructions:
-        subject: "確認手順"
+        subject: "メールアドレス確認のご案内"
       reset_password_instructions:
-        subject: "パスワード再設定手順"
+        subject: "パスワード再設定のご案内"
       unlock_instructions:
-        subject: "ロック解除手順"
+        subject: "アカウントのロック解除のご案内"
       email_changed:
-        subject: "メールアドレスが変更されました"
+        subject: "メールアドレス変更のお知らせ"
       password_change:
-        subject: "パスワードが変更されました"
+        subject: "パスワード変更のお知らせ"
     omniauth_callbacks:
       failure: "%{reason} のため、%{kind} アカウントで認証できませんでした。"
-      success: "%{kind} アカウントでの認証に成功しました。"
+      success: "%{kind} アカウントで認証しました。"
     passwords:
       no_token: "パスワード再設定メールからアクセスしない限り、このページにはアクセスできません。メールからアクセスしている場合は、記載された完全な URL を使用していることを確認してください。"
-      send_instructions: "数分以内に、パスワード再設定方法を記載したメールが届きます。"
-      send_paranoid_instructions: "入力したメールアドレスが登録されている場合、数分以内にパスワード再設定用リンクがメールで届きます。"
-      updated: "パスワードが正常に変更されました。現在ログイン中です。"
-      updated_not_active: "パスワードが正常に変更されました。"
+      send_instructions: "数分以内に、パスワード再設定のご案内をメールでお送りします。"
+      send_paranoid_instructions: "入力したメールアドレスが登録されている場合、数分以内にパスワード再設定用リンクをメールでお送りします。"
+      updated: "パスワードを変更しました。現在ログインしています。"
+      updated_not_active: "パスワードを変更しました。"
     registrations:
-      destroyed: "ご利用ありがとうございました。アカウントは正常に削除されました。またのご利用をお待ちしています。"
-      signed_up: "ようこそ。登録が完了しました。"
+      destroyed: "ご利用ありがとうございました。アカウントを削除しました。"
+      signed_up: "登録が完了しました。"
       signed_up_but_inactive: "登録は完了しましたが、アカウントがまだ有効化されていないためログインできません。"
       signed_up_but_locked: "登録は完了しましたが、アカウントがロックされているためログインできません。"
       signed_up_but_unconfirmed: "確認用リンクを記載したメッセージをメールアドレス宛に送信しました。リンクを開いてアカウントを有効化してください。"
       update_needs_confirmation: "アカウントの更新は完了しましたが、新しいメールアドレスの確認が必要です。メールを確認し、確認リンクを開いて新しいメールアドレスを確定してください。"
-      updated: "アカウントが正常に更新されました。"
-      updated_but_not_signed_in: "アカウントは正常に更新されましたが、パスワードが変更されたため、再度ログインが必要です。"
+      updated: "アカウントを更新しました。"
+      updated_but_not_signed_in: "アカウントを更新しました。パスワードが変更されたため、もう一度ログインしてください。"
     sessions:
       signed_in: "ログインしました。"
       signed_out: "ログアウトしました。"
       already_signed_out: "ログアウトしました。"
     unlocks:
-      send_instructions: "数分以内に、アカウントのロック解除方法を記載したメールが届きます。"
-      send_paranoid_instructions: "アカウントが存在する場合、数分以内にロック解除方法を記載したメールが届きます。"
-      unlocked: "アカウントのロックが正常に解除されました。続行するにはログインしてください。"
+      send_instructions: "数分以内に、アカウントのロック解除方法をメールでお送りします。"
+      send_paranoid_instructions: "アカウントが存在する場合、数分以内にロック解除方法を記載したメールをお送りします。"
+      unlocked: "アカウントのロックを解除しました。ログインしてください。"
   errors:
     messages:
       already_confirmed: "はすでに確認済みです。ログインをお試しください"

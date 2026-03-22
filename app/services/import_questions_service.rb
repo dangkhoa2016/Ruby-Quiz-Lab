@@ -1,3 +1,5 @@
+require "set"
+
 class ImportQuestionsService
   PROGRESS_BATCH_SIZE = 5
   SAVE_BATCH_SIZE = QuestionImport::SAVE_BATCH_SIZE
@@ -19,6 +21,8 @@ class ImportQuestionsService
     rows = parse_file
     staged_questions = []
     errors = []
+    seen_fingerprints = Set.new
+    existing_fingerprints = existing_question_fingerprints(rows)
 
     @progress&.mark_validating!(total_rows: rows.size)
 
@@ -29,7 +33,19 @@ class ImportQuestionsService
       begin
         question = build_question(row)
         if question.valid?
-          staged_questions << question
+          fingerprint = question_fingerprint(question)
+          duplicate_error = duplicate_error_message_for(
+            fingerprint,
+            seen_fingerprints: seen_fingerprints,
+            existing_fingerprints: existing_fingerprints
+          )
+
+          if duplicate_error
+            errors << { row: row_number, messages: [duplicate_error] }
+          else
+            seen_fingerprints << fingerprint
+            staged_questions << question
+          end
         else
           errors << { row: row_number, messages: question.errors.full_messages }
         end
@@ -209,5 +225,62 @@ class ImportQuestionsService
         error_count: errors.size
       )
     end
+  end
+
+  def existing_question_fingerprints(rows)
+    topic_slugs = rows.filter_map do |row|
+      next unless row.is_a?(Hash)
+
+      row["topic_slug"] || row[:topic_slug]
+    end.uniq
+
+    topic_ids = Topic.where(slug: topic_slugs).pluck(:id)
+    return Set.new if topic_ids.empty?
+
+    Question
+      .includes(:translations, answers: :translations)
+      .where(topic_id: topic_ids)
+      .each_with_object(Set.new) do |question, fingerprints|
+        fingerprints << question_fingerprint(question)
+      end
+  end
+
+  def duplicate_error_message_for(fingerprint, seen_fingerprints:, existing_fingerprints:)
+    return I18n.t("admin.question.messages.import_duplicate_existing") if existing_fingerprints.include?(fingerprint)
+    return I18n.t("admin.question.messages.import_duplicate_in_file") if seen_fingerprints.include?(fingerprint)
+
+    nil
+  end
+
+  def question_fingerprint(question)
+    {
+      topic_id: question.topic_id || question.topic&.id,
+      level: question.level.to_s,
+      text: localized_text_signature(question),
+      answers: answer_signatures(question)
+    }
+  end
+
+  def localized_text_signature(record)
+    available_locales.map do |locale|
+      normalize_signature_value(record.public_send("text_#{locale}"))
+    end
+  end
+
+  def answer_signatures(question)
+    question.answers.reject(&:marked_for_destruction?).map do |answer|
+      [
+        localized_text_signature(answer),
+        ActiveModel::Type::Boolean.new.cast(answer.is_correct)
+      ]
+    end.sort
+  end
+
+  def normalize_signature_value(value)
+    value.to_s.strip
+  end
+
+  def available_locales
+    @available_locales ||= I18n.available_locales.map(&:to_s)
   end
 end

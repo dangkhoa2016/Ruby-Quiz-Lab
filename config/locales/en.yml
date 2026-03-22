@@ -15,7 +15,9 @@ en:
       topic:
         slug: Slug
         name: Topic Name
+        name_vi: Topic Name (Vietnamese)
         name_en: Topic Name (English)
+        name_ja: Topic Name (Japanese)
         description: Description
         status: Status
       question:
@@ -29,6 +31,12 @@ en:
       models:
         topic:
           attributes:
+            name_vi:
+              taken: already exists
+            name_en:
+              taken: already exists
+            name_ja:
+              taken: already exists
             slug:
               invalid_slug_format: must contain only lowercase letters, numbers, and underscores
   errors:
@@ -179,6 +187,8 @@ en:
         import_queued: Upload complete. Your import was added to the queue.
         import_queue_unavailable: The import queue is temporarily unavailable. Please try again in a few minutes.
         import_topic_not_found: "Topic with slug '%{slug}' was not found. Please verify topic_slug in your import file."
+        import_duplicate_existing: This question already exists in the question bank.
+        import_duplicate_in_file: This import file contains a duplicate question.
         import_json_invalid: The JSON file is invalid.
         import_json_root_array: The JSON file must contain an array of question objects.
         import_json_question_object: Each JSON entry must be an object containing question data.

@@ -199,6 +199,40 @@ RSpec.describe ImportQuestionsService do
       expect(question.answers.first.text_ja).to eq('Lua chon 1')
     end
 
+    it 'returns an error when a question already exists in the database' do
+      write_temp_json([valid_json_question.deep_dup])
+      first_result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(first_result.success_count).to eq(1)
+      expect(Question.count).to eq(1)
+
+      write_temp_json([valid_json_question.deep_dup])
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(0)
+      expect(result.errors).to contain_exactly(
+        row: 1,
+        messages: [I18n.t('admin.question.messages.import_duplicate_existing')]
+      )
+      expect(Question.count).to eq(1)
+      expect(File.exist?(temp_json_path)).to be_falsey
+    end
+
+    it 'returns an error when the import file contains duplicate questions' do
+      payload = [valid_json_question.deep_dup, valid_json_question.deep_dup]
+      write_temp_json(payload)
+
+      result = ImportQuestionsService.call(temp_json_path, 'json', admin)
+
+      expect(result.success_count).to eq(0)
+      expect(result.errors).to contain_exactly(
+        row: 2,
+        messages: [I18n.t('admin.question.messages.import_duplicate_in_file')]
+      )
+      expect(Question.count).to eq(0)
+      expect(File.exist?(temp_json_path)).to be_falsey
+    end
+
     it 'tracks validating and saving progress in batches' do
       question_import = QuestionImport.create!(
         admin: admin,

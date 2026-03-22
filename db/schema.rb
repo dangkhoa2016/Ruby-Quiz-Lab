@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_21_133000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_22_113000) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -138,6 +138,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_21_133000) do
     t.string "name"
     t.integer "topic_id", null: false
     t.datetime "updated_at", null: false
+    t.index "LOWER(name)", name: "index_topic_translations_on_lower_name_for_en_unique", unique: true, where: "locale = 'en' AND name IS NOT NULL"
+    t.index "LOWER(name)", name: "index_topic_translations_on_lower_name_for_ja_unique", unique: true, where: "locale = 'ja' AND name IS NOT NULL"
+    t.index "LOWER(name)", name: "index_topic_translations_on_lower_name_for_vi_unique", unique: true, where: "locale = 'vi' AND name IS NOT NULL"
     t.index ["locale"], name: "index_topic_translations_on_locale"
     t.index ["topic_id", "locale"], name: "index_topic_translations_on_topic_id_and_locale", unique: true
   end

@@ -15,7 +15,9 @@ vi:
       topic:
         slug: Slug
         name: Tên chủ đề
+        name_vi: Tên chủ đề tiếng Việt
         name_en: Tên chủ đề (Tiếng Anh)
+        name_ja: Tên chủ đề tiếng Nhật
         description: Mô tả
         status: Trạng thái
       question:
@@ -29,6 +31,12 @@ vi:
       models:
         topic:
           attributes:
+            name_vi:
+              taken: đã tồn tại
+            name_en:
+              taken: đã tồn tại
+            name_ja:
+              taken: đã tồn tại
             slug:
               invalid_slug_format: chỉ được dùng chữ thường, số và dấu gạch dưới
   errors:
@@ -179,6 +187,8 @@ vi:
         import_queued: File đã tải lên xong và được đưa vào hàng đợi xử lý.
         import_queue_unavailable: Hệ thống nhập dữ liệu tạm thời bận hoặc chưa sẵn sàng. Vui lòng thử lại sau ít phút.
         import_topic_not_found: "Không tìm thấy chủ đề với slug '%{slug}'. Vui lòng kiểm tra lại topic_slug trong tệp nhập liệu."
+        import_duplicate_existing: Câu hỏi này đã tồn tại trong ngân hàng câu hỏi.
+        import_duplicate_in_file: Tệp import đang chứa câu hỏi bị trùng lặp.
         import_json_invalid: Tệp JSON không hợp lệ.
         import_json_root_array: File JSON phải chứa một mảng các câu hỏi.
         import_json_question_object: Mỗi phần tử JSON phải là một object chứa dữ liệu câu hỏi.

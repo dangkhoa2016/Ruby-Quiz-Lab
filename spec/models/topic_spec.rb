@@ -12,6 +12,91 @@ RSpec.describe Topic, type: :model do
     subject { build(:topic) }
 
     it { is_expected.to validate_presence_of(:name_en) }
+
+    it "rejects duplicate English names" do
+      create(:topic, name_en: "Ruby Basics")
+      duplicate_topic = build(:topic, slug: nil, name_en: "Ruby Basics")
+
+      expect(duplicate_topic).not_to be_valid
+      expect(duplicate_topic.errors.of_kind?(:name_en, :taken)).to be(true)
+      expect(duplicate_topic.errors.full_messages_for(:name_en)).to include(
+        duplicate_topic.errors.full_message(:name_en, duplicate_topic.errors.generate_message(:name_en, :taken))
+      )
+    end
+
+    it "rejects duplicate Vietnamese names" do
+      create(:topic, name_en: "Ruby Basics", name_vi: "Ruby co ban")
+      duplicate_topic = build(:topic, name_en: "Ruby Advanced", name_vi: "Ruby co ban")
+
+      expect(duplicate_topic).not_to be_valid
+      expect(duplicate_topic.errors.of_kind?(:name_vi, :taken)).to be(true)
+      expect(duplicate_topic.errors.full_messages_for(:name_vi)).to include(
+        duplicate_topic.errors.full_message(:name_vi, duplicate_topic.errors.generate_message(:name_vi, :taken))
+      )
+    end
+
+    it "rejects duplicate Japanese names" do
+      create(:topic, name_en: "Ruby Basics", name_ja: "Ruby 入門")
+      duplicate_topic = build(:topic, name_en: "Ruby Advanced", name_ja: "Ruby 入門")
+
+      expect(duplicate_topic).not_to be_valid
+      expect(duplicate_topic.errors.of_kind?(:name_ja, :taken)).to be(true)
+      expect(duplicate_topic.errors.full_messages_for(:name_ja)).to include(
+        duplicate_topic.errors.full_message(:name_ja, duplicate_topic.errors.generate_message(:name_ja, :taken))
+      )
+    end
+
+    it "localizes duplicate messages in Vietnamese" do
+      I18n.with_locale(:vi) do
+        create(:topic, name_en: "Ruby Basics", name_vi: "Ruby co ban", name_ja: "Ruby 入門")
+
+        duplicate_topic = build(:topic, name_en: "Ruby Basics", name_vi: "Ruby co ban", name_ja: "Ruby 入門 2")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_en)).to include(
+          duplicate_topic.errors.full_message(:name_en, duplicate_topic.errors.generate_message(:name_en, :taken))
+        )
+
+        duplicate_topic = build(:topic, name_en: "Ruby Advanced", name_vi: "Ruby co ban", name_ja: "Ruby 入門 2")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_vi)).to include(
+          duplicate_topic.errors.full_message(:name_vi, duplicate_topic.errors.generate_message(:name_vi, :taken))
+        )
+
+        duplicate_topic = build(:topic, name_en: "Ruby Advanced 2", name_vi: "Ruby co ban 2", name_ja: "Ruby 入門")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_ja)).to include(
+          duplicate_topic.errors.full_message(:name_ja, duplicate_topic.errors.generate_message(:name_ja, :taken))
+        )
+      end
+    end
+
+    it "localizes duplicate messages in Japanese" do
+      I18n.with_locale(:ja) do
+        create(:topic, name_en: "Ruby Basics", name_vi: "Ruby co ban", name_ja: "Ruby 入門")
+
+        duplicate_topic = build(:topic, name_en: "Ruby Basics", name_vi: "Ruby co ban 2", name_ja: "Ruby 応用")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_en)).to include(
+          duplicate_topic.errors.full_message(:name_en, duplicate_topic.errors.generate_message(:name_en, :taken))
+        )
+        expect(duplicate_topic.errors.full_messages_for(:name_en)).to include("トピック名（英語）はすでに登録されています")
+
+        duplicate_topic = build(:topic, name_en: "Ruby Advanced", name_vi: "Ruby co ban", name_ja: "Ruby 応用")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_vi)).to include(
+          duplicate_topic.errors.full_message(:name_vi, duplicate_topic.errors.generate_message(:name_vi, :taken))
+        )
+        expect(duplicate_topic.errors.full_messages_for(:name_vi)).to include("トピック名（ベトナム語）はすでに登録されています")
+
+        duplicate_topic = build(:topic, name_en: "Ruby Advanced 2", name_vi: "Ruby co ban 3", name_ja: "Ruby 入門")
+        duplicate_topic.validate
+        expect(duplicate_topic.errors.full_messages_for(:name_ja)).to include(
+          duplicate_topic.errors.full_message(:name_ja, duplicate_topic.errors.generate_message(:name_ja, :taken))
+        )
+        expect(duplicate_topic.errors.full_messages_for(:name_ja)).to include("トピック名（日本語）はすでに登録されています")
+      end
+    end
+
     it "validates slug uniqueness" do
       create(:topic, slug: "ruby-basics", name_en: "Ruby Basics")
       duplicate_topic = build(:topic, slug: "ruby-basics", name_en: "Another Name")
@@ -35,7 +120,7 @@ RSpec.describe Topic, type: :model do
 
     it "appends numeric suffix when generated slug already exists" do
       create(:topic, slug: "ruby-basics", name_en: "Ruby Basics")
-      topic = build(:topic, slug: nil, name_en: "Ruby Basics")
+      topic = build(:topic, slug: nil, name_en: "Ruby Basics!")
 
       topic.validate
 

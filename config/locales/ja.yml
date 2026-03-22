@@ -15,7 +15,9 @@ ja:
       topic:
         slug: スラグ
         name: トピック名
-        name_en: トピック名 (英語)
+        name_vi: トピック名（ベトナム語）
+        name_en: トピック名（英語）
+        name_ja: トピック名（日本語）
         description: 説明
         status: ステータス
       question:
@@ -29,29 +31,36 @@ ja:
       models:
         topic:
           attributes:
+            name_vi:
+              taken: はすでに登録されています
+            name_en:
+              taken: はすでに登録されています
+            name_ja:
+              taken: はすでに登録されています
             slug:
               invalid_slug_format: 小文字、数字、アンダースコアのみ使用可能です
   errors:
     messages:
-      inclusion: リストに含まれていません
+      inclusion: は一覧に含まれていません
       blank: を入力してください
+      invalid: は正しくありません
   admin:
     access_denied: このページにアクセスする権限がありません。
     auth:
       login: ログイン
       email_placeholder: メールアドレス
       password_placeholder: パスワード
-      sign_in: サインイン
+      sign_in: ログインする
     topics:
-      created_success: トピックが正常に作成されました。
-      updated_success: トピックが正常に更新されました。
-      deleted_success: トピックが削除されました。
-      cannot_delete_with_questions: 質問があるトピックは削除できません。
+      created_success: トピックを作成しました。
+      updated_success: トピックを更新しました。
+      deleted_success: トピックを削除しました。
+      cannot_delete_with_questions: 問題が登録されているトピックは削除できません。
     dashboard:
       title: ダッシュボード
-      total_questions: 質問の総数
-      total_topics: トピックの総数
-      total_students: 学生の総数
+      total_questions: 問題数
+      total_topics: トピック数
+      total_students: 受講者数
     layout:
       title: RubyQuiz 管理
       records_count: 'レコード数: %{count}'
@@ -60,7 +69,7 @@ ja:
       menu:
         dashboard: ダッシュボード
         topics: トピック
-        questions: 質問
+        questions: 問題
       actions:
         list: 一覧
         new: 新規作成
@@ -95,7 +104,7 @@ ja:
         slug: スラグ
         name: トピック名
         unnamed: 無題のトピック
-        questions_count: 質問数
+        questions_count: 問題数
         status: ステータス
         status_active: 有効
         status_inactive: 下書き
@@ -139,9 +148,9 @@ ja:
         confirm_delete: この問題を削除しますか？
         change_to_draft: 下書きに変更
         change_to_publish: 公開する
-        change_to_archive: アーカイブする
-        update_status: ステータス更新 ▾
-        no_questions: 質問はありません
+        change_to_archive: アーカイブに移動
+        update_status: ステータスを変更 ▾
+        no_questions: 問題はありません
         untranslated: 未翻訳
         view: 詳細
       form:
@@ -168,28 +177,30 @@ ja:
         cancel: キャンセル
         correct: 正解
       messages:
-        created_success: 問題を正常に作成しました。
-        updated_success: 問題を正常に更新しました。
+        created_success: 問題を作成しました。
+        updated_success: 問題を更新しました。
         deleted_success: 問題を削除しました。
         status_changed: 問題のステータスを %{status} に変更しました。
-        publish_warning_title: 公開に関する警告
-        publish_blocked_toast: "保存は完了しましたが、この問題はまだ公開できません: %{reasons}。"
-        publish_blocked_status: この問題は未完成のため公開できません。
-        import_started: インポートを開始しました。数秒後に再度確認してください。
-        import_queued: アップロードが完了し、インポート待ちキューへ追加されました。
-        import_queue_unavailable: インポートキューに一時的に接続できません。数分後に再度お試しください。
+        publish_warning_title: 公開時の注意
+        publish_blocked_toast: "保存しましたが、この問題はまだ公開できません。理由: %{reasons}"
+        publish_blocked_status: この問題は内容が不足しているため公開できません。
+        import_started: インポートを開始しました。数秒後に状況を確認してください。
+        import_queued: アップロードが完了しました。インポート待ちキューに追加されました。
+        import_queue_unavailable: インポートキューに一時的に接続できません。しばらくしてからもう一度お試しください。
         import_topic_not_found: "スラッグ '%{slug}' のトピックが見つかりません。インポートファイルの topic_slug を確認してください。"
-        import_json_invalid: JSONファイルの形式が正しくありません。
+        import_duplicate_existing: この問題は問題バンクにすでに登録されています。
+        import_duplicate_in_file: インポートファイル内に重複した問題があります。
+        import_json_invalid: JSONファイルが不正です。
         import_json_root_array: JSONファイルは問題オブジェクトの配列である必要があります。
         import_json_question_object: JSONの各要素は問題データを持つオブジェクトである必要があります。
         import_json_answers_array: 各問題には answers 配列が必要です。
         import_json_answer_object: answers の各要素はオブジェクトである必要があります。
         import_text_structure_invalid: 問題文と回答文はロケールキーを持つオブジェクトである必要があります。
         file_missing: ファイルを選択してください。
-        format_invalid: ".csv または .json ファイルのみサポートされています"
+        format_invalid: ".csv または .json ファイルのみ利用できます"
         status_invalid: 無効なステータスです。
-        archive: アーカイブする
-        update_status: ステータス更新 ▾
+        archive: アーカイブ
+        update_status: ステータスを変更 ▾
       publish_blockers:
         missing_question_translations: 1つ以上の言語で問題文が不足しています
         insufficient_answers: 回答は少なくとも4つ必要です
@@ -206,7 +217,7 @@ ja:
         title: 最近のインポート状況
         recent_title: 最近のインポート
         recent_count: "%{count} 件"
-        empty: 最近のインポート履歴はありません。
+        empty: 最近のインポートはありません。
         timeline:
           uploading: アップロード中
           processing: 処理中
@@ -229,11 +240,11 @@ ja:
           completed: 完了
           failed: 失敗
         stage_descriptions:
-          queued: ファイルのアップロードは完了しました。バックグラウンドワーカーの開始を待っています。
+          queued: ファイルのアップロードは完了しています。バックグラウンドワーカーの開始を待っています。
           processing: インポートファイルを開き、内容を解析して総レコード数を計算しています。
           validating: "正しいレコードは保存待ちとして準備されます。"
           saving: "1バッチ最大 %{batch_size} 件で、バッチ %{current_batch}/%{total_batches} をデータベースへ保存しています。"
-          completed: インポートは正常に完了しました。
+          completed: インポートが完了しました。
           failed: 検証または処理中のエラーによりインポートが停止しました。
         rows: "%{processed}/%{total} 行"
         percent: "%{value}%"
@@ -261,19 +272,19 @@ ja:
         metrics:
           overall: 全体進捗
           progress: 進捗
-          stage: 現在の工程
+          stage: 現在のステップ
           succeeded: 成功
           valid: 有効
           imported: インポート済み
           errors: エラー
           eta: 残り時間
           finished: 完了時刻
-          not_available: 未設定
+          not_available: 利用不可
         flash:
           success_title: インポート完了
           error_title: インポート失敗
-          success_message: "%{file_name} のインポートが完了しました。%{count} 件をインポートし、エラーは %{errors} 件でした。"
-          error_message: "%{file_name} のインポートは %{errors} 件のエラーで失敗しました。詳細: %{reason}"
+          success_message: "%{file_name} のインポートが完了しました。取り込み件数: %{count} 件、エラー: %{errors} 件"
+          error_message: "%{file_name} のインポートに失敗しました。エラー件数: %{errors} 件。詳細: %{reason}"
           unknown_error: インポート中に不明なエラーが発生しました。
 
   home:
@@ -282,8 +293,13 @@ ja:
 
   user:
     dashboard:
-      title: ユーザーダッシュボード
-      welcome: ようこそ、%{name}
+      title: マイダッシュボード
+      welcome: "%{name}さん、ようこそ"
   shared:
     language_name: 日本語
     language_flag: "\U0001F1EF\U0001F1F5"
+    async_select:
+      placeholder: 選択してください
+      search_placeholder: 検索...
+      empty_message: 一致する項目はありません
+      loading_message: 読み込み中...
