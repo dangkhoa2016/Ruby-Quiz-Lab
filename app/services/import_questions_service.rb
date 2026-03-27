@@ -6,15 +6,16 @@ class ImportQuestionsService
 
   Result = Struct.new(:success_count, :errors, keyword_init: true)
 
-  def self.call(file_path, format, admin, progress: nil)
-    new(file_path, format, admin, progress: progress).call
+  def self.call(file_path, format, admin, progress: nil, cleanup_file: true)
+    new(file_path, format, admin, progress: progress, cleanup_file: cleanup_file).call
   end
 
-  def initialize(file_path, format, admin, progress: nil)
-    @file_path = file_path
-    @format    = format
-    @admin     = admin
-    @progress  = progress
+  def initialize(file_path, format, admin, progress: nil, cleanup_file: true)
+    @file_path     = file_path
+    @format        = format
+    @admin         = admin
+    @progress      = progress
+    @cleanup_file  = cleanup_file
   end
 
   def call
@@ -79,7 +80,7 @@ class ImportQuestionsService
 
     Result.new(success_count: final_success_count, errors: errors)
   ensure
-    File.delete(@file_path) if File.exist?(@file_path)
+    File.delete(@file_path) if @cleanup_file && File.exist?(@file_path)
   end
 
   private
