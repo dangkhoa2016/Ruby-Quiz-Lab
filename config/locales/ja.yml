@@ -387,22 +387,25 @@ ja:
       score_label: "スコア: %{score}/%{total}"
     quizzes:
       new_title: 新しいテストを作成
-      new_subtitle: 開始前にトピック、難易度、問題数を選択してください。
-      feature_translations_title: 翻訳タブ対応
-      feature_translations_body: 各問題で VI、EN、JA のタブを切り替えながら、翻訳を見比べて回答できます。
-      feature_explanations_title: 提出後の解説
-      feature_explanations_body: 結果ページでは explanation を開いて、なぜその答えが正解なのか確認できます。
-      feature_focus_title: 集中しやすい構成
-      feature_focus_body: 読みやすさ、回答のしやすさ、進捗確認のしやすさを重視したレイアウトです。
+      new_subtitle: トピック、難易度、問題数を選んで、今の学習目的に合った練習をすぐ始められます。
+      intro_badge_admin: 学習者体験をプレビュー
+      feature_translations_title: 読みやすい言語で確認
+      feature_translations_body: 各問題で VI、EN、JA を切り替えながら、流れを止めずに意味を見比べられます。
+      feature_explanations_title: 解いた後に理解を深める
+      feature_explanations_body: 提出後は正解と解説を見直して、どこを理解できていて何を復習すべきか確認できます。
+      feature_focus_title: 迷いにくい練習画面
+      feature_focus_body: 読む、答える、進み具合を確認する操作を、PC とモバイルの両方で分かりやすくしています。
       form_topic: トピック
       form_level: 難易度
       form_question_count: 問題数
       any_topic: すべてのトピック
       any_level: すべての難易度
       launch: クイズを開始
-      launch_hint: 公開済み問題からすぐにクイズを生成します。管理者はこのフローで学習者体験を確認できます。
-      translation_panel_title: 多言語モード
-      translation_panel_body: サイト全体の言語切替はそのまま維持されます。各問題の中では VI、EN、JA の訳をすぐ見比べられます。
+      intro_panel_eyebrow: すぐに開始
+      intro_panel_hint: 数項目を選ぶだけで、すぐに取り組めるクイズを生成して学習を始められます。
+      launch_hint: 公開済みの問題からすぐにクイズを生成するので、待たずに復習を始められます。
+      translation_panel_title: 問題ごとに言語を切り替え
+      translation_panel_body: VI、EN、JA の切り替えは各問題の内容だけに反映されるため、画面全体の表示や解答の流れはそのまま保てます。
       not_enough_questions: 条件に合う問題は %{count} 件しかなく、%{requested} 問のクイズを作成できません。
       created_notice: 新しいクイズを作成しました。
       owner_forbidden: このクイズにアクセスする権限がありません。

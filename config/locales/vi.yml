@@ -386,22 +386,25 @@ vi:
       score_label: "Điểm: %{score}/%{total}"
     quizzes:
       new_title: Tạo bài test mới
-      new_subtitle: Chọn chủ đề, độ khó và số lượng câu hỏi trước khi bắt đầu.
-      feature_translations_title: Bản dịch song song
-      feature_translations_body: Mỗi câu hỏi đều có tab VI, EN, JA để bạn đổi bản dịch ngay trong lúc làm bài.
-      feature_explanations_title: Giải thích sau khi nộp
-      feature_explanations_body: Ở trang kết quả, bạn có thể bấm mở explanation để hiểu vì sao đáp án đó đúng.
-      feature_focus_title: Học tập tập trung
-      feature_focus_body: Giao diện ưu tiên đọc nhanh, chọn đáp án rõ ràng và theo dõi tiến độ dễ hơn trên cả desktop lẫn mobile.
+      new_subtitle: Chọn nhanh chủ đề, độ khó và số câu để bắt đầu một bài luyện tập phù hợp với mục tiêu của bạn.
+      intro_badge_admin: Xem trước trải nghiệm học viên
+      feature_translations_title: Đọc theo ngôn ngữ phù hợp
+      feature_translations_body: Mỗi câu hỏi có bản VI, EN và JA để bạn đối chiếu ý nghĩa mà vẫn giữ mạch làm bài.
+      feature_explanations_title: Hiểu vì sao đúng hoặc sai
+      feature_explanations_body: Sau khi nộp, bạn có thể xem lại đáp án và lời giải để rút kinh nghiệm ngay trên từng câu.
+      feature_focus_title: Luyện tập gọn và dễ tập trung
+      feature_focus_body: Bố cục đơn giản, thao tác nhanh và dễ theo dõi tiến độ trên cả máy tính lẫn điện thoại.
       form_topic: Chủ đề
       form_level: Độ khó
       form_question_count: Số câu hỏi
       any_topic: Tất cả chủ đề
       any_level: Mọi mức độ
       launch: Bắt đầu làm bài
-      launch_hint: Quiz sẽ được tạo ngay với câu hỏi đã xuất bản. Admin có thể dùng flow này để tự kiểm thử trải nghiệm học viên.
-      translation_panel_title: Chế độ đa ngôn ngữ
-      translation_panel_body: Dropdown ngôn ngữ toàn website vẫn hoạt động như cũ. Bên trong từng câu hỏi, bạn có thể xem nhanh bản dịch VI, EN, JA mà không rời khỏi bài làm.
+      intro_panel_eyebrow: Bắt đầu nhanh
+      intro_panel_hint: Chỉ cần vài lựa chọn là bạn có thể vào bài ngay với bộ câu hỏi đã sẵn sàng để luyện tập.
+      launch_hint: Quiz sẽ được tạo ngay từ các câu hỏi đã xuất bản để bạn bắt đầu ôn luyện mà không phải chờ.
+      translation_panel_title: Đổi ngôn ngữ ngay trong câu hỏi
+      translation_panel_body: Việc chuyển giữa VI, EN và JA chỉ áp dụng cho nội dung câu hỏi, nên bạn vẫn giữ nguyên giao diện và nhịp làm bài hiện tại.
       not_enough_questions: Chỉ có %{count} câu phù hợp, chưa đủ để tạo bài gồm %{requested} câu.
       created_notice: Đã tạo bài quiz mới.
       owner_forbidden: Bạn không có quyền truy cập bài quiz này.
