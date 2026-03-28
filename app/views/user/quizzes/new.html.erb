@@ -34,36 +34,47 @@
           <p class="font-semibold text-slate-900 dark:text-white"><%= t("user.quizzes.translation_panel_title") %></p>
           <p class="mt-2 leading-7 text-slate-600 dark:text-slate-300"><%= t("user.quizzes.translation_panel_body") %></p>
         </div>
-        <div class="mt-5 flex flex-wrap gap-3 text-sm">
-          <%= link_to quiz_return_label, quiz_return_path, class: ui_button_class(:secondary, extra: "rounded-xl px-4 py-2 border-slate-300 bg-white/95 text-slate-800 hover:bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700") %>
-          <%= link_to t("nav.logout"), quiz_logout_path, data: { turbo_method: :delete }, class: ui_button_class(:ghost, extra: "rounded-xl px-4 py-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800") %>
-        </div>
       </aside>
 
       <div class="mt-10 rounded-[1.75rem] border border-slate-200/80 bg-white/88 p-6 shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/85 sm:p-8">
         <%= form_with url: user_quizzes_path, scope: :quiz, class: "grid gap-6 lg:grid-cols-3" do |form| %>
           <div>
             <%= form.label :topic_id, t("user.quizzes.form_topic"), class: ui_label_class("text-slate-700 dark:text-slate-100 uppercase tracking-[0.18em] text-xs mb-3") %>
-            <%= form.select :topic_id,
-                options_for_select([[t("user.quizzes.any_topic"), nil]] + @topics.map { |topic| [topic.name_for(I18n.locale), topic.id] }, @quiz_form[:topic_id]),
-                {},
-                class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+            <div class="relative">
+              <%= form.select :topic_id,
+                  options_for_select([[t("user.quizzes.any_topic"), nil]] + @topics.map { |topic| ["#{topic.name_for(I18n.locale)} (#{@topic_question_counts.fetch(topic.id, 0)})", topic.id] }, @quiz_form[:topic_id]),
+                  {},
+                  class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 dark:text-slate-500">
+                <%= ui_icon("chevron-down", classes: "h-4 w-4") %>
+              </span>
+            </div>
           </div>
 
           <div>
             <%= form.label :level, t("user.quizzes.form_level"), class: ui_label_class("text-slate-700 dark:text-slate-100 uppercase tracking-[0.18em] text-xs mb-3") %>
-            <%= form.select :level,
-                options_for_select([[t("user.quizzes.any_level"), nil]] + @level_options.map { |level| [t("user.quizzes.levels.#{level}"), level] }, @quiz_form[:level]),
-                {},
-                class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+            <div class="relative">
+              <%= form.select :level,
+                  options_for_select([[t("user.quizzes.any_level"), nil]] + @level_options.map { |level| [t("user.quizzes.levels.#{level}"), level] }, @quiz_form[:level]),
+                  {},
+                  class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 dark:text-slate-500">
+                <%= ui_icon("chevron-down", classes: "h-4 w-4") %>
+              </span>
+            </div>
           </div>
 
           <div>
             <%= form.label :num_questions, t("user.quizzes.form_question_count"), class: ui_label_class("text-slate-700 dark:text-slate-100 uppercase tracking-[0.18em] text-xs mb-3") %>
-            <%= form.select :num_questions,
-                options_for_select(@question_count_options.map { |count| [count, count] }, @quiz_form[:num_questions]),
-                {},
-                class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+            <div class="relative">
+              <%= form.select :num_questions,
+                  options_for_select(@question_count_options.map { |count| [count, count] }, @quiz_form[:num_questions]),
+                  {},
+                  class: ui_select_class("border-slate-300 bg-white text-slate-900 focus:border-indigo-500 focus:ring-indigo-500 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100") %>
+              <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 dark:text-slate-500">
+                <%= ui_icon("chevron-down", classes: "h-4 w-4") %>
+              </span>
+            </div>
           </div>
 
           <div class="lg:col-span-3 flex flex-col gap-4 rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(135deg,_rgba(248,250,252,0.96),_rgba(224,231,255,0.92)_48%,_rgba(224,242,254,0.9))] px-5 py-5 text-slate-900 shadow-sm dark:border-slate-700/80 dark:bg-[linear-gradient(135deg,_rgba(15,23,42,1),_rgba(30,41,59,0.98)_52%,_rgba(14,116,144,0.92))] dark:text-white sm:flex-row sm:items-center sm:justify-between">

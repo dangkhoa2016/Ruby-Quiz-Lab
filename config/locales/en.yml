@@ -449,3 +449,6 @@ en:
   shared:
     language_name: English
     language_flag: "\U0001F1EC\U0001F1E7"
+    flash:
+      notice_title: Success
+      alert_title: Attention

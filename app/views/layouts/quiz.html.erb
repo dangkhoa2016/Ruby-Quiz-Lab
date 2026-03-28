@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render "layouts/document_head",
+        page_title: content_for(:title) || t("app_name"),
+        head_content: safe_join([content_for(:head), render("shared/theme_toggle_script")].compact) %>
+    <meta http-equiv='Content-Security-Policy' content='upgrade-insecure-requests'>
+  </head>
+
+  <body class="min-h-screen bg-[linear-gradient(180deg,_#f8fafc_0%,_#eef2ff_100%)] text-slate-900 transition-colors duration-200 dark:bg-[linear-gradient(180deg,_#020617_0%,_#0f172a_48%,_#111827_100%)] dark:text-slate-100">
+    <%= render "shared/toasts" %>
+
+    <nav class="border-b border-slate-200/80 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-5">
+          <%= link_to t("app_name"), quiz_return_path, class: "text-lg font-bold text-indigo-600" %>
+          <%= link_to t("user.nav.new_quiz"), new_user_quiz_path, class: "text-sm font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400" %>
+          <% if current_student.present? %>
+            <%= link_to t("user.nav.history"), user_history_path, class: "text-sm font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400" %>
+          <% else %>
+            <%= link_to quiz_return_label, quiz_return_path, class: "text-sm font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400" %>
+          <% end %>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <%= render "shared/theme_toggle_button" %>
+          <%= render "shared/language_selector", button_class: "flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800", menu_class: "absolute right-0 mt-2" %>
+          <span class="hidden text-sm text-slate-600 dark:text-slate-300 sm:inline"><%= current_quiz_user.try(:name).presence || current_quiz_user.try(:email) %></span>
+          <%= link_to t("nav.logout"), quiz_logout_path,
+              data: { turbo_method: :delete },
+              class: "text-sm font-medium text-red-500 transition hover:text-red-600 dark:text-red-400 dark:hover:text-red-300" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="mx-auto w-full max-w-5xl px-6 py-10">
+      <%= render "layouts/flash_messages" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

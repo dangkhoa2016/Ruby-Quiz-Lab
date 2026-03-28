@@ -4,7 +4,7 @@ class User::QuizzesController < ApplicationController
   before_action :authorize_quiz_access!, only: %i[show submit result]
   before_action :mark_quiz_as_timed_out!, only: %i[show submit]
 
-  layout "application"
+  layout "quiz"
 
   helper_method :current_quiz_user, :quiz_actor_admin?, :quiz_return_path, :quiz_return_label, :quiz_logout_path
 
@@ -156,6 +156,7 @@ class User::QuizzesController < ApplicationController
 
   def load_quiz_dependencies
     @topics = Topic.includes(:translations).order(:slug)
+    @topic_question_counts = available_question_counts_by_topic
     @question_count_options = QUIZ_QUESTION_COUNT_OPTIONS
     @level_options = Quiz.levels.keys
   end
@@ -178,6 +179,16 @@ class User::QuizzesController < ApplicationController
     scope = scope.where(level: form[:level]) if form[:level].present?
 
     scope.to_a.select { |question| question.answers.active.size >= 4 }
+  end
+
+  def available_question_counts_by_topic
+    eligible_question_ids = Question.joins(:answers)
+                                   .where(status: :published, answers: { status: Answer.statuses[:active] })
+                                   .group("questions.id")
+                                   .having("COUNT(answers.id) >= 4")
+                                   .select(:id)
+
+    Question.where(id: eligible_question_ids).group(:topic_id).count
   end
 
   def question_snapshot(question, locale)

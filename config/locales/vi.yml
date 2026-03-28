@@ -449,3 +449,6 @@ vi:
   shared:
     language_name: Tiếng Việt
     language_flag: "\U0001F1FB\U0001F1F3"
+    flash:
+      notice_title: Thành công
+      alert_title: Cần lưu ý

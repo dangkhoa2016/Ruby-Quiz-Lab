@@ -450,6 +450,9 @@ ja:
   shared:
     language_name: 日本語
     language_flag: "\U0001F1EF\U0001F1F5"
+    flash:
+      notice_title: 完了
+      alert_title: ご確認ください
     async_select:
       placeholder: 選択してください
       search_placeholder: 検索...
