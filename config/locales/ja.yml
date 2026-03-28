@@ -290,36 +290,54 @@ ja:
   home:
     index:
       title: RubyQuizLabへようこそ
-      badge: 学習者フローをすぐテストできます
-      badge_guest: ゲストモード
-      badge_student: 学習者モードで利用中です
-      badge_admin: 管理者でもクイズを試せます
-      subtitle: 新しい学習者アカウントを作成するか既存アカウントでログインして、ダッシュボードとクイズフローを確認してください。
+      badge: 学習を始める準備ができています
+      badge_guest: はじめての方へ
+      badge_student: ご自身のアカウントで学習中です
+      badge_admin: 学習者の画面を確認できます
+      subtitle: 登録またはログインして、クイズを始め、結果を確認し、学習の進み具合をわかりやすく追えます。
+      guest_eyebrow: すぐ始めて、やさしく学んで、進み方もわかりやすく
+      guest_subtitle: 数秒でアカウントを作成し、学習ページに入り、トピックを選んでそのままクイズを始められます。
       student_sign_up: 学習者登録
       student_sign_in: 学習者ログイン
       primary_guest: アカウントを作成して開始
       secondary_guest: 学習者ログイン
-      primary_member: 新しいテストを始める
+      primary_member: 新しいクイズを始める
       secondary_student: 学習者ダッシュボードへ
       secondary_admin: 管理画面へ戻る
-      card_title: ダッシュボードの最短テスト手順
-      card_body: もうデータベースにユーザーを手動作成する必要はありません。トップページからそのまま学習者フローに入れます。
-      logged_in_title: テストセッションの準備ができました
-      logged_in_body_student: 学習者としてログイン中です。すぐに新しいクイズを始めるか、ダッシュボードに戻って進捗を確認できます。
-      logged_in_body_admin: 管理者でログインしていても、アカウントを切り替えずに学習者と同じクイズフローをそのまま検証できます。
-      panel_eyebrow: アクセスモード
+      card_title: はじめ方はとても簡単です
+      card_body: 登録またはログインするだけで、クイズを選んで学習を始められる場所へすぐ移動できます。
+      logged_in_title: すぐに始められます
+      logged_in_body_student: 学習者としてログイン中です。新しいクイズを始めるか、ダッシュボードに戻って進み具合を確認できます。
+      logged_in_body_admin: 管理者アカウントでも、学習者の視点でクイズ体験を確認できます。
+      member_panel_title_student: 次のクイズを始めましょう
+      member_panel_body_student: すでに学習ページに入っているので、今のアカウントのまま自分に合うクイズを選んで続けられます。
+      member_panel_title_admin: 学習者の体験を確認する
+      member_panel_body_admin: 管理者アカウントからでも、学習者に見える内容や画面の流れを確認できます。
+      panel_eyebrow: あなた向け
+      member_step_1_title: はじめる
+      member_step_1_body_student: 新しいクイズを選ぶと、今のアカウントのまますぐに取り組めます。
+      member_step_1_body_admin: 新しいクイズを選ぶと、学習者がどのように進むかを確認できます。
+      member_step_2_title: 確認する
+      member_step_2_body_student: 提出後にスコアや正解を見直し、ダッシュボードで進み具合を確認できます。
+      member_step_2_body_admin: 結果を確認した後は、必要に応じて管理画面に戻って内容を調整できます。
       card_step_1_title: ステップ1
       card_step_1_body: 未使用のメールアドレスで新しい学習者アカウントを登録します。
       card_step_2_title: ステップ2
       card_step_2_body: 登録後、そのまま学習者ダッシュボードへリダイレクトされます。
-      feature_1_title: すぐ開始
-      feature_1_body: トップページから簡単な設定を選ぶだけで、そのままクイズに入れます。
-      feature_2_title: ロール対応
-      feature_2_body: 学習者は通常フローを使い、管理者はログアウトせず同じ体験を確認できます。
-      feature_3_title: 結果が明確
-      feature_3_body: 提出後に正解、自分の回答、最終スコアをまとめて確認できます。
-      student_note: 標準の学習者フローで利用中です。クイズ統計は現在のアカウントに反映されます。
-      admin_note: これは管理者向けのプレビューモードです。クイズ生成から結果確認まで学習者体験を一通り検証できます。
+      feature_1_title: 自分に合うトピックを選べる
+      feature_1_body: 今学びたい内容に合わせてトピックを選べるので、必要な練習にすぐ取り組めます。
+      feature_2_title: 問題に集中しやすい
+      feature_2_body: 画面がすっきりしているので、次の操作に迷わずクイズの内容に集中できます。
+      feature_3_title: 見直して次に活かせる
+      feature_3_body: 提出後に正解と自分の回答を見比べながら、次に向けて振り返ることができます。
+      guest_feature_4_title: 多言語に対応
+      guest_feature_4_body: 学びやすい言語で内容を確認しながら、複数の言語に対応したクイズに取り組めます。
+      guest_highlight_1_title: すぐにアカウント作成
+      guest_highlight_1_body: 短時間で登録を済ませて、自分のアカウントですぐにクイズを始められます。
+      guest_highlight_2_title: 学習の進み具合を残せる
+      guest_highlight_2_body: アカウントがあれば、あとからダッシュボードに戻って結果を見直しながら学習を続けられます。
+      student_note: 結果と学習の進み具合は、現在のアカウントに保存されます。
+      admin_note: 学習者にどのように表示されるかを確認するためのプレビューとして利用できます。
 
   user:
     auth:

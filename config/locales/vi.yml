@@ -289,36 +289,54 @@ vi:
   home:
     index:
       title: Chào mừng đến với RubyQuizLab
-      badge: Luồng học viên đã sẵn sàng để test
-      badge_guest: Chế độ khách
-      badge_student: Bạn đang ở chế độ học viên
-      badge_admin: Admin có thể test như học viên
-      subtitle: Tạo nhanh tài khoản học viên mới hoặc đăng nhập bằng tài khoản hiện có để vào dashboard và kiểm tra quiz flow.
+      badge: Sẵn sàng bắt đầu học
+      badge_guest: Dành cho người mới
+      badge_student: Bạn đang học với tài khoản của mình
+      badge_admin: Bạn có thể xem trước trải nghiệm của học viên
+      subtitle: Đăng ký hoặc đăng nhập để bắt đầu làm quiz, xem kết quả và theo dõi tiến độ học tập một cách dễ dàng.
+      guest_eyebrow: Bắt đầu nhanh, học dễ, theo dõi rõ ràng
+      guest_subtitle: Tạo tài khoản trong vài giây để vào khu vực học tập, chọn chủ đề phù hợp và bắt đầu làm quiz ngay.
       student_sign_up: Đăng ký học viên
       student_sign_in: Đăng nhập học viên
       primary_guest: Tạo tài khoản để bắt đầu
       secondary_guest: Đăng nhập học viên
-      primary_member: Bắt đầu một bài test mới
+      primary_member: Bắt đầu bài quiz mới
       secondary_student: Vào dashboard học viên
       secondary_admin: Về trang quản trị
-      card_title: Cách test nhanh dashboard
-      card_body: Bạn không cần tạo user thủ công trong database. Chỉ cần đi qua luồng học viên ngay từ trang chủ.
-      logged_in_title: Phiên làm bài đã sẵn sàng
-      logged_in_body_student: Bạn đã đăng nhập với vai trò học viên. Có thể bắt đầu bài mới ngay hoặc quay lại dashboard để xem tiến độ.
-      logged_in_body_admin: Bạn đang đăng nhập admin nhưng vẫn có thể mở quiz flow để kiểm thử như một học viên mà không cần đổi tài khoản.
-      panel_eyebrow: Chế độ truy cập
+      card_title: Bắt đầu thật đơn giản
+      card_body: Chỉ cần đăng ký hoặc đăng nhập, bạn sẽ được đưa thẳng đến nơi có thể chọn bài quiz và bắt đầu học.
+      logged_in_title: Mọi thứ đã sẵn sàng cho bạn
+      logged_in_body_student: Bạn đã đăng nhập với tài khoản học viên. Có thể bắt đầu bài quiz mới ngay hoặc quay lại dashboard để xem tiến độ.
+      logged_in_body_admin: Bạn đang dùng tài khoản quản trị, nhưng vẫn có thể xem trước hành trình làm bài như một học viên.
+      member_panel_title_student: Sẵn sàng cho bài quiz tiếp theo
+      member_panel_body_student: Bạn đã ở đúng khu vực học tập. Chỉ cần chọn bài quiz phù hợp và bắt đầu với tài khoản hiện tại.
+      member_panel_title_admin: Xem trước trải nghiệm của học viên
+      member_panel_body_admin: Từ tài khoản quản trị, bạn vẫn có thể mở bài quiz để kiểm tra nội dung và giao diện theo góc nhìn của học viên.
+      panel_eyebrow: Dành cho bạn
+      member_step_1_title: Bắt đầu
+      member_step_1_body_student: Chọn bắt đầu bài quiz mới để vào làm bài ngay bằng tài khoản hiện tại.
+      member_step_1_body_admin: Chọn bắt đầu bài quiz mới để xem cách học viên sẽ làm bài trên hệ thống.
+      member_step_2_title: Hoàn thành
+      member_step_2_body_student: Sau khi nộp bài, bạn có thể xem điểm, đáp án đúng và quay lại dashboard để theo dõi quá trình học.
+      member_step_2_body_admin: Sau khi xem kết quả, bạn có thể quay lại trang quản trị để tiếp tục cập nhật nội dung khi cần.
       card_step_1_title: Bước 1
       card_step_1_body: Đăng ký tài khoản học viên mới bằng email bất kỳ chưa tồn tại.
       card_step_2_title: Bước 2
       card_step_2_body: Sau khi đăng ký xong, hệ thống sẽ tự chuyển bạn vào dashboard học viên.
-      feature_1_title: Test Nhanh
-      feature_1_body: Bắt đầu từ trang chủ, chọn cấu hình ngắn gọn rồi vào ngay bài làm.
-      feature_2_title: Theo Vai Trò
-      feature_2_body: Học viên đi đúng luồng học tập, còn admin có thể kiểm thử mà không cần đăng xuất.
-      feature_3_title: Kết Quả Rõ Ràng
-      feature_3_body: Sau khi nộp bài, hệ thống hiển thị đáp án đúng, câu đã chọn và điểm số tổng.
-      student_note: Bạn đang ở luồng học viên chuẩn, mọi thống kê sẽ được cập nhật vào tài khoản hiện tại.
-      admin_note: Đây là chế độ preview cho admin. Bạn có thể tự tạo quiz và xem kết quả như học viên để kiểm thử trải nghiệm đầu cuối.
+      feature_1_title: Chọn đúng chủ đề
+      feature_1_body: Bắt đầu với chủ đề bạn đang muốn luyện tập để việc học sát với nhu cầu hiện tại hơn.
+      feature_2_title: Tập trung vào câu hỏi
+      feature_2_body: Giao diện gọn gàng giúp bạn chú ý vào nội dung bài quiz thay vì mất thời gian tìm thao tác.
+      feature_3_title: Xem lại để tiến bộ
+      feature_3_body: Sau khi nộp bài, bạn có thể đối chiếu đáp án đúng với phần đã chọn để rút kinh nghiệm cho lần sau.
+      guest_feature_4_title: Hỗ trợ nhiều ngôn ngữ
+      guest_feature_4_body: Bạn có thể học và làm quiz với nội dung hiển thị bằng nhiều ngôn ngữ phù hợp với cách học của mình.
+      guest_highlight_1_title: Tạo tài khoản rất nhanh
+      guest_highlight_1_body: Chỉ mất ít phút để đăng ký và bắt đầu làm quiz với tài khoản của riêng bạn.
+      guest_highlight_2_title: Lưu lại tiến độ học
+      guest_highlight_2_body: Khi có tài khoản, bạn có thể quay lại dashboard bất cứ lúc nào để xem kết quả và tiếp tục học.
+      student_note: Mọi kết quả và tiến độ của bạn sẽ được lưu trong tài khoản hiện tại.
+      admin_note: Bạn có thể xem trước trải nghiệm của học viên để kiểm tra nội dung hiển thị và cách làm bài.
 
   user:
     auth:

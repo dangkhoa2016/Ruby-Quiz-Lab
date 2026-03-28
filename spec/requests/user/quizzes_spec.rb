@@ -26,6 +26,8 @@ RSpec.describe "User quizzes", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(I18n.t("user.quizzes.new_title"))
+      expect(response.body).not_to include(I18n.t("home.index.badge_student"))
+      expect(response.body).not_to include(I18n.t("home.index.badge_admin"))
     end
 
     it "allows signed-in admins to open the quiz builder" do

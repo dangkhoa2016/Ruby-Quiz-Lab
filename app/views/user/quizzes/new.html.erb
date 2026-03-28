@@ -3,11 +3,13 @@
     <div class="overflow-hidden rounded-[2rem] border border-slate-200/80 bg-[linear-gradient(135deg,_rgba(255,255,255,0.98),_rgba(224,231,255,0.92)_55%,_rgba(240,253,250,0.88))] p-8 shadow-[0_20px_70px_-30px_rgba(15,23,42,0.45)] sm:p-10">
       <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-2xl">
-          <p class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
-            <span class="h-2 w-2 rounded-full <%= quiz_actor_admin? ? "bg-amber-500" : "bg-emerald-500" %>"></span>
-            <%= quiz_actor_admin? ? t("home.index.badge_admin") : t("home.index.badge_student") %>
-          </p>
-          <h1 class="mt-6 font-serif text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl"><%= t("user.quizzes.new_title") %></h1>
+          <% if quiz_actor_admin? %>
+            <p class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-700 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-200">
+              <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+              <%= t("home.index.badge_admin") %>
+            </p>
+          <% end %>
+          <h1 class="<%= quiz_actor_admin? ? 'mt-6' : 'mt-0' %> font-serif text-4xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-5xl"><%= t("user.quizzes.new_title") %></h1>
           <p class="mt-4 text-lg leading-8 text-slate-600"><%= t("user.quizzes.new_subtitle") %></p>
         </div>
 

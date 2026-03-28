@@ -22,6 +22,9 @@ RSpec.describe "Home", type: :request do
       expect(response.body).to include(I18n.t("home.index.primary_member"))
       expect(response.body).to include(new_user_quiz_path)
       expect(response.body).to include(I18n.t("home.index.admin_note"))
+      expect(response.body).to include(I18n.t("home.index.badge_admin"))
+      expect(response.body).to include(I18n.t("home.index.member_step_1_body_admin"))
+      expect(response.body).not_to include(I18n.t("home.index.card_step_1_body"))
     end
 
     it "shows the quiz entry CTA for signed-in students" do
@@ -34,6 +37,10 @@ RSpec.describe "Home", type: :request do
       expect(response.body).to include(I18n.t("home.index.primary_member"))
       expect(response.body).to include(user_root_path)
       expect(response.body).to include(I18n.t("home.index.student_note"))
+      expect(response.body).to include(I18n.t("home.index.member_step_1_body_student"))
+      expect(response.body).not_to include(I18n.t("home.index.card_step_1_body"))
+      expect(response.body).not_to include(I18n.t("home.index.badge_student"))
+      expect(response.body).not_to include(I18n.t("home.index.badge_admin"))
     end
   end
 end

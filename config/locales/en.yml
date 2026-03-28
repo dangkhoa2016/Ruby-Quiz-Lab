@@ -289,36 +289,54 @@ en:
   home:
     index:
       title: Welcome to RubyQuizLab
-      badge: Student flow is ready for testing
-      badge_guest: Guest mode
-      badge_student: Student mode is active
-      badge_admin: Admin preview can run quizzes
-      subtitle: Create a student account or sign in with an existing one to access the dashboard and test the quiz flow.
+      badge: Ready to start learning
+      badge_guest: For new visitors
+      badge_student: You are learning with your own account
+      badge_admin: You can preview the learner experience
+      subtitle: Sign up or log in to start quizzes, review your results, and follow your learning progress with ease.
+      guest_eyebrow: Start quickly, learn easily, track clearly
+      guest_subtitle: Create an account in seconds, enter your learning space, choose a topic, and begin a quiz right away.
       student_sign_up: Student Sign Up
       student_sign_in: Student Sign In
       primary_guest: Create an account to begin
       secondary_guest: Student sign in
-      primary_member: Start a new test
+      primary_member: Start a new quiz
       secondary_student: Open student dashboard
       secondary_admin: Return to admin dashboard
-      card_title: Fast dashboard testing
-      card_body: You no longer need to create users manually in the database. Start from the student flow directly on the home page.
-      logged_in_title: Test session is ready
-      logged_in_body_student: You are signed in as a student. Start a fresh quiz now or jump back to your dashboard to review progress.
-      logged_in_body_admin: You are signed in as an admin, but you can still open the quiz flow and test it exactly like a student without switching accounts.
-      panel_eyebrow: Access mode
+      card_title: Getting started is simple
+      card_body: Just sign up or log in, and you will be taken straight to a place where you can choose a quiz and begin learning.
+      logged_in_title: Everything is ready for you
+      logged_in_body_student: You are signed in as a student. Start a new quiz now or return to your dashboard to review progress.
+      logged_in_body_admin: You are using an admin account, but you can still preview the quiz journey from a learner's point of view.
+      member_panel_title_student: Ready for your next quiz
+      member_panel_body_student: You are already in the learning area. Pick a quiz that fits and continue with your current account.
+      member_panel_title_admin: Preview the learner experience
+      member_panel_body_admin: From your admin account, you can still open a quiz to check the content and interface as a learner would see them.
+      panel_eyebrow: For you
+      member_step_1_title: Begin
+      member_step_1_body_student: Choose to start a new quiz and enter it right away with your current account.
+      member_step_1_body_admin: Choose to start a new quiz to see how learners move through the experience.
+      member_step_2_title: Finish
+      member_step_2_body_student: After submitting, you can review your score, compare answers, and return to the dashboard to follow progress.
+      member_step_2_body_admin: After checking the result, you can return to the admin area and update content if needed.
       card_step_1_title: Step 1
       card_step_1_body: Register a new student account with any unused email address.
       card_step_2_title: Step 2
       card_step_2_body: After signup, the app redirects you straight to the student dashboard.
-      feature_1_title: Quick Launch
-      feature_1_body: Start from the home page, pick a simple quiz setup, and move directly into the test.
-      feature_2_title: Role Aware
-      feature_2_body: Students stay on the learning path, while admins can preview the same flow without signing out.
-      feature_3_title: Clear Results
-      feature_3_body: After submission, review the correct answer, your chosen answer, and the final score in one place.
-      student_note: You are in the standard student flow, and quiz statistics will be attached to the current account.
-      admin_note: This is an admin preview mode. You can generate quizzes and validate the full student experience end to end.
+      feature_1_title: Pick the right topic
+      feature_1_body: Start with the topic you want to practice so each quiz feels relevant to what you need right now.
+      feature_2_title: Focus on the questions
+      feature_2_body: A cleaner interface helps you pay attention to the quiz itself instead of searching for what to do next.
+      feature_3_title: Review and improve
+      feature_3_body: After you submit, compare the correct answer with your choice so you can learn from each attempt.
+      guest_feature_4_title: Multilingual support
+      guest_feature_4_body: You can learn and take quizzes with content shown in multiple languages that fit the way you study best.
+      guest_highlight_1_title: Create an account quickly
+      guest_highlight_1_body: It only takes a short moment to sign up and start taking quizzes with your own account.
+      guest_highlight_2_title: Keep your progress
+      guest_highlight_2_body: With an account, you can return to the dashboard anytime to review results and continue learning.
+      student_note: Your results and progress will be saved to your current account.
+      admin_note: You can preview the learner experience to check how content and quiz screens appear.
 
   user:
     auth:
