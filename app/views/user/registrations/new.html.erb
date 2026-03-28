@@ -1,0 +1,57 @@
+<div class="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 dark:bg-gray-900 sm:px-6 lg:px-8">
+  <div class="w-full max-w-lg rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-800">
+    <div class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100"><%= t("user.auth.sign_up_title") %></h1>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400"><%= t("user.auth.sign_up_subtitle") %></p>
+    </div>
+
+    <% if resource.errors.any? %>
+      <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
+        <ul class="space-y-1">
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+      <div>
+        <%= f.label :name, t("user.auth.name_label"), class: ui_label_class %>
+        <%= f.text_field :name, autofocus: true, autocomplete: "name", class: ui_input_class, placeholder: t("user.auth.name_placeholder") %>
+      </div>
+
+      <div>
+        <%= f.label :email, t("user.auth.email_label"), class: ui_label_class %>
+        <%= f.email_field :email, autocomplete: "email", class: ui_input_class, placeholder: t("user.auth.email_placeholder") %>
+      </div>
+
+      <div>
+        <%= f.label :preferred_locale, t("user.auth.preferred_locale_label"), class: ui_label_class %>
+        <%= f.select :preferred_locale,
+            options_for_select(I18n.available_locales.map { |locale| [locale_display_name(locale), locale] }, resource.preferred_locale.presence || I18n.locale),
+            {},
+            class: ui_select_class %>
+      </div>
+
+      <div>
+        <%= f.label :password, t("user.auth.password_label"), class: ui_label_class %>
+        <%= f.password_field :password, autocomplete: "new-password", class: ui_input_class, placeholder: t("user.auth.password_placeholder") %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, t("user.auth.password_confirmation_label"), class: ui_label_class %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: ui_input_class, placeholder: t("user.auth.password_confirmation_placeholder") %>
+      </div>
+
+      <div class="pt-2">
+        <%= f.submit t("user.auth.sign_up_button"), class: ui_button_class(:primary, extra: "w-full py-3 text-base") %>
+      </div>
+    <% end %>
+
+    <div class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+      <%= t("user.auth.have_account") %>
+      <%= link_to t("user.auth.sign_in_link"), new_student_session_path, class: "font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300" %>
+    </div>
+  </div>
+</div>

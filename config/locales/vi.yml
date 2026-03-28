@@ -289,11 +289,118 @@ vi:
   home:
     index:
       title: Chào mừng đến với RubyQuizLab
+      badge: Luồng học viên đã sẵn sàng để test
+      badge_guest: Chế độ khách
+      badge_student: Bạn đang ở chế độ học viên
+      badge_admin: Admin có thể test như học viên
+      subtitle: Tạo nhanh tài khoản học viên mới hoặc đăng nhập bằng tài khoản hiện có để vào dashboard và kiểm tra quiz flow.
+      student_sign_up: Đăng ký học viên
+      student_sign_in: Đăng nhập học viên
+      primary_guest: Tạo tài khoản để bắt đầu
+      secondary_guest: Đăng nhập học viên
+      primary_member: Bắt đầu một bài test mới
+      secondary_student: Vào dashboard học viên
+      secondary_admin: Về trang quản trị
+      card_title: Cách test nhanh dashboard
+      card_body: Bạn không cần tạo user thủ công trong database. Chỉ cần đi qua luồng học viên ngay từ trang chủ.
+      logged_in_title: Phiên làm bài đã sẵn sàng
+      logged_in_body_student: Bạn đã đăng nhập với vai trò học viên. Có thể bắt đầu bài mới ngay hoặc quay lại dashboard để xem tiến độ.
+      logged_in_body_admin: Bạn đang đăng nhập admin nhưng vẫn có thể mở quiz flow để kiểm thử như một học viên mà không cần đổi tài khoản.
+      panel_eyebrow: Chế độ truy cập
+      card_step_1_title: Bước 1
+      card_step_1_body: Đăng ký tài khoản học viên mới bằng email bất kỳ chưa tồn tại.
+      card_step_2_title: Bước 2
+      card_step_2_body: Sau khi đăng ký xong, hệ thống sẽ tự chuyển bạn vào dashboard học viên.
+      feature_1_title: Test Nhanh
+      feature_1_body: Bắt đầu từ trang chủ, chọn cấu hình ngắn gọn rồi vào ngay bài làm.
+      feature_2_title: Theo Vai Trò
+      feature_2_body: Học viên đi đúng luồng học tập, còn admin có thể kiểm thử mà không cần đăng xuất.
+      feature_3_title: Kết Quả Rõ Ràng
+      feature_3_body: Sau khi nộp bài, hệ thống hiển thị đáp án đúng, câu đã chọn và điểm số tổng.
+      student_note: Bạn đang ở luồng học viên chuẩn, mọi thống kê sẽ được cập nhật vào tài khoản hiện tại.
+      admin_note: Đây là chế độ preview cho admin. Bạn có thể tự tạo quiz và xem kết quả như học viên để kiểm thử trải nghiệm đầu cuối.
 
   user:
+    auth:
+      sign_in_title: Đăng nhập học viên
+      sign_in_subtitle: Đăng nhập để vào dashboard và bắt đầu làm quiz.
+      sign_in_button: Đăng nhập
+      sign_up_title: Tạo tài khoản học viên
+      sign_up_subtitle: Chỉ tài khoản học viên có thể tự đăng ký từ giao diện này.
+      sign_up_button: Đăng ký
+      sign_in_link: Đăng nhập ngay
+      sign_up_link: Đăng ký ngay
+      have_account: Đã có tài khoản?
+      no_account: Chưa có tài khoản?
+      name_label: Họ và tên
+      name_placeholder: Nguyễn Văn A
+      email_label: Email
+      email_placeholder: ban@example.com
+      password_label: Mật khẩu
+      password_placeholder: Tối thiểu 6 ký tự
+      password_confirmation_label: Xác nhận mật khẩu
+      password_confirmation_placeholder: Nhập lại mật khẩu
+      preferred_locale_label: Ngôn ngữ ưu tiên
+      must_sign_in: Vui lòng đăng nhập học viên hoặc đăng nhập admin để tiếp tục.
+    nav:
+      new_quiz: Làm bài mới
+      history: Lịch sử
     dashboard:
       title: Bảng điều khiển người dùng
       welcome: Chào mừng, %{name}
+      greeting: Xin chào, %{name}!
+      subtitle: Theo dõi tiến độ học tập và bắt đầu bài quiz mới.
+      start_quiz: Bắt đầu bài thi mới
+      recent_quizzes: Bài làm gần đây
+      recent_quizzes_hint: Xem nhanh kết quả các bài gần nhất.
+      empty_recent_quizzes: Bạn chưa làm bài nào.
+      mixed_topic: Chủ đề hỗn hợp
+      question_total: "%{count} câu hỏi"
+      score_label: "Điểm: %{score}/%{total}"
+    quizzes:
+      new_title: Tạo bài test mới
+      new_subtitle: Chọn chủ đề, độ khó và số lượng câu hỏi trước khi bắt đầu.
+      form_topic: Chủ đề
+      form_level: Độ khó
+      form_question_count: Số câu hỏi
+      any_topic: Tất cả chủ đề
+      any_level: Mọi mức độ
+      launch: Bắt đầu làm bài
+      launch_hint: Quiz sẽ được tạo ngay với câu hỏi đã xuất bản. Admin có thể dùng flow này để tự kiểm thử trải nghiệm học viên.
+      not_enough_questions: Chỉ có %{count} câu phù hợp, chưa đủ để tạo bài gồm %{requested} câu.
+      created_notice: Đã tạo bài quiz mới.
+      owner_forbidden: Bạn không có quyền truy cập bài quiz này.
+      show_badge: Bài đang làm
+      show_title: Trả lời từng câu và nộp khi hoàn tất
+      show_subtitle: Hệ thống lưu đáp án sau khi bạn nộp bài. Nếu hết giờ, bài sẽ được chuyển sang trạng thái timeout.
+      question_progress: "Câu %{current}/%{total}"
+      submit: Nộp bài
+      submit_hint: Kiểm tra lại đáp án trước khi nộp. Sau khi nộp, bạn sẽ xem được điểm số và đáp án đúng.
+      time_remaining: Thời gian còn lại
+      result_title: Kết quả bài test
+      result_subtitle: Xem nhanh tổng điểm, độ chính xác và đối chiếu đáp án cho từng câu.
+      submitted_notice: Đã nộp bài thành công.
+      time_expired: Bài quiz đã hết thời gian làm bài.
+      score_label: Điểm số
+      accuracy_label: Tỷ lệ đúng
+      duration_label: Thời lượng
+      topic_label: Chủ đề
+      level_label: Độ khó
+      restart: Tạo bài khác
+      correct_answer: Đáp án đúng
+      your_answer: Câu bạn chọn
+      unanswered: Chưa trả lời
+      correct: Đúng
+      incorrect: Sai
+      timed_out_badge: Hết giờ
+      levels:
+        easy: Dễ
+        medium: Trung bình
+        hard: Khó
+    stats:
+      total_quizzes: Bài đã làm
+      average_score: Điểm trung bình
+      accuracy: Độ chính xác
   shared:
     language_name: Tiếng Việt
     language_flag: "\U0001F1FB\U0001F1F3"

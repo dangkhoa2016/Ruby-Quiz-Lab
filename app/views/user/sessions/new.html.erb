@@ -1,0 +1,42 @@
+<div class="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 dark:bg-gray-900 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-800">
+    <div class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100"><%= t("user.auth.sign_in_title") %></h1>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400"><%= t("user.auth.sign_in_subtitle") %></p>
+    </div>
+
+    <% if flash[:alert].present? %>
+      <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+      <div>
+        <%= f.label :email, t("user.auth.email_label"), class: ui_label_class %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: ui_input_class, placeholder: t("user.auth.email_placeholder") %>
+      </div>
+
+      <div>
+        <%= f.label :password, t("user.auth.password_label"), class: ui_label_class %>
+        <%= f.password_field :password, autocomplete: "current-password", class: ui_input_class, placeholder: t("user.auth.password_placeholder") %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="flex items-center gap-3">
+          <%= f.check_box :remember_me, class: ui_checkbox_class %>
+          <%= f.label :remember_me, class: "text-sm text-gray-600 dark:text-gray-300" %>
+        </div>
+      <% end %>
+
+      <div class="pt-2">
+        <%= f.submit t("user.auth.sign_in_button"), class: ui_button_class(:primary, extra: "w-full py-3 text-base") %>
+      </div>
+    <% end %>
+
+    <div class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+      <%= t("user.auth.no_account") %>
+      <%= link_to t("user.auth.sign_up_link"), new_student_registration_path, class: "font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300" %>
+    </div>
+  </div>
+</div>

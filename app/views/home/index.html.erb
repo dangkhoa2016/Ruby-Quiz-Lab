@@ -1,1 +1,119 @@
-<h1><%= t("home.index.title") %></h1>
+<%
+	student_signed_in = current_student.present?
+	admin_signed_in = current_user&.admin?
+	primary_label = if student_signed_in || admin_signed_in
+		t("home.index.primary_member")
+	else
+		t("home.index.primary_guest")
+	end
+	primary_path = if student_signed_in || admin_signed_in
+		new_user_quiz_path
+	else
+		new_student_registration_path
+	end
+	secondary_label = if student_signed_in
+		t("home.index.secondary_student")
+	elsif admin_signed_in
+		t("home.index.secondary_admin")
+	else
+		t("home.index.secondary_guest")
+	end
+	secondary_path = if student_signed_in
+		user_root_path
+	elsif admin_signed_in
+		admin_root_path
+	else
+		new_student_session_path
+	end
+	badge_key = if student_signed_in
+		"home.index.badge_student"
+	elsif admin_signed_in
+		"home.index.badge_admin"
+	else
+		"home.index.badge_guest"
+	end
+	status_title = if student_signed_in || admin_signed_in
+		t("home.index.logged_in_title")
+	else
+		t("home.index.card_title")
+	end
+	status_body = if student_signed_in
+		t("home.index.logged_in_body_student")
+	elsif admin_signed_in
+		t("home.index.logged_in_body_admin")
+	else
+		t("home.index.card_body")
+	end
+%>
+
+<section class="relative w-full overflow-hidden px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+	<div class="absolute inset-x-0 top-10 -z-10 h-64 bg-[radial-gradient(circle_at_top_left,_rgba(99,102,241,0.22),_transparent_45%),radial-gradient(circle_at_top_right,_rgba(245,158,11,0.18),_transparent_40%)]"></div>
+
+	<div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
+		<div class="overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[linear-gradient(135deg,_rgba(255,255,255,0.98),_rgba(238,242,255,0.95)_48%,_rgba(255,247,237,0.94))] shadow-[0_24px_80px_-32px_rgba(15,23,42,0.35)]">
+			<div class="grid gap-10 px-6 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(21rem,26rem)] lg:px-10 lg:py-10">
+				<div>
+					<p class="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-700 backdrop-blur">
+						<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+						<%= t(badge_key) %>
+					</p>
+
+					<h1 class="mt-6 max-w-3xl font-serif text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+						<%= t("home.index.title") %>
+					</h1>
+					<p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+						<%= t("home.index.subtitle") %>
+					</p>
+
+					<div class="mt-8 flex flex-col gap-4 sm:flex-row">
+						<%= link_to primary_label, primary_path,
+								class: ui_button_class(:primary, extra: "min-w-[12rem] rounded-2xl px-6 py-3 text-base shadow-lg shadow-indigo-500/20") %>
+						<%= link_to secondary_label, secondary_path,
+								class: ui_button_class(:secondary, extra: "min-w-[12rem] rounded-2xl px-6 py-3 text-base border-slate-300 bg-white/90") %>
+					</div>
+
+					<dl class="mt-10 grid gap-4 sm:grid-cols-3">
+						<div class="rounded-2xl border border-white/70 bg-white/75 p-5 backdrop-blur">
+							<dt class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><%= t("home.index.feature_1_title") %></dt>
+							<dd class="mt-2 text-sm leading-6 text-slate-700"><%= t("home.index.feature_1_body") %></dd>
+						</div>
+						<div class="rounded-2xl border border-white/70 bg-white/75 p-5 backdrop-blur">
+							<dt class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><%= t("home.index.feature_2_title") %></dt>
+							<dd class="mt-2 text-sm leading-6 text-slate-700"><%= t("home.index.feature_2_body") %></dd>
+						</div>
+						<div class="rounded-2xl border border-white/70 bg-white/75 p-5 backdrop-blur">
+							<dt class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><%= t("home.index.feature_3_title") %></dt>
+							<dd class="mt-2 text-sm leading-6 text-slate-700"><%= t("home.index.feature_3_body") %></dd>
+						</div>
+					</dl>
+				</div>
+
+				<div class="relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-slate-950 px-6 py-6 text-white shadow-2xl shadow-slate-900/20">
+					<div class="absolute -right-10 top-0 h-28 w-28 rounded-full bg-indigo-400/30 blur-2xl"></div>
+					<div class="absolute bottom-0 left-0 h-24 w-24 rounded-full bg-amber-300/20 blur-2xl"></div>
+
+					<p class="text-xs font-semibold uppercase tracking-[0.24em] text-indigo-200"><%= t("home.index.panel_eyebrow") %></p>
+					<h2 class="mt-3 text-2xl font-semibold"><%= status_title %></h2>
+					<p class="mt-3 text-sm leading-7 text-slate-300"><%= status_body %></p>
+
+					<dl class="mt-6 space-y-4">
+						<div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+							<dt class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"><%= t("home.index.card_step_1_title") %></dt>
+							<dd class="mt-2 text-sm leading-6 text-white"><%= t("home.index.card_step_1_body") %></dd>
+						</div>
+						<div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+							<dt class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"><%= t("home.index.card_step_2_title") %></dt>
+							<dd class="mt-2 text-sm leading-6 text-white"><%= t("home.index.card_step_2_body") %></dd>
+						</div>
+					</dl>
+
+					<% if student_signed_in %>
+						<p class="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm leading-6 text-emerald-100"><%= t("home.index.student_note") %></p>
+					<% elsif admin_signed_in %>
+						<p class="mt-6 rounded-2xl border border-amber-300/20 bg-amber-300/10 px-4 py-3 text-sm leading-6 text-amber-100"><%= t("home.index.admin_note") %></p>
+					<% end %>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

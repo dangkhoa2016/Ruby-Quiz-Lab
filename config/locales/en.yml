@@ -289,11 +289,118 @@ en:
   home:
     index:
       title: Welcome to RubyQuizLab
+      badge: Student flow is ready for testing
+      badge_guest: Guest mode
+      badge_student: Student mode is active
+      badge_admin: Admin preview can run quizzes
+      subtitle: Create a student account or sign in with an existing one to access the dashboard and test the quiz flow.
+      student_sign_up: Student Sign Up
+      student_sign_in: Student Sign In
+      primary_guest: Create an account to begin
+      secondary_guest: Student sign in
+      primary_member: Start a new test
+      secondary_student: Open student dashboard
+      secondary_admin: Return to admin dashboard
+      card_title: Fast dashboard testing
+      card_body: You no longer need to create users manually in the database. Start from the student flow directly on the home page.
+      logged_in_title: Test session is ready
+      logged_in_body_student: You are signed in as a student. Start a fresh quiz now or jump back to your dashboard to review progress.
+      logged_in_body_admin: You are signed in as an admin, but you can still open the quiz flow and test it exactly like a student without switching accounts.
+      panel_eyebrow: Access mode
+      card_step_1_title: Step 1
+      card_step_1_body: Register a new student account with any unused email address.
+      card_step_2_title: Step 2
+      card_step_2_body: After signup, the app redirects you straight to the student dashboard.
+      feature_1_title: Quick Launch
+      feature_1_body: Start from the home page, pick a simple quiz setup, and move directly into the test.
+      feature_2_title: Role Aware
+      feature_2_body: Students stay on the learning path, while admins can preview the same flow without signing out.
+      feature_3_title: Clear Results
+      feature_3_body: After submission, review the correct answer, your chosen answer, and the final score in one place.
+      student_note: You are in the standard student flow, and quiz statistics will be attached to the current account.
+      admin_note: This is an admin preview mode. You can generate quizzes and validate the full student experience end to end.
 
   user:
+    auth:
+      sign_in_title: Student Sign In
+      sign_in_subtitle: Sign in to access your dashboard and start quizzes.
+      sign_in_button: Sign In
+      sign_up_title: Create a Student Account
+      sign_up_subtitle: Only student accounts can be self-registered from this page.
+      sign_up_button: Sign Up
+      sign_in_link: Sign in now
+      sign_up_link: Sign up now
+      have_account: Already have an account?
+      no_account: Need an account?
+      name_label: Full name
+      name_placeholder: Jane Doe
+      email_label: Email
+      email_placeholder: you@example.com
+      password_label: Password
+      password_placeholder: At least 6 characters
+      password_confirmation_label: Confirm password
+      password_confirmation_placeholder: Re-enter your password
+      preferred_locale_label: Preferred language
+      must_sign_in: Please sign in as a student or with an admin account to continue.
+    nav:
+      new_quiz: New Quiz
+      history: History
     dashboard:
       title: User Dashboard
       welcome: Welcome, %{name}
+      greeting: "Hello, %{name}!"
+      subtitle: Track your progress and start a new quiz.
+      start_quiz: Start a New Quiz
+      recent_quizzes: Recent quizzes
+      recent_quizzes_hint: Review your latest quiz attempts.
+      empty_recent_quizzes: You have not taken any quizzes yet.
+      mixed_topic: Mixed topic
+      question_total: "%{count} questions"
+      score_label: "Score: %{score}/%{total}"
+    quizzes:
+      new_title: Create a new test
+      new_subtitle: Choose the topic, difficulty, and question count before starting.
+      form_topic: Topic
+      form_level: Difficulty
+      form_question_count: Question count
+      any_topic: All topics
+      any_level: Any difficulty
+      launch: Start quiz
+      launch_hint: The quiz is generated immediately from published questions. Admins can use this flow to preview the student experience.
+      not_enough_questions: Only %{count} matching questions are available, which is not enough for a %{requested}-question quiz.
+      created_notice: A new quiz has been created.
+      owner_forbidden: You are not allowed to access this quiz.
+      show_badge: Quiz in progress
+      show_title: Answer each question and submit when ready
+      show_subtitle: Answers are saved when you submit. If time runs out, the quiz moves to a timed out state.
+      question_progress: "Question %{current}/%{total}"
+      submit: Submit quiz
+      submit_hint: Review your answers before submitting. After that, you can inspect the score and correct answers.
+      time_remaining: Time remaining
+      result_title: Quiz result
+      result_subtitle: Review the overall score, accuracy, and the answer breakdown for each question.
+      submitted_notice: Quiz submitted successfully.
+      time_expired: This quiz has run out of time.
+      score_label: Score
+      accuracy_label: Accuracy
+      duration_label: Duration
+      topic_label: Topic
+      level_label: Difficulty
+      restart: Create another quiz
+      correct_answer: Correct answer
+      your_answer: Your answer
+      unanswered: Not answered
+      correct: Correct
+      incorrect: Incorrect
+      timed_out_badge: Timed out
+      levels:
+        easy: Easy
+        medium: Medium
+        hard: Hard
+    stats:
+      total_quizzes: Quizzes Taken
+      average_score: Average Score
+      accuracy: Accuracy
   shared:
     language_name: English
     language_flag: "\U0001F1EC\U0001F1E7"

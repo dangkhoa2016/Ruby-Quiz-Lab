@@ -1,2 +1,62 @@
-<h1><%= t("user.dashboard.title") %></h1>
-<p><%= t("user.dashboard.welcome", name: current_user.name) %></p>
+<div class="mb-8">
+	<h1 class="mb-1 text-2xl font-bold text-gray-800">
+		<%= t("user.dashboard.greeting", name: current_user.name) %>
+	</h1>
+	<p class="text-sm text-gray-500"><%= t("user.dashboard.subtitle") %></p>
+</div>
+
+<div class="mb-8 grid gap-4 md:grid-cols-3">
+	<div class="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+		<p class="text-3xl font-bold text-indigo-600"><%= @total_quizzes %></p>
+		<p class="mt-1 text-sm text-gray-500"><%= t("user.stats.total_quizzes") %></p>
+	</div>
+
+	<div class="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+		<p class="text-3xl font-bold text-green-600"><%= @average_score.round(1) %></p>
+		<p class="mt-1 text-sm text-gray-500"><%= t("user.stats.average_score") %></p>
+	</div>
+
+	<div class="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+		<p class="text-3xl font-bold text-amber-500"><%= @accuracy.round(1) %>%</p>
+		<p class="mt-1 text-sm text-gray-500"><%= t("user.stats.accuracy") %></p>
+	</div>
+</div>
+
+<div class="mb-8">
+	<%= link_to t("user.dashboard.start_quiz"), new_user_quiz_path,
+			class: "inline-flex items-center rounded-xl bg-indigo-600 px-8 py-3 text-base font-medium text-white transition hover:bg-indigo-700" %>
+</div>
+
+<section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+	<div class="mb-4 flex items-center justify-between gap-4">
+		<div>
+			<h2 class="text-lg font-semibold text-gray-800"><%= t("user.dashboard.recent_quizzes") %></h2>
+			<p class="text-sm text-gray-500"><%= t("user.dashboard.recent_quizzes_hint") %></p>
+		</div>
+		<%= link_to t("user.nav.history"), user_history_path, class: "text-sm font-medium text-indigo-600 hover:text-indigo-700" %>
+	</div>
+
+	<% if @recent_quizzes.any? %>
+		<div class="space-y-3">
+			<% @recent_quizzes.each do |quiz| %>
+				<div class="flex flex-col gap-2 rounded-lg border border-gray-100 bg-gray-50 px-4 py-3 md:flex-row md:items-center md:justify-between">
+					<div>
+						<p class="font-medium text-gray-800"><%= quiz.topic&.name_for(quiz.locale || I18n.locale) || t("user.dashboard.mixed_topic") %></p>
+						<p class="text-sm text-gray-500">
+							<%= l(quiz.created_at, format: :short) %>
+							· <%= t("user.dashboard.question_total", count: quiz.num_questions) %>
+						</p>
+					</div>
+
+					<div class="text-sm font-medium text-gray-600">
+						<%= t("user.dashboard.score_label", score: quiz.score, total: quiz.num_questions) %>
+					</div>
+				</div>
+			<% end %>
+		</div>
+	<% else %>
+		<div class="rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
+			<%= t("user.dashboard.empty_recent_quizzes") %>
+		</div>
+	<% end %>
+</section>

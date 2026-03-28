@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render "layouts/document_head",
+        page_title: content_for(:title) || t("app_name"),
+        head_content: safe_join([content_for(:head), render("shared/theme_toggle_script")].compact) %>
+    <meta http-equiv='Content-Security-Policy' content='upgrade-insecure-requests'>
+  </head>
+
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <%= render "shared/toasts" %>
+
+    <nav class="border-b border-gray-200 bg-white">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-5">
+          <%= link_to t("app_name"), user_root_path, class: "text-lg font-bold text-indigo-600" %>
+          <%= link_to t("user.nav.new_quiz"), new_user_quiz_path, class: "text-sm font-medium text-gray-600 transition hover:text-indigo-600" %>
+          <%= link_to t("user.nav.history"), user_history_path, class: "text-sm font-medium text-gray-600 transition hover:text-indigo-600" %>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <%= render "shared/language_selector", button_class: "flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20", menu_class: "absolute right-0 mt-2" %>
+          <span class="hidden text-sm text-gray-600 sm:inline"><%= current_user.name %></span>
+          <%= link_to t("nav.logout"), destroy_student_session_path,
+              data: { turbo_method: :delete },
+              class: "text-sm font-medium text-red-500 transition hover:text-red-600" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="mx-auto w-full max-w-5xl px-6 py-8">
+      <%= render "layouts/flash_messages" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

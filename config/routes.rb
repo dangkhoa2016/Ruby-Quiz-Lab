@@ -6,7 +6,10 @@ Rails.application.routes.draw do
   end
 
   devise_for :users, path: "admin/auth", controllers: { sessions: "admin/sessions" }
-  devise_for :students, class_name: "User", path: "user/auth", controllers: { sessions: "user/sessions" }
+  devise_for :students, class_name: "User", path: "user/auth", controllers: {
+    sessions: "user/sessions",
+    registrations: "user/registrations"
+  }
   
   namespace :admin do
     root "dashboard#index"

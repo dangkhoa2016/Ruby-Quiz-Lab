@@ -290,11 +290,118 @@ ja:
   home:
     index:
       title: RubyQuizLabへようこそ
+      badge: 学習者フローをすぐテストできます
+      badge_guest: ゲストモード
+      badge_student: 学習者モードで利用中です
+      badge_admin: 管理者でもクイズを試せます
+      subtitle: 新しい学習者アカウントを作成するか既存アカウントでログインして、ダッシュボードとクイズフローを確認してください。
+      student_sign_up: 学習者登録
+      student_sign_in: 学習者ログイン
+      primary_guest: アカウントを作成して開始
+      secondary_guest: 学習者ログイン
+      primary_member: 新しいテストを始める
+      secondary_student: 学習者ダッシュボードへ
+      secondary_admin: 管理画面へ戻る
+      card_title: ダッシュボードの最短テスト手順
+      card_body: もうデータベースにユーザーを手動作成する必要はありません。トップページからそのまま学習者フローに入れます。
+      logged_in_title: テストセッションの準備ができました
+      logged_in_body_student: 学習者としてログイン中です。すぐに新しいクイズを始めるか、ダッシュボードに戻って進捗を確認できます。
+      logged_in_body_admin: 管理者でログインしていても、アカウントを切り替えずに学習者と同じクイズフローをそのまま検証できます。
+      panel_eyebrow: アクセスモード
+      card_step_1_title: ステップ1
+      card_step_1_body: 未使用のメールアドレスで新しい学習者アカウントを登録します。
+      card_step_2_title: ステップ2
+      card_step_2_body: 登録後、そのまま学習者ダッシュボードへリダイレクトされます。
+      feature_1_title: すぐ開始
+      feature_1_body: トップページから簡単な設定を選ぶだけで、そのままクイズに入れます。
+      feature_2_title: ロール対応
+      feature_2_body: 学習者は通常フローを使い、管理者はログアウトせず同じ体験を確認できます。
+      feature_3_title: 結果が明確
+      feature_3_body: 提出後に正解、自分の回答、最終スコアをまとめて確認できます。
+      student_note: 標準の学習者フローで利用中です。クイズ統計は現在のアカウントに反映されます。
+      admin_note: これは管理者向けのプレビューモードです。クイズ生成から結果確認まで学習者体験を一通り検証できます。
 
   user:
+    auth:
+      sign_in_title: 学習者ログイン
+      sign_in_subtitle: ダッシュボードに入り、クイズを始めるためにログインしてください。
+      sign_in_button: ログイン
+      sign_up_title: 学習者アカウント登録
+      sign_up_subtitle: この画面から自己登録できるのは学習者アカウントのみです。
+      sign_up_button: 登録する
+      sign_in_link: ログインする
+      sign_up_link: 登録する
+      have_account: すでにアカウントをお持ちですか？
+      no_account: アカウントが必要ですか？
+      name_label: 氏名
+      name_placeholder: 山田 太郎
+      email_label: メールアドレス
+      email_placeholder: you@example.com
+      password_label: パスワード
+      password_placeholder: 6文字以上で入力してください
+      password_confirmation_label: パスワード確認
+      password_confirmation_placeholder: パスワードを再入力してください
+      preferred_locale_label: 希望言語
+      must_sign_in: 続行するには学習者または管理者アカウントでログインしてください。
+    nav:
+      new_quiz: 新しいクイズ
+      history: 履歴
     dashboard:
       title: マイダッシュボード
       welcome: "%{name}さん、ようこそ"
+      greeting: "%{name}さん、こんにちは！"
+      subtitle: 学習の進捗を確認し、新しいクイズを始めましょう。
+      start_quiz: 新しいクイズを始める
+      recent_quizzes: 最近のクイズ
+      recent_quizzes_hint: 最近受けたクイズ結果をすぐ確認できます。
+      empty_recent_quizzes: まだクイズを受けていません。
+      mixed_topic: 混合トピック
+      question_total: "%{count}問"
+      score_label: "スコア: %{score}/%{total}"
+    quizzes:
+      new_title: 新しいテストを作成
+      new_subtitle: 開始前にトピック、難易度、問題数を選択してください。
+      form_topic: トピック
+      form_level: 難易度
+      form_question_count: 問題数
+      any_topic: すべてのトピック
+      any_level: すべての難易度
+      launch: クイズを開始
+      launch_hint: 公開済み問題からすぐにクイズを生成します。管理者はこのフローで学習者体験を確認できます。
+      not_enough_questions: 条件に合う問題は %{count} 件しかなく、%{requested} 問のクイズを作成できません。
+      created_notice: 新しいクイズを作成しました。
+      owner_forbidden: このクイズにアクセスする権限がありません。
+      show_badge: 進行中のクイズ
+      show_title: 各問題に回答し、準備ができたら提出してください
+      show_subtitle: 回答は提出時に保存されます。時間切れになると、クイズはタイムアウト状態になります。
+      question_progress: "%{current} / %{total}問"
+      submit: クイズを提出
+      submit_hint: 提出前に回答を確認してください。提出後にスコアと正解を確認できます。
+      time_remaining: 残り時間
+      result_title: クイズ結果
+      result_subtitle: 総合スコア、正答率、各問題の回答内訳を確認できます。
+      submitted_notice: クイズを提出しました。
+      time_expired: このクイズは時間切れです。
+      score_label: スコア
+      accuracy_label: 正答率
+      duration_label: 所要時間
+      topic_label: トピック
+      level_label: 難易度
+      restart: 別のクイズを作成
+      correct_answer: 正解
+      your_answer: あなたの回答
+      unanswered: 未回答
+      correct: 正解
+      incorrect: 不正解
+      timed_out_badge: 時間切れ
+      levels:
+        easy: 初級
+        medium: 中級
+        hard: 上級
+    stats:
+      total_quizzes: 受験回数
+      average_score: 平均スコア
+      accuracy: 正答率
   shared:
     language_name: 日本語
     language_flag: "\U0001F1EF\U0001F1F5"
