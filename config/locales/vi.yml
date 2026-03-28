@@ -387,6 +387,12 @@ vi:
     quizzes:
       new_title: Tạo bài test mới
       new_subtitle: Chọn chủ đề, độ khó và số lượng câu hỏi trước khi bắt đầu.
+      feature_translations_title: Bản dịch song song
+      feature_translations_body: Mỗi câu hỏi đều có tab VI, EN, JA để bạn đổi bản dịch ngay trong lúc làm bài.
+      feature_explanations_title: Giải thích sau khi nộp
+      feature_explanations_body: Ở trang kết quả, bạn có thể bấm mở explanation để hiểu vì sao đáp án đó đúng.
+      feature_focus_title: Học tập tập trung
+      feature_focus_body: Giao diện ưu tiên đọc nhanh, chọn đáp án rõ ràng và theo dõi tiến độ dễ hơn trên cả desktop lẫn mobile.
       form_topic: Chủ đề
       form_level: Độ khó
       form_question_count: Số câu hỏi
@@ -394,18 +400,26 @@ vi:
       any_level: Mọi mức độ
       launch: Bắt đầu làm bài
       launch_hint: Quiz sẽ được tạo ngay với câu hỏi đã xuất bản. Admin có thể dùng flow này để tự kiểm thử trải nghiệm học viên.
+      translation_panel_title: Chế độ đa ngôn ngữ
+      translation_panel_body: Dropdown ngôn ngữ toàn website vẫn hoạt động như cũ. Bên trong từng câu hỏi, bạn có thể xem nhanh bản dịch VI, EN, JA mà không rời khỏi bài làm.
       not_enough_questions: Chỉ có %{count} câu phù hợp, chưa đủ để tạo bài gồm %{requested} câu.
       created_notice: Đã tạo bài quiz mới.
       owner_forbidden: Bạn không có quyền truy cập bài quiz này.
       show_badge: Bài đang làm
       show_title: Trả lời từng câu và nộp khi hoàn tất
       show_subtitle: Hệ thống lưu đáp án sau khi bạn nộp bài. Nếu hết giờ, bài sẽ được chuyển sang trạng thái timeout.
+      show_translation_hint: Dùng tab ngôn ngữ trong từng câu để so sánh bản dịch, còn ngôn ngữ giao diện chung của website vẫn giữ theo lựa chọn hiện tại của bạn.
+      show_translation_tip: Bạn có thể đổi qua lại giữa VI, EN và JA để đọc cùng một câu hỏi theo ngôn ngữ phù hợp nhất.
       question_progress: "Câu %{current}/%{total}"
       submit: Nộp bài
       submit_hint: Kiểm tra lại đáp án trước khi nộp. Sau khi nộp, bạn sẽ xem được điểm số và đáp án đúng.
       time_remaining: Thời gian còn lại
       result_title: Kết quả bài test
       result_subtitle: Xem nhanh tổng điểm, độ chính xác và đối chiếu đáp án cho từng câu.
+      result_translation_hint: Bạn có thể chuyển tab VI, EN, JA ở từng câu để xem lại đề, đáp án và phần giải thích dưới đúng bản dịch mong muốn.
+      result_review_hint: Mở tab ngôn ngữ để đối chiếu đề bài, đáp án bạn chọn và đáp án đúng trong từng bản dịch.
+      result_explanation_toggle: Bấm để mở phần giải thích chi tiết.
+      result_explanation_cta: Xem giải thích
       submitted_notice: Đã nộp bài thành công.
       time_expired: Bài quiz đã hết thời gian làm bài.
       score_label: Điểm số

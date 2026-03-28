@@ -50,4 +50,33 @@ RSpec.describe ApplicationHelper, type: :helper do
       expect(crumbs).to eq([])
     end
   end
+
+  describe '#quiz_locale_tab_state' do
+    it 'uses the current locale when it is available in the quiz tabs' do
+      quiz = build_stubbed(:quiz, locale: 'ja')
+
+      I18n.with_locale(:en) do
+        state = helper.quiz_locale_tab_state(quiz)
+
+        expect(state[:locales]).to include('vi', 'en', 'ja')
+        expect(state[:active_locale]).to eq('en')
+        expect(state[:active_tab_index]).to eq(state[:locales].index('en'))
+      end
+    end
+
+    it 'falls back to the quiz locale when the current locale is unavailable' do
+      quiz = build_stubbed(:quiz, locale: 'ja')
+
+      allow(I18n).to receive(:available_locales).and_return(%i[vi ja])
+      allow(I18n).to receive(:locale).and_return(:en)
+
+      state = helper.quiz_locale_tab_state(quiz)
+
+      expect(state).to eq(
+        locales: %w[vi ja],
+        active_locale: 'ja',
+        active_tab_index: 1
+      )
+    end
+  end
 end

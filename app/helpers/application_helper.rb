@@ -123,4 +123,20 @@ module ApplicationHelper
   def locale_flag(locale)
     I18n.t("shared.language_flag", locale: locale, default: "🌐")
   end
+
+  def locale_badge_label(locale)
+    locale.to_s.upcase
+  end
+
+  def quiz_locale_tab_state(quiz)
+    locales = I18n.available_locales.map(&:to_s)
+    fallback_locale = quiz&.locale.presence || I18n.default_locale.to_s
+    active_locale = locales.include?(I18n.locale.to_s) ? I18n.locale.to_s : fallback_locale.to_s
+
+    {
+      locales: locales,
+      active_locale: active_locale,
+      active_tab_index: locales.index(active_locale) || 0
+    }
+  end
 end

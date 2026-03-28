@@ -1,0 +1,30 @@
+<% locales ||= Array(local_assigns[:locales]).presence || [I18n.locale.to_s] %>
+<% active_locale ||= local_assigns[:active_locale].presence || locales.first %>
+<% prefix ||= local_assigns[:prefix].presence || "quiz-explanation" %>
+<% explanations ||= local_assigns[:explanations].presence || { active_locale => local_assigns[:explanation] }.compact %>
+<% has_any_explanation = explanations.values.any?(&:present?) %>
+
+<div
+  data-controller="quiz-explanation"
+  data-quiz-explanation-prefix-value="<%= prefix %>"
+  data-quiz-explanation-locales-value="<%= locales.to_json %>"
+  data-quiz-explanation-active-locale-value="<%= active_locale %>"
+  data-quiz-explanation-explanations-value="<%= explanations.to_json %>">
+  <details class="group mt-4 overflow-hidden rounded-2xl border border-sky-200 bg-white/90 shadow-sm dark:border-sky-500/30 dark:bg-slate-900/80 <%= 'hidden' unless has_any_explanation %>" data-quiz-explanation-target="container">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <span class="flex items-start gap-3">
+        <span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
+          <%= ui_icon("check-circle", classes: "h-4.5 w-4.5") %>
+        </span>
+        <span>
+          <span class="block text-xs uppercase tracking-[0.18em] text-sky-700 dark:text-sky-300"><%= t("user.quizzes.correct_answer_explanation") %></span>
+          <span class="mt-1 block text-sm text-slate-700 dark:text-slate-300"><%= t("user.quizzes.result_explanation_toggle") %></span>
+        </span>
+      </span>
+      <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-sky-800 transition group-open:bg-sky-700 group-open:text-white dark:bg-sky-500/15 dark:text-sky-300 dark:group-open:bg-sky-400 dark:group-open:text-slate-950"><%= t("user.quizzes.result_explanation_cta") %></span>
+    </summary>
+    <div class="border-t border-sky-200 px-4 py-4 text-sm leading-7 text-slate-800 dark:border-sky-500/30 dark:text-slate-200">
+      <p data-quiz-explanation-target="body"><%= explanations[active_locale] %></p>
+    </div>
+  </details>
+</div>

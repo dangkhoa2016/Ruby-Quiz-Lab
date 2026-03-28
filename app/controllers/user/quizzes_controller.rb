@@ -134,7 +134,11 @@ class User::QuizzesController < ApplicationController
   end
 
   def set_quiz
-    @quiz = Quiz.includes(:topic, quiz_questions: :question, user_answers: []).find(params[:id])
+    @quiz = Quiz.includes(
+      :topic,
+      :user_answers,
+      quiz_questions: { question: [:translations, { answers: :translations }] }
+    ).find(params[:id])
   end
 
   def authorize_quiz_access!
@@ -177,20 +181,31 @@ class User::QuizzesController < ApplicationController
   end
 
   def question_snapshot(question, locale)
-    answers = question.answers.active.map do |answer|
+    snapshot_locales = I18n.available_locales.map(&:to_s)
+    active_answers = question.answers.active.to_a
+    localized_content = snapshot_locales.index_with do |snapshot_locale|
       {
-        "id" => answer.id,
-        "text" => answer.text_for(locale)
+        "title" => question.title_for(snapshot_locale),
+        "description" => question.description_for(snapshot_locale),
+        "text" => question.text_for(snapshot_locale),
+        "explanation" => question.explanation_for(snapshot_locale),
+        "answers" => active_answers.map do |answer|
+          {
+            "id" => answer.id,
+            "text" => answer.text_for(snapshot_locale)
+          }
+        end
       }
     end
 
     {
-      "title" => question.title_for(locale),
-      "description" => question.description_for(locale),
-      "text" => question.text_for(locale),
-      "explanation" => question.explanation_for(locale),
-      "answers" => answers,
-      "correct_answer_id" => question.answers.active.find(&:is_correct).id
+      "title" => localized_content.dig(locale.to_s, "title"),
+      "description" => localized_content.dig(locale.to_s, "description"),
+      "text" => localized_content.dig(locale.to_s, "text"),
+      "explanation" => localized_content.dig(locale.to_s, "explanation"),
+      "answers" => localized_content.dig(locale.to_s, "answers"),
+      "localized_content" => localized_content,
+      "correct_answer_id" => active_answers.find(&:is_correct).id
     }
   end
 

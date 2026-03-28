@@ -1,0 +1,17 @@
+<% article_class = local_assigns[:article_class].presence || "rounded-[1.5rem] border border-sky-100 bg-white/85 px-5 py-4 shadow-sm backdrop-blur" %>
+<% icon_wrapper_class = local_assigns[:icon_wrapper_class].presence || "mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-700" %>
+<% title_class = local_assigns[:title_class].presence || "text-xs font-semibold uppercase tracking-[0.18em] text-sky-700" %>
+<% message_class = local_assigns[:message_class].presence || "mt-2 text-sm leading-7 text-slate-600" %>
+
+<article class="<%= article_class %> <%= local_assigns[:extra_class] %>">
+  <div class="flex items-start gap-3">
+    <span class="<%= icon_wrapper_class %>">
+      <%= ui_icon("information-circle", classes: "h-5 w-5") %>
+    </span>
+
+    <div>
+      <p class="<%= title_class %>"><%= title %></p>
+      <p class="<%= message_class %>"><%= message %></p>
+    </div>
+  </div>
+</article>

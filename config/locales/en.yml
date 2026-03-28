@@ -387,6 +387,12 @@ en:
     quizzes:
       new_title: Create a new test
       new_subtitle: Choose the topic, difficulty, and question count before starting.
+      feature_translations_title: Side-by-side translations
+      feature_translations_body: Each question now includes VI, EN, and JA tabs so learners can compare translations while answering.
+      feature_explanations_title: Post-quiz explanations
+      feature_explanations_body: On the result page, learners can expand the explanation panel to understand why the correct answer works.
+      feature_focus_title: Focused study flow
+      feature_focus_body: The layout is designed for faster reading, clearer answer selection, and easier progress tracking on desktop and mobile.
       form_topic: Topic
       form_level: Difficulty
       form_question_count: Question count
@@ -394,18 +400,26 @@ en:
       any_level: Any difficulty
       launch: Start quiz
       launch_hint: The quiz is generated immediately from published questions. Admins can use this flow to preview the student experience.
+      translation_panel_title: Multilingual mode
+      translation_panel_body: The global website language switcher stays unchanged. Inside each question, learners can quickly inspect the VI, EN, and JA versions without leaving the quiz.
       not_enough_questions: Only %{count} matching questions are available, which is not enough for a %{requested}-question quiz.
       created_notice: A new quiz has been created.
       owner_forbidden: You are not allowed to access this quiz.
       show_badge: Quiz in progress
       show_title: Answer each question and submit when ready
       show_subtitle: Answers are saved when you submit. If time runs out, the quiz moves to a timed out state.
+      show_translation_hint: Use the language tabs inside each question to compare translations, while the overall site language still follows your current selection.
+      show_translation_tip: Switch between VI, EN, and JA whenever you want to read the same question in a different language.
       question_progress: "Question %{current}/%{total}"
       submit: Submit quiz
       submit_hint: Review your answers before submitting. After that, you can inspect the score and correct answers.
       time_remaining: Time remaining
       result_title: Quiz result
       result_subtitle: Review the overall score, accuracy, and the answer breakdown for each question.
+      result_translation_hint: Switch the VI, EN, and JA tabs on each question to review the prompt, answer choices, and explanation in the translation you want.
+      result_review_hint: Use the language tabs to compare the prompt, your answer, and the correct answer in each translation.
+      result_explanation_toggle: Click to reveal the detailed explanation.
+      result_explanation_cta: View explanation
       submitted_notice: Quiz submitted successfully.
       time_expired: This quiz has run out of time.
       score_label: Score

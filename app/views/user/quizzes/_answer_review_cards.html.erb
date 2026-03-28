@@ -1,0 +1,10 @@
+<dl class="mt-5 grid gap-3 text-sm text-slate-800 dark:text-slate-200 sm:grid-cols-2">
+  <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/80">
+    <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400"><%= t("user.quizzes.your_answer") %></dt>
+    <dd class="mt-2 leading-7 text-slate-900 dark:text-slate-100"><%= selected_answer ? selected_answer["text"] : t("user.quizzes.unanswered") %></dd>
+  </div>
+  <div class="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/80">
+    <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400"><%= t("user.quizzes.correct_answer") %></dt>
+    <dd class="mt-2 leading-7 text-slate-900 dark:text-slate-100"><%= correct_answer ? correct_answer["text"] : t("user.quizzes.unanswered") %></dd>
+  </div>
+</dl>

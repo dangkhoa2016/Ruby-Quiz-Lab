@@ -388,6 +388,12 @@ ja:
     quizzes:
       new_title: 新しいテストを作成
       new_subtitle: 開始前にトピック、難易度、問題数を選択してください。
+      feature_translations_title: 翻訳タブ対応
+      feature_translations_body: 各問題で VI、EN、JA のタブを切り替えながら、翻訳を見比べて回答できます。
+      feature_explanations_title: 提出後の解説
+      feature_explanations_body: 結果ページでは explanation を開いて、なぜその答えが正解なのか確認できます。
+      feature_focus_title: 集中しやすい構成
+      feature_focus_body: 読みやすさ、回答のしやすさ、進捗確認のしやすさを重視したレイアウトです。
       form_topic: トピック
       form_level: 難易度
       form_question_count: 問題数
@@ -395,18 +401,26 @@ ja:
       any_level: すべての難易度
       launch: クイズを開始
       launch_hint: 公開済み問題からすぐにクイズを生成します。管理者はこのフローで学習者体験を確認できます。
+      translation_panel_title: 多言語モード
+      translation_panel_body: サイト全体の言語切替はそのまま維持されます。各問題の中では VI、EN、JA の訳をすぐ見比べられます。
       not_enough_questions: 条件に合う問題は %{count} 件しかなく、%{requested} 問のクイズを作成できません。
       created_notice: 新しいクイズを作成しました。
       owner_forbidden: このクイズにアクセスする権限がありません。
       show_badge: 進行中のクイズ
       show_title: 各問題に回答し、準備ができたら提出してください
       show_subtitle: 回答は提出時に保存されます。時間切れになると、クイズはタイムアウト状態になります。
+      show_translation_hint: 各問題の言語タブで翻訳を比較できます。サイト全体の表示言語は、現在の選択のまま維持されます。
+      show_translation_tip: 同じ問題を VI、EN、JA で読み比べたいときは、いつでもタブを切り替えてください。
       question_progress: "%{current} / %{total}問"
       submit: クイズを提出
       submit_hint: 提出前に回答を確認してください。提出後にスコアと正解を確認できます。
       time_remaining: 残り時間
       result_title: クイズ結果
       result_subtitle: 総合スコア、正答率、各問題の回答内訳を確認できます。
+      result_translation_hint: 各問題で VI、EN、JA タブを切り替えると、問題文、選択肢、解説を希望する翻訳で確認できます。
+      result_review_hint: 言語タブを使って、問題文と自分の回答、正解をそれぞれの翻訳で見比べてください。
+      result_explanation_toggle: クリックして詳しい解説を表示します。
+      result_explanation_cta: 解説を見る
       submitted_notice: クイズを提出しました。
       time_expired: このクイズは時間切れです。
       score_label: スコア

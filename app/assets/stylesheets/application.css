@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.quiz-display-title {
+	font-family: "Noto Serif", "Noto Serif JP", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+	font-feature-settings: "kern" 1;
+	text-wrap: balance;
+}
