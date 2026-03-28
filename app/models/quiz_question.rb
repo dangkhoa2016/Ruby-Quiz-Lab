@@ -11,6 +11,18 @@ class QuizQuestion < ApplicationRecord
     question_snapshot["text"]
   end
 
+  def snapshot_title
+    question_snapshot["title"]
+  end
+
+  def snapshot_description
+    question_snapshot["description"]
+  end
+
+  def snapshot_explanation
+    question_snapshot["explanation"]
+  end
+
   def snapshot_answers
     question_snapshot["answers"]
   end

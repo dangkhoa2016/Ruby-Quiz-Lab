@@ -140,13 +140,16 @@ class Admin::QuestionsController < Admin::BaseController
   end
 
   def question_params
+    translated_question_keys = Question.translated_param_keys
+    translated_answer_keys = Answer.translated_param_keys
+
     raw = params.require(:question).permit(
       :topic_id,
       :level,
       :status,
       :correct_index,
-      :text_vi, :text_en, :text_ja,
-      answers_attributes: [:id, :text_vi, :text_en, :text_ja, :is_correct]
+      *translated_question_keys,
+      answers_attributes: [:id, *translated_answer_keys, :is_correct]
     )
 
     correct_index = raw.delete(:correct_index).to_s

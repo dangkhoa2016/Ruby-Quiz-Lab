@@ -185,7 +185,10 @@ class User::QuizzesController < ApplicationController
     end
 
     {
+      "title" => question.title_for(locale),
+      "description" => question.description_for(locale),
       "text" => question.text_for(locale),
+      "explanation" => question.explanation_for(locale),
       "answers" => answers,
       "correct_answer_id" => question.answers.active.find(&:is_correct).id
     }

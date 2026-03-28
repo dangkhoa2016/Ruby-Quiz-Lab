@@ -166,8 +166,14 @@ vi:
         topic_loading_message: Đang tải chủ đề...
         level_label: Độ khó
         status_label: Trạng thái
+        question_title_label: Tiêu đề câu hỏi
+        question_title_placeholder: Tiêu đề bằng %{lang}
+        question_description_label: Mô tả câu hỏi
+        question_description_placeholder: Mô tả bằng %{lang}
         question_text_label: Nội dung câu hỏi
         question_placeholder: Câu hỏi bằng %{lang}
+        question_explanation_label: Giải thích đáp án đúng
+        question_explanation_placeholder: Giải thích vì sao đáp án đúng là đúng bằng %{lang}
         answers_label: Đáp án (chọn 1 đáp án đúng)
         answer_number: Đáp án %{num}
         mark_as_correct: Đánh dấu là đúng
@@ -201,7 +207,10 @@ vi:
         archive: Lưu trữ
         update_status: Cập nhật TT ▾
       publish_blockers:
+        missing_question_titles: Thiếu tiêu đề câu hỏi ở một hoặc nhiều ngôn ngữ
+        missing_question_descriptions: Thiếu mô tả câu hỏi ở một hoặc nhiều ngôn ngữ
         missing_question_translations: Thiếu nội dung câu hỏi ở một hoặc nhiều ngôn ngữ
+        missing_question_explanations: Thiếu phần giải thích đáp án đúng ở một hoặc nhiều ngôn ngữ
         insufficient_answers: Cần ít nhất 4 đáp án
         missing_answer_translations: Có đáp án bị thiếu nội dung ở một hoặc nhiều ngôn ngữ
         missing_correct_answer: Chưa chọn đáp án đúng
@@ -406,6 +415,7 @@ vi:
       level_label: Độ khó
       restart: Tạo bài khác
       correct_answer: Đáp án đúng
+      correct_answer_explanation: Giải thích đáp án đúng
       your_answer: Câu bạn chọn
       unanswered: Chưa trả lời
       correct: Đúng

@@ -99,7 +99,10 @@ class ImportQuestionsService
       {
         "topic_slug" => row["topic_slug"],
         "level"      => row["level"],
+        "title"      => localized_csv_value(row, "title"),
+        "description" => localized_csv_value(row, "description"),
         "text"       => { "vi" => row["text_vi"], "en" => row["text_en"], "ja" => row["text_ja"] },
+        "explanation" => localized_csv_value(row, "explanation"),
         "answers"    => (1..4).map do |i|
           {
             "id"      => i,
@@ -133,7 +136,10 @@ class ImportQuestionsService
       raise ArgumentError, I18n.t("admin.question.messages.import_topic_not_found", slug: slug)
     end
 
+    question_title = normalized_text(row["title"] || row[:title])
+    question_description = normalized_text(row["description"] || row[:description])
     question_text = normalized_text(row["text"])
+    question_explanation = normalized_text(row["explanation"] || row[:explanation])
     answers = row["answers"] || row[:answers]
     unless answers.is_a?(Array)
       raise ArgumentError, I18n.t("admin.question.messages.import_json_answers_array")
@@ -162,9 +168,18 @@ class ImportQuestionsService
     Question.new(
       topic:              topic,
       level:              row["level"],
+      title_vi:           question_title["vi"],
+      title_en:           question_title["en"],
+      title_ja:           question_title["ja"],
+      description_vi:     question_description["vi"],
+      description_en:     question_description["en"],
+      description_ja:     question_description["ja"],
       text_vi:            question_text["vi"],
       text_en:            question_text["en"],
       text_ja:            question_text["ja"],
+      explanation_vi:     question_explanation["vi"],
+      explanation_en:     question_explanation["en"],
+      explanation_ja:     question_explanation["ja"],
       answers_attributes: answers_attributes,
       status:             :draft,
       created_by_user:    @admin
@@ -191,6 +206,14 @@ class ImportQuestionsService
       "vi" => vi.presence || fallback,
       "en" => en.presence || fallback,
       "ja" => ja.presence || fallback
+    }
+  end
+
+  def localized_csv_value(row, prefix)
+    {
+      "vi" => row["#{prefix}_vi"],
+      "en" => row["#{prefix}_en"],
+      "ja" => row["#{prefix}_ja"]
     }
   end
 
@@ -257,21 +280,24 @@ class ImportQuestionsService
     {
       topic_id: question.topic_id || question.topic&.id,
       level: question.level.to_s,
-      text: localized_text_signature(question),
+      title: localized_attribute_signature(question, :title),
+      description: localized_attribute_signature(question, :description),
+      text: localized_attribute_signature(question, :text),
+      explanation: localized_attribute_signature(question, :explanation),
       answers: answer_signatures(question)
     }
   end
 
-  def localized_text_signature(record)
+  def localized_attribute_signature(record, attribute)
     available_locales.map do |locale|
-      normalize_signature_value(record.public_send("text_#{locale}"))
+      normalize_signature_value(record.public_send("#{attribute}_#{locale}"))
     end
   end
 
   def answer_signatures(question)
     question.answers.reject(&:marked_for_destruction?).map do |answer|
       [
-        localized_text_signature(answer),
+        localized_attribute_signature(answer, :text),
         ActiveModel::Type::Boolean.new.cast(answer.is_correct)
       ]
     end.sort

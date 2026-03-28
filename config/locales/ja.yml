@@ -167,8 +167,14 @@ ja:
         topic_loading_message: トピックを読み込み中...
         level_label: 難易度 (レベル)
         status_label: ステータス
+        question_title_label: 問題タイトル
+        question_title_placeholder: "%{lang} でのタイトル"
+        question_description_label: 問題の説明
+        question_description_placeholder: "%{lang} での説明"
         question_text_label: 問題文
         question_placeholder: "%{lang} での問題文"
+        question_explanation_label: 正解の解説
+        question_explanation_placeholder: "%{lang} で正解理由を説明"
         answers_label: 回答 (正解を1つ選択)
         answer_number: 回答 %{num}
         mark_as_correct: 正解としてマーク
@@ -202,7 +208,10 @@ ja:
         archive: アーカイブ
         update_status: ステータスを変更 ▾
       publish_blockers:
+        missing_question_titles: 1つ以上の言語で問題タイトルが不足しています
+        missing_question_descriptions: 1つ以上の言語で問題説明が不足しています
         missing_question_translations: 1つ以上の言語で問題文が不足しています
+        missing_question_explanations: 1つ以上の言語で正解の解説が不足しています
         insufficient_answers: 回答は少なくとも4つ必要です
         missing_answer_translations: 1つ以上の回答で言語テキストが不足しています
         missing_correct_answer: 正解が選択されていません
@@ -407,6 +416,7 @@ ja:
       level_label: 難易度
       restart: 別のクイズを作成
       correct_answer: 正解
+      correct_answer_explanation: 正解の理由
       your_answer: あなたの回答
       unanswered: 未回答
       correct: 正解

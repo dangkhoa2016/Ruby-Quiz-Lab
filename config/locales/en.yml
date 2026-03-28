@@ -166,8 +166,14 @@ en:
         topic_loading_message: Loading topics...
         level_label: Level
         status_label: Status
+        question_title_label: Question Title
+        question_title_placeholder: Title in %{lang}
+        question_description_label: Question Description
+        question_description_placeholder: Description in %{lang}
         question_text_label: Question Text
         question_placeholder: Question in %{lang}
+        question_explanation_label: Correct Answer Explanation
+        question_explanation_placeholder: Explain why the correct answer is right in %{lang}
         answers_label: Answers (select 1 correct answer)
         answer_number: Answer %{num}
         mark_as_correct: Mark as correct
@@ -201,7 +207,10 @@ en:
         archive: Archive
         update_status: Update TT ▾
       publish_blockers:
+        missing_question_titles: Missing question title in one or more languages
+        missing_question_descriptions: Missing question description in one or more languages
         missing_question_translations: Missing question text in one or more languages
+        missing_question_explanations: Missing correct answer explanation in one or more languages
         insufficient_answers: At least 4 answers are required
         missing_answer_translations: One or more answers are missing text in one or more languages
         missing_correct_answer: A correct answer has not been selected
@@ -406,6 +415,7 @@ en:
       level_label: Difficulty
       restart: Create another quiz
       correct_answer: Correct answer
+      correct_answer_explanation: Why this answer is correct
       your_answer: Your answer
       unanswered: Not answered
       correct: Correct

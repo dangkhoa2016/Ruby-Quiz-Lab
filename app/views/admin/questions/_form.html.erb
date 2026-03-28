@@ -84,6 +84,32 @@
       <% active_locale = I18n.available_locales.include?(I18n.locale) ? I18n.locale : I18n.available_locales.first %>
       <% active_tab_index = I18n.available_locales.index(active_locale) || 0 %>
       <% tab_prefix = "question-form-locale" %>
+      <% localized_fields = [
+        {
+          attribute: "title",
+          label: t("admin.question.form.question_title_label"),
+          placeholder: t("admin.question.form.question_title_placeholder", lang: "%{lang}"),
+          rows: 2
+        },
+        {
+          attribute: "description",
+          label: t("admin.question.form.question_description_label"),
+          placeholder: t("admin.question.form.question_description_placeholder", lang: "%{lang}"),
+          rows: 3
+        },
+        {
+          attribute: "text",
+          label: t("admin.question.form.question_text_label"),
+          placeholder: t("admin.question.form.question_placeholder", lang: "%{lang}"),
+          rows: 3
+        },
+        {
+          attribute: "explanation",
+          label: t("admin.question.form.question_explanation_label"),
+          placeholder: t("admin.question.form.question_explanation_placeholder", lang: "%{lang}"),
+          rows: 4
+        }
+      ] %>
 
       <% correct_idx = question.answers.to_a.index(&:is_correct) || 0 %>
       
@@ -102,21 +128,22 @@
             <div id="<%= tab_prefix %>-tab-panel-<%= index %>" class="<%= index == active_tab_index ? 'block' : 'hidden' %>">
               
               <%# Question Input %>
-              <div class="mb-8">
-                <%= f.label "text_#{locale}", class: "mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-gray-100" do %>
-                  <%= t("admin.question.form.question_text_label") %>
-                  <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500 dark:bg-gray-700/80 dark:text-gray-300">(<%= locale_name %>)</span>
-                <% end %>
-                <div class="relative">
-                  <div class="absolute top-3 left-3 text-gray-400 dark:text-gray-500">
-                    <%= ui_icon("question-mark-circle", classes: "w-5 h-5") %>
+              <div class="mb-8 space-y-5">
+                <% localized_fields.each do |field| %>
+                  <% accessor = "#{field[:attribute]}_#{locale}" %>
+                  <% value = question.public_send("#{field[:attribute]}_for", locale) %>
+                  <div>
+                    <%= f.label accessor, class: "mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-gray-100" do %>
+                      <%= field[:label] %>
+                      <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500 dark:bg-gray-700/80 dark:text-gray-300">(<%= locale_name %>)</span>
+                    <% end %>
+                    <%= f.text_area accessor,
+                      value: value,
+                      placeholder: format(field[:placeholder], lang: locale_name),
+                      rows: field[:rows],
+                      class: ui_textarea_class("bg-white dark:bg-gray-800") %>
                   </div>
-                  <%= f.text_area "text_#{locale}",
-                    value: question.text_for(locale),
-                        placeholder: t("admin.question.form.question_placeholder", lang: locale_name),
-                        rows: 3,
-                        class: ui_textarea_class("py-3 pl-10 bg-white dark:bg-gray-800") %>
-                </div>
+                <% end %>
               </div>
 
               <%# Answers Section %>

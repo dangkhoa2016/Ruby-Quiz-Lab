@@ -12,10 +12,25 @@ RSpec.describe ImportQuestionsService do
     {
       'topic_slug' => topic.slug,
       'level' => 'easy',
+      'title' => {
+        'vi' => 'Phep cong co ban',
+        'en' => 'Basic addition',
+        'ja' => '基本の足し算'
+      },
+      'description' => {
+        'vi' => 'Chon dap an dung cho phep tinh co ban.',
+        'en' => 'Choose the correct answer for the basic math prompt.',
+        'ja' => '基本的な計算に対する正しい答えを選んでください。'
+      },
       'text' => {
         'vi' => '2+2 bằng bao nhiêu?',
         'en' => '2+2=?',
         'ja' => '2+2=?'
+      },
+      'explanation' => {
+        'vi' => '2 cong 2 bang 4.',
+        'en' => 'Two plus two equals four.',
+        'ja' => '2 足す 2 は 4 です。'
       },
       'answers' => [
         {
@@ -82,7 +97,10 @@ RSpec.describe ImportQuestionsService do
       q = Question.order(:id).first
       expect(q.topic).to eq(topic)
       expect(q.level).to eq('easy')
+      expect(q.title_en).to eq('Basic addition')
+      expect(q.description_vi).to eq('Chon dap an dung cho phep tinh co ban.')
       expect(q.text_en).to eq('2+3=?')
+      expect(q.explanation_en).to eq('Two plus three equals five, so 5 is correct.')
       expect(q.answers.count).to eq(4)
 
       # Verify the file is deleted
@@ -99,7 +117,10 @@ RSpec.describe ImportQuestionsService do
       q = Question.order(:id).first
       expect(q.topic).to eq(topic)
       expect(q.level).to eq('easy')
+      expect(q.title_vi).to eq('Phep cong co ban')
+      expect(q.description_en).to eq('Choose the correct answer for the basic math prompt.')
       expect(q.text_en).to eq('2+2=?')
+      expect(q.explanation_ja).to eq('2 足す 2 は 4 です。')
       expect(q.answers.count).to eq(4)
 
       expect(File.exist?(temp_csv_path)).to be_falsey
@@ -163,7 +184,7 @@ RSpec.describe ImportQuestionsService do
 
     it 'returns validation errors when required fields are missing' do
       payload = [valid_json_question.deep_dup]
-      payload.first.delete('text')
+      payload.first.delete('title')
       write_temp_json(payload)
 
       result = ImportQuestionsService.call(temp_json_path, 'json', admin)
@@ -181,7 +202,10 @@ RSpec.describe ImportQuestionsService do
 
     it 'fills missing locale values from the available text fallback' do
       payload = [valid_json_question.deep_dup]
+      payload.first['title'] = { 'vi' => 'Chi co tieu de tieng Viet' }
+      payload.first['description'] = { 'vi' => 'Chi co mo ta tieng Viet' }
       payload.first['text'] = { 'vi' => 'Chi co tieng Viet' }
+      payload.first['explanation'] = { 'vi' => 'Chi co giai thich tieng Viet' }
       payload.first['answers'].each_with_index do |answer, index|
         answer['text'] = { 'vi' => "Lua chon #{index + 1}" }
       end
@@ -191,9 +215,13 @@ RSpec.describe ImportQuestionsService do
 
       expect(result.success_count).to eq(1)
       question = Question.order(:id).last
+      expect(question.title_vi).to eq('Chi co tieu de tieng Viet')
+      expect(question.title_en).to eq('Chi co tieu de tieng Viet')
+      expect(question.description_ja).to eq('Chi co mo ta tieng Viet')
       expect(question.text_vi).to eq('Chi co tieng Viet')
       expect(question.text_en).to eq('Chi co tieng Viet')
       expect(question.text_ja).to eq('Chi co tieng Viet')
+      expect(question.explanation_en).to eq('Chi co giai thich tieng Viet')
       expect(question.answers.first.text_vi).to eq('Lua chon 1')
       expect(question.answers.first.text_en).to eq('Lua chon 1')
       expect(question.answers.first.text_ja).to eq('Lua chon 1')
@@ -266,9 +294,18 @@ RSpec.describe ImportQuestionsService do
     it 'calls progress hooks for validating and saving stages' do
       payload = 3.times.map do |index|
         valid_json_question.deep_dup.tap do |row|
+          row['title']['vi'] = "Tieu de #{index + 1}"
+          row['title']['en'] = "Title #{index + 1}"
+          row['title']['ja'] = "タイトル #{index + 1}"
+          row['description']['vi'] = "Mo ta #{index + 1}"
+          row['description']['en'] = "Description #{index + 1}"
+          row['description']['ja'] = "説明 #{index + 1}"
           row['text']['vi'] = "Cau hoi #{index + 1}"
           row['text']['en'] = "Question #{index + 1}"
           row['text']['ja'] = "質問 #{index + 1}"
+          row['explanation']['vi'] = "Giai thich #{index + 1}"
+          row['explanation']['en'] = "Explanation #{index + 1}"
+          row['explanation']['ja'] = "解説 #{index + 1}"
         end
       end
       write_temp_json(payload)

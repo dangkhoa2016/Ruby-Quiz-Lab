@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_22_113000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_28_060000) do
   create_table "activity_logs", force: :cascade do |t|
     t.integer "admin_id"
     t.datetime "created_at", null: false
@@ -83,9 +83,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_22_113000) do
 
   create_table "question_translations", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.text "description"
+    t.text "explanation"
     t.string "locale", null: false
     t.integer "question_id", null: false
     t.string "text"
+    t.string "title"
     t.datetime "updated_at", null: false
     t.index ["locale"], name: "index_question_translations_on_locale"
     t.index ["question_id", "locale"], name: "index_question_translations_on_question_id_and_locale", unique: true

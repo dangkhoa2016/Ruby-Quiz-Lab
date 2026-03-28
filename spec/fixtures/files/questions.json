@@ -2,10 +2,25 @@
   {
     "topic_slug": "ruby-core",
     "level": "easy",
+    "title": {
+      "vi": "Phep cong co ban",
+      "en": "Basic addition",
+      "ja": "基本の足し算"
+    },
+    "description": {
+      "vi": "Chon dap an dung cho phep tinh co ban.",
+      "en": "Choose the correct answer for the basic math prompt.",
+      "ja": "基本的な計算に対する正しい答えを選んでください。"
+    },
     "text": {
       "vi": "2+3=?",
       "en": "2+3=?",
       "ja": "2+3=?"
+    },
+    "explanation": {
+      "vi": "2 cong 3 bang 5 nen dap an dung la 5.",
+      "en": "Two plus three equals five, so 5 is correct.",
+      "ja": "2 足す 3 は 5 なので、5 が正解です。"
     },
     "answers": [
       {
@@ -33,10 +48,25 @@
   {
     "topic_slug": "ruby-core",
     "level": "medium",
+    "title": {
+      "vi": "Phep tru co ban",
+      "en": "Basic subtraction",
+      "ja": "基本の引き算"
+    },
+    "description": {
+      "vi": "Xac dinh ket qua chinh xac cua phep tru.",
+      "en": "Determine the correct subtraction result.",
+      "ja": "正しい引き算の結果を選んでください。"
+    },
     "text": {
       "vi": "10-4=?",
       "en": "10-4=?",
       "ja": "10-4=?"
+    },
+    "explanation": {
+      "vi": "10 tru 4 bang 6.",
+      "en": "Ten minus four equals six.",
+      "ja": "10 から 4 を引くと 6 です。"
     },
     "answers": [
       {
@@ -64,10 +94,25 @@
   {
     "topic_slug": "ruby-core",
     "level": "hard",
+    "title": {
+      "vi": "Phep nhan co ban",
+      "en": "Basic multiplication",
+      "ja": "基本の掛け算"
+    },
+    "description": {
+      "vi": "Nhan hai so va chon ket qua dung.",
+      "en": "Multiply the two numbers and choose the correct result.",
+      "ja": "2 つの数を掛けて正しい結果を選んでください。"
+    },
     "text": {
       "vi": "3*4=?",
       "en": "3*4=?",
       "ja": "3*4=?"
+    },
+    "explanation": {
+      "vi": "3 nhan 4 bang 12.",
+      "en": "Three multiplied by four equals twelve.",
+      "ja": "3 かける 4 は 12 です。"
     },
     "answers": [
       {

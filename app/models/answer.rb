@@ -1,4 +1,6 @@
 class Answer < ApplicationRecord
+  ANSWER_TRANSLATED_ATTRIBUTES = %i[text].freeze
+
   extend Mobility
   translates :text
 
@@ -6,6 +8,12 @@ class Answer < ApplicationRecord
   enum :status, { active: 0, inactive: 1 }
 
   validates :text, presence: true
+
+  def self.translated_param_keys(locales = I18n.available_locales)
+    locales.flat_map do |locale|
+      ANSWER_TRANSLATED_ATTRIBUTES.map { |attribute| :"#{attribute}_#{locale}" }
+    end
+  end
 
   def text_for(locale)
     if association(:translations).loaded?
