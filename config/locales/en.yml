@@ -299,7 +299,6 @@ en:
     index:
       title: Welcome to RubyQuizLab
       badge: Ready to start learning
-      badge_guest: For new visitors
       badge_student: You are learning with your own account
       badge_admin: You can preview the learner experience
       subtitle: Sign up or log in to start quizzes, review your results, and follow your learning progress with ease.
@@ -352,8 +351,9 @@ en:
       sign_in_title: Student Sign In
       sign_in_subtitle: Sign in to access your dashboard and start quizzes.
       sign_in_button: Sign In
+      sign_in_missing_fields: Please enter both email and password to sign in.
       sign_up_title: Create a Student Account
-      sign_up_subtitle: Only student accounts can be self-registered from this page.
+      sign_up_subtitle: Create your student account to save progress and start quizzes.
       sign_up_button: Sign Up
       sign_in_link: Sign in now
       sign_up_link: Sign up now
@@ -361,7 +361,7 @@ en:
       no_account: Need an account?
       name_label: Full name
       name_placeholder: Jane Doe
-      email_label: Email
+      email_label: Email address
       email_placeholder: you@example.com
       password_label: Password
       password_placeholder: At least 6 characters
@@ -449,6 +449,8 @@ en:
   shared:
     language_name: English
     language_flag: "\U0001F1EC\U0001F1E7"
+    links:
+      back_to_home: Back
     flash:
       notice_title: Success
       alert_title: Attention

@@ -1,0 +1,51 @@
+<%
+  current_resource_name = local_assigns[:resource_name] || resource_name
+  current_devise_mapping = local_assigns[:devise_mapping] || devise_mapping
+  current_controller_name = local_assigns[:current_controller_name] || controller_name
+
+  allow_sign_in = if local_assigns.key?(:allow_sign_in)
+    local_assigns[:allow_sign_in]
+  else
+    current_controller_name != "sessions"
+  end
+
+  allow_sign_up = if local_assigns.key?(:allow_sign_up)
+    local_assigns[:allow_sign_up]
+  else
+    current_devise_mapping.registerable? && current_controller_name != "registrations"
+  end
+
+  allow_recoverable = if local_assigns.key?(:allow_recoverable)
+    local_assigns[:allow_recoverable]
+  else
+    current_devise_mapping.recoverable? && !%w[passwords registrations].include?(current_controller_name)
+  end
+
+  sign_in_prefix = local_assigns.key?(:sign_in_prefix) ? local_assigns[:sign_in_prefix] : nil
+  sign_up_prefix = local_assigns.key?(:sign_up_prefix) ? local_assigns[:sign_up_prefix] : t("user.auth.no_account")
+  recoverable_prefix = local_assigns.key?(:recoverable_prefix) ? local_assigns[:recoverable_prefix] : ""
+  sign_in_label = local_assigns.key?(:sign_in_label) ? local_assigns[:sign_in_label] : t("devise.shared.links.sign_in")
+  sign_up_label = local_assigns.key?(:sign_up_label) ? local_assigns[:sign_up_label] : t("devise.shared.links.sign_up")
+  recoverable_label = local_assigns.key?(:recoverable_label) ? local_assigns[:recoverable_label] : t("devise.shared.links.forgot_your_password")
+%>
+
+<% if allow_sign_in %>
+  <div class="ruby-inline-links !justify-center">
+    <span><%= sign_in_prefix %></span>
+    <%= link_to sign_in_label, new_session_path(current_resource_name), class: "ruby-text-link" %>
+  </div>
+<% end %>
+
+<% if allow_sign_up %>
+  <div class="ruby-inline-links">
+    <span><%= sign_up_prefix %></span>
+    <%= link_to sign_up_label, new_registration_path(current_resource_name), class: "ruby-text-link" %>
+  </div>
+<% end %>
+
+<% if allow_recoverable %>
+  <div class="ruby-inline-links !justify-center">
+    <span><%= recoverable_prefix %></span>
+    <%= link_to recoverable_label, new_password_path(current_resource_name), class: "ruby-text-link" %>
+  </div>
+<% end %>

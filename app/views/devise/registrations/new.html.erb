@@ -1,0 +1,83 @@
+<%
+  student_scope = resource_name.to_sym == :student
+
+  feature_items = if student_scope
+    [
+      { title: t("home.index.guest_highlight_1_title"), body: t("home.index.guest_highlight_1_body") },
+      { title: t("home.index.guest_feature_4_title"), body: t("home.index.guest_feature_4_body") }
+    ]
+  else
+    [
+      { title: t("home.index.feature_2_title"), body: t("home.index.feature_2_body") },
+      { title: t("home.index.guest_highlight_2_title"), body: t("home.index.guest_highlight_2_body") }
+    ]
+  end
+
+  error_content = if resource.errors.any?
+    capture do
+%>
+  <ul class="space-y-1">
+    <% resource.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end
+  end
+
+  form_content = capture do
+%>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <div class="ruby-form-stack">
+      <div class="ruby-field-group">
+        <%= f.label :name, t("user.auth.name_label"), class: "ruby-field-label" %>
+        <%= f.text_field :name, autofocus: true, autocomplete: "name", class: "ruby-auth-input", placeholder: t("user.auth.name_placeholder") %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :email, t("user.auth.email_label"), class: "ruby-field-label" %>
+        <%= f.email_field :email, autocomplete: "email", class: "ruby-auth-input", placeholder: t("user.auth.email_placeholder", default: t("admin.auth.email_placeholder")) %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :preferred_locale, t("user.auth.preferred_locale_label"), class: "ruby-field-label" %>
+        <%= f.select :preferred_locale,
+            options_for_select(I18n.available_locales.map { |locale| [locale_display_name(locale), locale] }, resource.preferred_locale.presence || I18n.locale),
+            {},
+            class: "ruby-auth-select" %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :password, t("user.auth.password_label"), class: "ruby-field-label" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "ruby-auth-input", placeholder: t("user.auth.password_placeholder") %>
+        <% if @minimum_password_length %>
+          <p class="ruby-field-help"><%= t("devise.shared.minimum_password_length.other", count: @minimum_password_length) %></p>
+        <% end %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :password_confirmation, t("user.auth.password_confirmation_label"), class: "ruby-field-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "ruby-auth-input", placeholder: t("user.auth.password_confirmation_placeholder") %>
+      </div>
+
+      <%= f.submit t("devise.registrations.new.sign_up"), class: "ruby-cta ruby-cta--primary ruby-cta--block" %>
+    </div>
+  <% end %>
+<% end %>
+
+<% footer_content = render "devise/shared/links",
+  resource_name: resource_name,
+  devise_mapping: devise_mapping,
+  allow_sign_up: false,
+  allow_recoverable: devise_mapping.recoverable?,
+  sign_in_prefix: t("user.auth.have_account") %>
+
+<%= render "shared/auth_shell",
+  eyebrow: student_scope ? nil : t("home.index.badge_admin"),
+  title: student_scope ? t("home.index.title") : t("admin.layout.title"),
+  subtitle: student_scope ? t("home.index.guest_subtitle") : t("home.index.admin_note"),
+  card_title: student_scope ? t("user.auth.sign_up_title") : "#{t("admin.layout.title")} · #{t("devise.registrations.new.sign_up")}",
+  card_subtitle: student_scope ? t("user.auth.sign_up_subtitle") : t("home.index.logged_in_body_admin"),
+  feature_items: feature_items,
+  error_content: error_content,
+  form_content: form_content,
+  footer_content: footer_content %>

@@ -299,7 +299,6 @@ vi:
     index:
       title: Chào mừng đến với RubyQuizLab
       badge: Sẵn sàng bắt đầu học
-      badge_guest: Dành cho người mới
       badge_student: Bạn đang học với tài khoản của mình
       badge_admin: Bạn có thể xem trước trải nghiệm của học viên
       subtitle: Đăng ký hoặc đăng nhập để bắt đầu làm quiz, xem kết quả và theo dõi tiến độ học tập một cách dễ dàng.
@@ -352,8 +351,9 @@ vi:
       sign_in_title: Đăng nhập học viên
       sign_in_subtitle: Đăng nhập để vào dashboard và bắt đầu làm quiz.
       sign_in_button: Đăng nhập
+      sign_in_missing_fields: Vui lòng nhập đầy đủ thông tin cho việc đăng nhập.
       sign_up_title: Tạo tài khoản học viên
-      sign_up_subtitle: Chỉ tài khoản học viên có thể tự đăng ký từ giao diện này.
+      sign_up_subtitle: Tạo tài khoản học viên để lưu tiến độ và bắt đầu làm quiz.
       sign_up_button: Đăng ký
       sign_in_link: Đăng nhập ngay
       sign_up_link: Đăng ký ngay
@@ -361,7 +361,7 @@ vi:
       no_account: Chưa có tài khoản?
       name_label: Họ và tên
       name_placeholder: Nguyễn Văn A
-      email_label: Email
+      email_label: Địa chỉ email
       email_placeholder: ban@example.com
       password_label: Mật khẩu
       password_placeholder: Tối thiểu 6 ký tự
@@ -449,6 +449,8 @@ vi:
   shared:
     language_name: Tiếng Việt
     language_flag: "\U0001F1FB\U0001F1F3"
+    links:
+      back_to_home: Trở về
     flash:
       notice_title: Thành công
       alert_title: Cần lưu ý

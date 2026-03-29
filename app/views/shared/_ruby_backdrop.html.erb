@@ -1,0 +1,29 @@
+<div class="ruby-backdrop" aria-hidden="true">
+  <div class="ruby-backdrop__wash"></div>
+  <div class="ruby-backdrop__mesh ruby-backdrop__mesh--left"></div>
+  <div class="ruby-backdrop__mesh ruby-backdrop__mesh--right"></div>
+
+  <svg class="ruby-backdrop__svg <%= 'ruby-backdrop__svg--auth' if local_assigns[:variant] == :auth %>"
+       viewBox="0 0 720 720"
+       fill="none"
+       xmlns="http://www.w3.org/2000/svg">
+    <path d="M542 99C601 143 633 217 620 293C607 367 549 439 490 494C432 548 372 585 302 604C232 623 152 624 106 580C59 535 47 444 61 365C75 286 115 219 162 170C208 122 262 92 328 81C394 69 482 55 542 99Z"
+          fill="url(#rubyBlob)"></path>
+    <path d="M274 193C314 167 370 161 419 178C468 195 510 235 530 286C549 336 546 396 515 441C484 486 426 516 365 528C305 541 242 536 194 506C147 476 114 422 110 365C105 308 129 249 167 221C204 192 233 219 274 193Z"
+          stroke="rgba(255,255,255,0.72)"
+          stroke-width="16"></path>
+    <circle cx="506" cy="224" r="62" fill="rgba(255,255,255,0.28)"></circle>
+    <circle cx="233" cy="507" r="88" fill="rgba(255,255,255,0.16)"></circle>
+    <path d="M286 292H453" stroke="rgba(255,255,255,0.86)" stroke-width="22" stroke-linecap="round"></path>
+    <path d="M286 360H420" stroke="rgba(255,255,255,0.72)" stroke-width="22" stroke-linecap="round"></path>
+    <path d="M286 428H384" stroke="rgba(255,255,255,0.56)" stroke-width="22" stroke-linecap="round"></path>
+
+    <defs>
+      <linearGradient id="rubyBlob" x1="104" y1="116" x2="612" y2="581" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#FF8B7A"></stop>
+        <stop offset="0.52" stop-color="#CF2F2F"></stop>
+        <stop offset="1" stop-color="#7A1616"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>

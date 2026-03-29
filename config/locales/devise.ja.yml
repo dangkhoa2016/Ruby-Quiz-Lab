@@ -1,6 +1,17 @@
 # 追加の翻訳は https://github.com/heartcombo/devise/wiki/I18n を参照してください
 
 ja:
+  activerecord:
+    attributes:
+      user:
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード確認
+        remember_me: ログイン状態を保持する
+        name: 氏名
+        preferred_locale: 希望言語
+    models:
+      user: ユーザー
   devise:
     confirmations:
       confirmed: "メールアドレスを確認しました。"
@@ -31,12 +42,22 @@ ja:
       failure: "%{reason} のため、%{kind} アカウントで認証できませんでした。"
       success: "%{kind} アカウントで認証しました。"
     passwords:
+      edit:
+        change_my_password: "パスワードを変更する"
+        change_your_password: "新しいパスワードを設定"
+        confirm_new_password: "新しいパスワード（確認）"
+        new_password: "新しいパスワード"
+      new:
+        forgot_your_password: "パスワードをお忘れですか？"
+        send_me_reset_password_instructions: "パスワード再設定の案内を送る"
       no_token: "パスワード再設定メールからアクセスしない限り、このページにはアクセスできません。メールからアクセスしている場合は、記載された完全な URL を使用していることを確認してください。"
       send_instructions: "数分以内に、パスワード再設定のご案内をメールでお送りします。"
       send_paranoid_instructions: "入力したメールアドレスが登録されている場合、数分以内にパスワード再設定用リンクをメールでお送りします。"
       updated: "パスワードを変更しました。現在ログインしています。"
       updated_not_active: "パスワードを変更しました。"
     registrations:
+      new:
+        sign_up: "登録する"
       destroyed: "ご利用ありがとうございました。アカウントを削除しました。"
       signed_up: "登録が完了しました。"
       signed_up_but_inactive: "登録は完了しましたが、アカウントがまだ有効化されていないためログインできません。"
@@ -49,6 +70,18 @@ ja:
       signed_in: "ログインしました。"
       signed_out: "ログアウトしました。"
       already_signed_out: "ログアウトしました。"
+    shared:
+      links:
+        back: "戻る"
+        didn_t_receive_confirmation_instructions: "確認メールが届いていませんか？"
+        didn_t_receive_unlock_instructions: "ロック解除案内メールが届いていませんか？"
+        forgot_your_password: "パスワードをお忘れですか？"
+        sign_in: "ログイン"
+        sign_in_with_provider: "%{provider} でログイン"
+        sign_up: "登録する"
+      minimum_password_length:
+        one: "（最低 %{count} 文字）"
+        other: "（最低 %{count} 文字）"
     unlocks:
       send_instructions: "数分以内に、アカウントのロック解除方法をメールでお送りします。"
       send_paranoid_instructions: "アカウントが存在する場合、数分以内にロック解除方法を記載したメールをお送りします。"
