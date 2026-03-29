@@ -7,6 +7,7 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   around_action :switch_locale
+  before_action :configure_permitted_parameters, if: :devise_controller?
   helper_method :toast_messages
 
   def add_toast(message, type: :info, title: nil, now: false)
@@ -46,6 +47,11 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[name preferred_locale])
+    devise_parameter_sanitizer.permit(:account_update, keys: %i[name preferred_locale])
+  end
 
   def switch_locale(&action)
     locale = params[:locale] || session[:locale] || I18n.default_locale

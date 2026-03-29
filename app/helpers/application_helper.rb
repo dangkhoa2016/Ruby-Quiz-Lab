@@ -128,6 +128,37 @@ module ApplicationHelper
     locale.to_s.upcase
   end
 
+  def locale_switch_path(locale)
+    target_locale = locale.to_s
+    query_params = (request.query_parameters || {}).merge(locale: target_locale)
+
+    return url_for(query_params) if request.get?
+
+    return url_for(query_params) unless devise_controller?
+
+    case controller_name
+    when "sessions"
+      new_session_path(resource_name, locale: target_locale)
+    when "registrations"
+      new_registration_path(resource_name, locale: target_locale)
+    when "passwords"
+      if action_name == "update"
+        token = params.dig(resource_name, :reset_password_token).presence || params[:reset_password_token].presence
+        edit_password_path(resource_name, reset_password_token: token, locale: target_locale)
+      else
+        new_password_path(resource_name, locale: target_locale)
+      end
+    when "confirmations"
+      new_confirmation_path(resource_name, locale: target_locale)
+    when "unlocks"
+      new_unlock_path(resource_name, locale: target_locale)
+    else
+      root_path(locale: target_locale)
+    end
+  rescue ActionController::UrlGenerationError, NoMethodError
+    root_path(locale: target_locale)
+  end
+
   def quiz_locale_tab_state(quiz)
     locales = I18n.available_locales.map(&:to_s)
     fallback_locale = quiz&.locale.presence || I18n.default_locale.to_s

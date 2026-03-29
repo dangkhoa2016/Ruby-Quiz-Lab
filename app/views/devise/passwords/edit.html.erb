@@ -1,0 +1,60 @@
+<%
+  student_scope = resource_name.to_sym == :student
+
+  feature_items = [
+    { title: t("home.index.feature_1_title"), body: t("home.index.feature_1_body") },
+    { title: t("home.index.feature_3_title"), body: t("home.index.feature_3_body") }
+  ]
+
+  error_content = if resource.errors.any?
+    capture do
+%>
+  <ul class="space-y-1">
+    <% resource.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end
+  end
+
+  form_content = capture do
+%>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+    <%= f.hidden_field :reset_password_token %>
+
+    <div class="ruby-form-stack">
+      <div class="ruby-field-group">
+        <%= f.label :password, t("devise.passwords.edit.new_password"), class: "ruby-field-label" %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "ruby-auth-input", placeholder: t("user.auth.password_placeholder") %>
+        <% if @minimum_password_length %>
+          <p class="ruby-field-help"><%= t("devise.shared.minimum_password_length.other", count: @minimum_password_length) %></p>
+        <% end %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :password_confirmation, t("devise.passwords.edit.confirm_new_password"), class: "ruby-field-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "ruby-auth-input", placeholder: t("user.auth.password_confirmation_placeholder") %>
+      </div>
+
+      <%= f.submit t("devise.passwords.edit.change_my_password"), class: "ruby-cta ruby-cta--primary ruby-cta--block" %>
+    </div>
+  <% end %>
+<% end %>
+
+<% footer_content = render "devise/shared/links",
+  resource_name: resource_name,
+  devise_mapping: devise_mapping,
+  allow_recoverable: false,
+  allow_sign_up: devise_mapping.registerable? && student_scope,
+  sign_up_prefix: t("user.auth.no_account") %>
+
+<%= render "shared/auth_shell",
+  eyebrow: student_scope ? t("home.index.guest_eyebrow") : t("home.index.badge_admin"),
+  title: student_scope ? t("home.index.title") : t("admin.layout.title"),
+  subtitle: student_scope ? t("home.index.guest_subtitle") : t("home.index.admin_note"),
+  card_title: t("devise.passwords.edit.change_your_password"),
+  card_subtitle: t("devise.passwords.edit.change_my_password"),
+  feature_items: feature_items,
+  error_content: error_content,
+  form_content: form_content,
+  footer_content: footer_content %>

@@ -1,56 +1,61 @@
-<section class="relative w-full overflow-hidden px-4 pb-12 pt-2 sm:px-6 lg:px-8">
-	<div class="absolute inset-0 -z-20 bg-[linear-gradient(180deg,_#fffaf1_0%,_#f8fafc_38%,_#eef2ff_100%)] dark:bg-[linear-gradient(180deg,_#0f172a_0%,_#111827_48%,_#1e1b4b_100%)]"></div>
-	<div class="absolute inset-x-0 top-10 -z-10 h-64 bg-[radial-gradient(circle_at_left,_rgba(251,191,36,0.22),_transparent_40%),radial-gradient(circle_at_right,_rgba(59,130,246,0.18),_transparent_38%)] dark:bg-[radial-gradient(circle_at_left,_rgba(245,158,11,0.15),_transparent_40%),radial-gradient(circle_at_right,_rgba(99,102,241,0.18),_transparent_40%)]"></div>
+<section class="ruby-stage ruby-stage--home">
+	<%= render "shared/ruby_backdrop", variant: :home %>
 
-	<div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
-		<div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,24rem)] xl:gap-8">
-			<div class="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_28px_90px_-34px_rgba(15,23,42,0.28)] backdrop-blur sm:p-8 xl:p-10 dark:border-slate-700/80 dark:bg-slate-900/75">
-				<div class="absolute -left-12 top-10 h-40 w-40 rounded-full bg-amber-200/60 blur-3xl dark:bg-amber-300/10"></div>
-				<div class="absolute right-0 top-0 h-48 w-48 rounded-full bg-indigo-200/50 blur-3xl dark:bg-indigo-400/10"></div>
+	<div class="ruby-shell">
+		<div class="ruby-shell__grid">
+			<div class="ruby-panel ruby-glass ruby-hero-card">
+				<p class="ruby-eyebrow"><%= t("home.index.guest_eyebrow") %></p>
+				<h1 class="quiz-display-title ruby-hero-title"><%= t("home.index.title") %></h1>
+				<p class="ruby-lead"><%= t("home.index.guest_subtitle") %></p>
 
-				<div class="relative mt-6 max-w-3xl">
-					<p class="text-sm font-semibold uppercase tracking-[0.28em] text-amber-600 dark:text-amber-300"><%= t("home.index.guest_eyebrow") %></p>
-					<h1 class="quiz-display-title mt-4 max-w-[12ch] text-[clamp(2.75rem,9vw,5.25rem)] font-semibold leading-[0.92] tracking-tight text-slate-950 sm:max-w-[11ch] lg:max-w-[12ch] dark:text-slate-50"><%= t("home.index.title") %></h1>
-					<p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300"><%= t("home.index.guest_subtitle") %></p>
+				<div class="ruby-button-row">
+					<%= link_to t("home.index.primary_guest"), new_student_registration_path, class: "ruby-cta ruby-cta--primary" %>
+					<%= link_to t("home.index.secondary_guest"), new_student_session_path, class: "ruby-cta ruby-cta--secondary" %>
 				</div>
 
-				<div class="relative mt-8 flex flex-col gap-4 md:flex-row md:flex-wrap">
-					<%= link_to t("home.index.primary_guest"), new_student_registration_path,
-						class: ui_button_class(:primary, extra: "min-w-[13rem] rounded-2xl px-6 py-3 text-base shadow-lg shadow-indigo-500/25") %>
-					<%= link_to t("home.index.secondary_guest"), new_student_session_path,
-						class: ui_button_class(:secondary, extra: "min-w-[13rem] rounded-2xl px-6 py-3 text-base border-slate-300 bg-white/90 dark:border-slate-600 dark:bg-slate-800/90") %>
-				</div>
-
-				<div class="relative mt-10 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
-					<div class="rounded-[1.5rem] border border-white/80 bg-white/78 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-800/78">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.feature_1_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.feature_1_body") %></p>
+				<div class="ruby-stat-grid">
+					<div class="ruby-stat-card">
+						<p class="ruby-stat-card__title"><%= t("home.index.feature_1_title") %></p>
+						<p class="ruby-stat-card__body"><%= t("home.index.feature_1_body") %></p>
 					</div>
-					<div class="rounded-[1.5rem] border border-white/80 bg-white/78 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-800/78">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.feature_2_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.feature_2_body") %></p>
+					<div class="ruby-stat-card">
+						<p class="ruby-stat-card__title"><%= t("home.index.feature_2_title") %></p>
+						<p class="ruby-stat-card__body"><%= t("home.index.feature_2_body") %></p>
 					</div>
-					<div class="rounded-[1.5rem] border border-white/80 bg-white/78 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-800/78">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.feature_3_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.feature_3_body") %></p>
+					<div class="ruby-stat-card">
+						<p class="ruby-stat-card__title"><%= t("home.index.feature_3_title") %></p>
+						<p class="ruby-stat-card__body"><%= t("home.index.feature_3_body") %></p>
 					</div>
-					<div class="rounded-[1.5rem] border border-white/80 bg-white/78 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-800/78">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.guest_feature_4_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.guest_feature_4_body") %></p>
+					<div class="ruby-stat-card">
+						<p class="ruby-stat-card__title"><%= t("home.index.guest_feature_4_title") %></p>
+						<p class="ruby-stat-card__body"><%= t("home.index.guest_feature_4_body") %></p>
 					</div>
 				</div>
 			</div>
 
-			<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-1 xl:self-stretch">
-					<div class="rounded-[1.5rem] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/75 xl:min-h-[13rem]">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.guest_highlight_1_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.guest_highlight_1_body") %></p>
-					</div>
-					<div class="rounded-[1.5rem] border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/75 xl:min-h-[13rem]">
-						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-300"><%= t("home.index.guest_highlight_2_title") %></p>
-						<p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300"><%= t("home.index.guest_highlight_2_body") %></p>
+			<div class="ruby-column">
+				<div class="ruby-panel ruby-panel--accent ruby-note-card">
+					<h2 class="ruby-note-card__title mt-5"><%= t("home.index.card_title") %></h2>
+					<p class="ruby-note-card__body"><%= t("home.index.card_body") %></p>
+
+					<div class="ruby-status-list">
+						<div class="ruby-status-card">
+							<p class="ruby-status-card__title"><%= t("home.index.guest_highlight_1_title") %></p>
+							<p class="ruby-status-card__body"><%= t("home.index.guest_highlight_1_body") %></p>
+						</div>
+						<div class="ruby-status-card">
+							<p class="ruby-status-card__title"><%= t("home.index.guest_highlight_2_title") %></p>
+							<p class="ruby-status-card__body"><%= t("home.index.guest_highlight_2_body") %></p>
+						</div>
 					</div>
 				</div>
+
+				<div class="ruby-panel ruby-glass ruby-highlight-card">
+					<p class="ruby-stat-card__title"><%= t("home.index.badge") %></p>
+					<h3 class="ruby-highlight-card__title mt-3"><%= t("home.index.subtitle") %></h3>
+					<p class="ruby-highlight-card__body"><%= t("home.index.guest_subtitle") %></p>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

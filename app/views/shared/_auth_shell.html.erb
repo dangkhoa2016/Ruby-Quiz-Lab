@@ -1,0 +1,63 @@
+<section class="ruby-stage">
+  <%= render "shared/ruby_backdrop", variant: :auth %>
+
+  <% support_items = Array(feature_items) %>
+
+  <div class="ruby-shell">
+    <div class="ruby-shell__grid ruby-shell__grid--auth">
+      <aside class="ruby-panel ruby-glass ruby-auth-aside hidden lg:block">
+        <% if local_assigns[:eyebrow].present? %>
+          <p class="ruby-eyebrow"><%= eyebrow %></p>
+        <% end %>
+
+        <h1 class="ruby-editorial-title ruby-auth-heading"><%= title %></h1>
+
+        <% if local_assigns[:subtitle].present? %>
+          <p class="ruby-lead"><%= subtitle %></p>
+        <% end %>
+
+        <% if support_items.any? %>
+          <div class="ruby-support-grid">
+            <% support_items.each do |item| %>
+              <div class="ruby-feature-card">
+                <p class="ruby-feature-card__title"><%= item.fetch(:title) %></p>
+                <p class="ruby-feature-card__body"><%= item.fetch(:body) %></p>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </aside>
+
+      <div class="ruby-panel ruby-glass ruby-auth-card">
+        <% if local_assigns[:card_title].present? %>
+          <h2 class="ruby-section-title"><%= card_title %></h2>
+        <% end %>
+
+        <% if local_assigns[:card_subtitle].present? %>
+          <p class="ruby-lead"><%= card_subtitle %></p>
+        <% end %>
+
+        <% if support_items.any? %>
+          <div class="mb-6 mt-6 grid gap-3 sm:grid-cols-2 lg:hidden">
+            <% support_items.first(2).each do |item| %>
+              <div class="ruby-feature-card">
+                <p class="ruby-feature-card__title"><%= item.fetch(:title) %></p>
+                <p class="ruby-feature-card__body"><%= item.fetch(:body) %></p>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if local_assigns[:error_content].present? %>
+          <div class="ruby-error-box mt-6"><%= error_content %></div>
+        <% end %>
+
+        <%= form_content %>
+
+        <% if local_assigns[:footer_content].present? %>
+          <div class="ruby-auth-footer"><%= footer_content %></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

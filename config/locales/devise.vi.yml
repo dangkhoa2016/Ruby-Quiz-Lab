@@ -17,8 +17,10 @@ vi:
         last_sign_in_at: Đăng nhập lần cuối
         last_sign_in_ip: Địa chỉ IP đăng nhập lần cuối
         locked_at: Khoá lúc
+        name: Họ và tên
         password: Mật khẩu
         password_confirmation: Xác nhận mật khẩu
+        preferred_locale: Ngôn ngữ ưu tiên
         remember_created_at: Ghi nhớ được lưu lúc
         remember_me: Ghi nhớ đăng nhập
         reset_password_sent_at: Yêu cầu đặt lại mật khẩu gửi lúc
@@ -39,10 +41,10 @@ vi:
     failure:
       already_authenticated: Bạn đã đăng nhập.
       inactive: Tài khoản của bạn chưa được kích hoạt.
-      invalid: Tài khoản hay mật khẩu %{authentication_keys} không hợp lệ
+      invalid: Địa chỉ email hoặc mật khẩu không hợp lệ.
       last_attempt: Bạn còn một lần thử đăng nhập nữa trước khi tài khoản của bạn bị khóa.
       locked: Tài khoản của bạn đã bị khóa.
-      not_found_in_database: Tài khoản hay mật khẩu %{authentication_keys} không hợp lệ
+      not_found_in_database: Địa chỉ email hoặc mật khẩu không hợp lệ.
       timeout: Phiên làm việc của bạn đã kết thúc, bạn cần đăng nhập lại để tiếp tục.
       unauthenticated: Bạn cần phải đăng nhập hoặc đăng ký trước khi tiếp tục.
       unconfirmed: Bạn cần phải xác nhận tài khoản trước khi tiếp tục.

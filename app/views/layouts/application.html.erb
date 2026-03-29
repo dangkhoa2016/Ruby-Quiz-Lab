@@ -6,17 +6,72 @@
         head_content: safe_join([content_for(:head), render("shared/theme_toggle_script")].compact) %>
   </head>
 
-  <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200">
-    <%= render "shared/toasts" %>
-    <%= render 'shared/flash' %>
+  <% marketing_surface = controller_path == "home" && action_name == "index" %>
+  <% auth_surface = devise_controller? %>
+  <% immersive_surface = marketing_surface || auth_surface %>
 
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-white text-gray-900 transition-colors duration-200 dark:bg-gray-900 dark:text-gray-100 <%= 'overflow-x-hidden' if immersive_surface %>">
+    <%= render "shared/toasts" %>
+
+    <% if immersive_surface %>
+      <header class="fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6 lg:px-8">
+        <div class="ruby-floating-nav mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-3">
+          <%= link_to root_path, class: "ruby-brand-lockup" do %>
+            <span class="ruby-brand-mark">Rb</span>
+            <span>RubyQuizLab</span>
+          <% end %>
+
+          <% unless current_student.present? || current_user.present? %>
+            <nav class="ruby-nav-actions">
+              <% if auth_surface %>
+                <%= link_to root_path,
+                    class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
+                    aria: { label: t("shared.links.back_to_home", default: t("devise.shared.links.back")) },
+                    title: t("shared.links.back_to_home", default: t("devise.shared.links.back")) do %>
+                  <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("home", classes: "h-4 w-4") %></span>
+                  <span class="ruby-nav-link__label"><%= t("shared.links.back_to_home", default: t("devise.shared.links.back")) %></span>
+                <% end %>
+              <% end %>
+
+              <%= link_to new_student_session_path,
+                  class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
+                  aria: { label: t("nav.login") },
+                  title: t("nav.login") do %>
+                <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("user-login", classes: "h-4 w-4") %></span>
+                <span class="ruby-nav-link__label"><%= t("nav.login") %></span>
+              <% end %>
+
+              <%= link_to new_student_registration_path,
+                  class: "ruby-cta ruby-cta--primary ruby-cta--compact ruby-cta--with-icon",
+                  aria: { label: t("nav.register") },
+                  title: t("nav.register") do %>
+                <span class="ruby-cta__icon" aria-hidden="true"><%= ui_icon("user-plus", classes: "h-4 w-4") %></span>
+                <span class="ruby-cta__label"><%= t("nav.register") %></span>
+              <% end %>
+            </nav>
+          <% end %>
+        </div>
+      </header>
+    <% end %>
+
+    <main class="<%= if immersive_surface
+      marketing_surface ? 'ruby-main ruby-main--marketing' : 'ruby-main ruby-main--immersive'
+    else
+      'container mx-auto mt-28 flex px-5'
+    end %>">
+      <% if immersive_surface %>
+        <%= render "shared/flash", immersive_surface: true %>
+      <% end %>
+
       <%= yield %>
     </main>
 
+    <% unless immersive_surface %>
+      <%= render "shared/flash", immersive_surface: false %>
+    <% end %>
+
     <div class="fixed bottom-4 left-4 z-50">
-              <!-- Language Selector -->
-              <%= render "shared/language_selector" %>
+      <%= render "shared/language_selector" %>
     </div>
 
     <div class="fixed bottom-4 right-4 z-50">

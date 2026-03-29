@@ -4,7 +4,7 @@
   </button>
   <div class="<%= local_assigns[:menu_class] || 'absolute bottom-full left-0 mb-2' %> w-40 origin-bottom-left bg-white dark:bg-gray-800 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none invisible opacity-0 scale-95 transition-all duration-150 z-[100] pb-1 pt-1">
     <% I18n.available_locales.each do |loc| %>
-      <%= link_to url_for(request.query_parameters.merge(locale: loc)), class: "flex items-center px-4 py-2 text-sm #{I18n.locale == loc ? 'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'} transition-colors" do %>
+      <%= link_to locale_switch_path(loc), class: "flex items-center px-4 py-2 text-sm #{I18n.locale == loc ? 'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'} transition-colors" do %>
         <span class="mr-2 text-base"><%= locale_flag(loc) %></span> <%= locale_display_name(loc) %>
       <% end %>
     <% end %>

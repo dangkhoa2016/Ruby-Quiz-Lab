@@ -300,7 +300,6 @@ ja:
     index:
       title: RubyQuizLabへようこそ
       badge: 学習を始める準備ができています
-      badge_guest: はじめての方へ
       badge_student: ご自身のアカウントで学習中です
       badge_admin: 学習者の画面を確認できます
       subtitle: 登録またはログインして、クイズを始め、結果を確認し、学習の進み具合をわかりやすく追えます。
@@ -353,8 +352,9 @@ ja:
       sign_in_title: 学習者ログイン
       sign_in_subtitle: ダッシュボードに入り、クイズを始めるためにログインしてください。
       sign_in_button: ログイン
+      sign_in_missing_fields: ログインするにはメールアドレスとパスワードを入力してください。
       sign_up_title: 学習者アカウント登録
-      sign_up_subtitle: この画面から自己登録できるのは学習者アカウントのみです。
+      sign_up_subtitle: 学習者アカウントを作成して、進み具合を保存しながらクイズを始めましょう。
       sign_up_button: 登録する
       sign_in_link: ログインする
       sign_up_link: 登録する
@@ -450,6 +450,8 @@ ja:
   shared:
     language_name: 日本語
     language_flag: "\U0001F1EF\U0001F1F5"
+    links:
+      back_to_home: ホームへ戻る
     flash:
       notice_title: 完了
       alert_title: ご確認ください
