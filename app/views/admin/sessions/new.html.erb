@@ -1,35 +1,78 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8 bg-white dark:bg-gray-800 p-8 rounded-lg shadow">
-    <div>
-      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-gray-100">
-        <%= t("admin.layout.title") %> - <%= t("admin.auth.login") %>
-      </h2>
-    </div>
-    
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
-      <div class="rounded-md shadow-sm -space-y-px">
-        <div>
-          <%= f.label :email, class: "sr-only" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-t-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: t("admin.auth.email_placeholder") %>
-        </div>
-        <div>
-          <%= f.label :password, class: "sr-only" %>
-          <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-gray-100 rounded-b-md focus:outline-none focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:z-10 sm:text-sm", placeholder: t("admin.auth.password_placeholder") %>
-        </div>
+<%
+  feature_items = [
+    { title: t("admin.auth.panel.overview_title"), body: t("admin.auth.panel.overview_body") },
+    { title: t("admin.auth.panel.review_title"), body: t("admin.auth.panel.review_body") }
+  ]
+
+  error_content = if resource.errors.any?
+    capture do
+%>
+  <ul class="space-y-1">
+    <% resource.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end
+  end
+
+  form_content = capture do
+%>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="ruby-form-stack">
+      <div class="ruby-field-group">
+        <%= f.label :email, t("activerecord.attributes.user.email"), class: "ruby-field-label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "ruby-auth-input ruby-auth-input--admin", placeholder: t("admin.auth.email_placeholder") %>
+      </div>
+
+      <div class="ruby-field-group">
+        <%= f.label :password, t("activerecord.attributes.user.password"), class: "ruby-field-label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "ruby-auth-input ruby-auth-input--admin", placeholder: t("admin.auth.password_placeholder") %>
       </div>
 
       <% if devise_mapping.rememberable? %>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center">
-            <%= f.check_box :remember_me, class: "h-4 w-4 text-indigo-600 dark:text-indigo-500 focus:ring-indigo-500 dark:focus:ring-indigo-400 border-gray-300 dark:border-gray-600 rounded" %>
-            <%= f.label :remember_me, class: "ml-2 block text-sm text-gray-900 dark:text-gray-100" %>
-          </div>
-        </div>
+        <label class="ruby-check-row">
+          <%= f.check_box :remember_me %>
+          <span><%= t("activerecord.attributes.user.remember_me", default: "Remember me") %></span>
+        </label>
       <% end %>
 
-      <div>
-        <%= f.submit t("admin.auth.sign_in"), class: ui_button_class(:primary, extra: "w-full py-2") %>
-      </div>
+      <%= f.submit t("admin.auth.sign_in"), class: "ruby-cta ruby-cta--admin ruby-cta--block" %>
+    </div>
+  <% end %>
+<% end %>
+
+<% aside_content = capture do %>
+  <div class="ruby-admin-aside__header">
+    <p class="ruby-eyebrow ruby-eyebrow--admin"><%= t("admin.auth.panel.badge") %></p>
+    <h1 class="ruby-editorial-title ruby-auth-heading"><%= t("admin.auth.panel.title") %></h1>
+    <p class="ruby-lead"><%= t("admin.auth.panel.subtitle") %></p>
+  </div>
+
+  <div class="ruby-admin-aside__grid">
+    <% feature_items.each_with_index do |item, index| %>
+      <article class="ruby-admin-aside__card">
+        <p class="ruby-admin-aside__card-index"><%= format("%02d", index + 1) %></p>
+        <p class="ruby-admin-aside__card-title"><%= item.fetch(:title) %></p>
+        <p class="ruby-admin-aside__card-body"><%= item.fetch(:body) %></p>
+      </article>
     <% end %>
   </div>
-</div>
+<% end %>
+
+<% footer_content = render "devise/shared/links",
+  resource_name: resource_name,
+  devise_mapping: devise_mapping,
+  allow_sign_up: false %>
+
+<%= render "shared/auth_shell",
+  aside_content: aside_content,
+  aside_class: "ruby-auth-aside--admin",
+  card_class: "ruby-auth-card--admin",
+  support_card_class: "ruby-feature-card--admin",
+  title: t("admin.layout.title"),
+  card_title: t("admin.auth.card_title"),
+  card_subtitle: t("admin.auth.sign_in_subtitle"),
+  feature_items: feature_items,
+  error_content: error_content,
+  form_content: form_content,
+  footer_content: footer_content %>
