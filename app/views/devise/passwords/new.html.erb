@@ -8,8 +8,8 @@
     ]
   else
     [
-      { title: t("home.index.feature_2_title"), body: t("home.index.feature_2_body") },
-      { title: t("home.index.feature_3_title"), body: t("home.index.feature_3_body") }
+      { title: t("admin.auth.password_reset.panel.delivery_title"), body: t("admin.auth.password_reset.panel.delivery_body") },
+      { title: t("admin.auth.password_reset.panel.access_title"), body: t("admin.auth.password_reset.panel.access_body") }
     ]
   end
 
@@ -30,26 +30,55 @@
     <div class="ruby-form-stack">
       <div class="ruby-field-group">
         <%= f.label :email, t("activerecord.attributes.user.email"), class: "ruby-field-label" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "ruby-auth-input", placeholder: t("user.auth.email_placeholder", default: t("admin.auth.email_placeholder")) %>
+        <%= f.email_field :email,
+            autofocus: true,
+            autocomplete: "email",
+            class: student_scope ? "ruby-auth-input" : "ruby-auth-input ruby-auth-input--admin",
+            placeholder: t("user.auth.email_placeholder", default: t("admin.auth.email_placeholder")) %>
       </div>
 
-      <%= f.submit t("devise.passwords.new.send_me_reset_password_instructions"), class: "ruby-cta ruby-cta--primary ruby-cta--block" %>
+      <%= f.submit t("devise.passwords.new.send_me_reset_password_instructions"), class: student_scope ? "ruby-cta ruby-cta--primary ruby-cta--block" : "ruby-cta ruby-cta--admin ruby-cta--block" %>
     </div>
   <% end %>
 <% end %>
+
+<% aside_content = unless student_scope
+  capture do %>
+    <div class="ruby-admin-aside__header">
+      <p class="ruby-eyebrow ruby-eyebrow--admin"><%= t("admin.auth.password_reset.panel.badge") %></p>
+      <h1 class="ruby-editorial-title ruby-auth-heading"><%= t("admin.auth.password_reset.panel.title") %></h1>
+      <p class="ruby-lead"><%= t("admin.auth.password_reset.panel.subtitle") %></p>
+    </div>
+
+    <div class="ruby-admin-aside__grid">
+      <% feature_items.each_with_index do |item, index| %>
+        <article class="ruby-admin-aside__card">
+          <p class="ruby-admin-aside__card-index"><%= format("%02d", index + 1) %></p>
+          <p class="ruby-admin-aside__card-title"><%= item.fetch(:title) %></p>
+          <p class="ruby-admin-aside__card-body"><%= item.fetch(:body) %></p>
+        </article>
+      <% end %>
+    </div>
+  <% end
+end %>
 
 <% footer_content = render "devise/shared/links",
   resource_name: resource_name,
   devise_mapping: devise_mapping,
   allow_recoverable: false,
+  allow_sign_up: devise_mapping.registerable? && student_scope,
   sign_up_prefix: t("user.auth.no_account") %>
 
 <%= render "shared/auth_shell",
-  eyebrow: student_scope ? t("home.index.guest_eyebrow") : t("home.index.badge_admin"),
+  aside_content: aside_content,
+  aside_class: ("ruby-auth-aside--admin" unless student_scope),
+  card_class: ("ruby-auth-card--admin" unless student_scope),
+  support_card_class: ("ruby-feature-card--admin" unless student_scope),
+  eyebrow: student_scope ? t("home.index.guest_eyebrow") : nil,
   title: student_scope ? t("home.index.title") : t("admin.layout.title"),
-  subtitle: student_scope ? t("home.index.guest_subtitle") : t("home.index.admin_note"),
-  card_title: t("devise.passwords.new.forgot_your_password"),
-  card_subtitle: t("devise.passwords.new.send_me_reset_password_instructions"),
+  subtitle: student_scope ? t("home.index.guest_subtitle") : nil,
+  card_title: student_scope ? t("devise.passwords.new.forgot_your_password") : t("admin.auth.password_reset.card_title"),
+  card_subtitle: student_scope ? t("devise.passwords.new.send_me_reset_password_instructions") : t("admin.auth.password_reset.card_subtitle"),
   feature_items: feature_items,
   error_content: error_content,
   form_content: form_content,

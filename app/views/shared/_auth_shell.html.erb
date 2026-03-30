@@ -2,33 +2,40 @@
   <%= render "shared/ruby_backdrop", variant: :auth %>
 
   <% support_items = Array(feature_items) %>
+  <% aside_classes = ["ruby-panel", "ruby-glass", "ruby-auth-aside", "hidden", "lg:block", local_assigns[:aside_class]].compact.join(" ") %>
+  <% card_classes = ["ruby-panel", "ruby-glass", "ruby-auth-card", local_assigns[:card_class]].compact.join(" ") %>
+  <% support_card_classes = ["ruby-feature-card", local_assigns[:support_card_class]].compact.join(" ") %>
 
   <div class="ruby-shell">
     <div class="ruby-shell__grid ruby-shell__grid--auth">
-      <aside class="ruby-panel ruby-glass ruby-auth-aside hidden lg:block">
-        <% if local_assigns[:eyebrow].present? %>
-          <p class="ruby-eyebrow"><%= eyebrow %></p>
-        <% end %>
+      <aside class="<%= aside_classes %>">
+        <% if local_assigns[:aside_content].present? %>
+          <%= aside_content %>
+        <% else %>
+          <% if local_assigns[:eyebrow].present? %>
+            <p class="ruby-eyebrow <%= local_assigns[:eyebrow_class] %>"><%= eyebrow %></p>
+          <% end %>
 
-        <h1 class="ruby-editorial-title ruby-auth-heading"><%= title %></h1>
+          <h1 class="ruby-editorial-title ruby-auth-heading"><%= title %></h1>
 
-        <% if local_assigns[:subtitle].present? %>
-          <p class="ruby-lead"><%= subtitle %></p>
-        <% end %>
+          <% if local_assigns[:subtitle].present? %>
+            <p class="ruby-lead"><%= subtitle %></p>
+          <% end %>
 
-        <% if support_items.any? %>
-          <div class="ruby-support-grid">
-            <% support_items.each do |item| %>
-              <div class="ruby-feature-card">
-                <p class="ruby-feature-card__title"><%= item.fetch(:title) %></p>
-                <p class="ruby-feature-card__body"><%= item.fetch(:body) %></p>
-              </div>
-            <% end %>
-          </div>
+          <% if support_items.any? %>
+            <div class="ruby-support-grid">
+              <% support_items.each do |item| %>
+                <div class="<%= support_card_classes %>">
+                  <p class="ruby-feature-card__title"><%= item.fetch(:title) %></p>
+                  <p class="ruby-feature-card__body"><%= item.fetch(:body) %></p>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
         <% end %>
       </aside>
 
-      <div class="ruby-panel ruby-glass ruby-auth-card">
+      <div class="<%= card_classes %>">
         <% if local_assigns[:card_title].present? %>
           <h2 class="ruby-section-title"><%= card_title %></h2>
         <% end %>
@@ -40,7 +47,7 @@
         <% if support_items.any? %>
           <div class="mb-6 mt-6 grid gap-3 sm:grid-cols-2 lg:hidden">
             <% support_items.first(2).each do |item| %>
-              <div class="ruby-feature-card">
+              <div class="<%= support_card_classes %>">
                 <p class="ruby-feature-card__title"><%= item.fetch(:title) %></p>
                 <p class="ruby-feature-card__body"><%= item.fetch(:body) %></p>
               </div>

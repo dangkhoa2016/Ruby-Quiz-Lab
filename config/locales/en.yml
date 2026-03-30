@@ -46,10 +46,35 @@ en:
   admin:
     access_denied: You do not have permission to access this page.
     auth:
+      card_title: Admin sign in
       login: Login
+      sign_in_subtitle: Sign in to access the admin workspace, review content, and monitor publishing activity.
       email_placeholder: Email address
       password_placeholder: Password
       sign_in: Sign in
+      password_reset:
+        card_title: Reset password
+        card_subtitle: Enter the admin email address to receive password reset instructions.
+        panel:
+          badge: Access support
+          title: Restore access
+          subtitle: Send a secure reset link to the admin email so you can return to reviewing and updating content.
+          delivery_title: Use the registered admin email
+          delivery_body: Reset instructions are delivered only to the email address already assigned to the administrator account.
+          access_title: Return to work quickly
+          access_body: After resetting the password, you can head back to the dashboard and continue reviewing, editing, and publishing content.
+      panel:
+        badge: Admin workspace
+        title: Welcome, Administrator
+        subtitle: Sign in to update topics, review questions, and verify the release flow before publishing.
+        overview_title: Content operations
+        overview_body: Manage topics, questions, and publishing states from a focused workflow built for day-to-day editorial work.
+        review_title: Experience review
+        review_body: Check how content appears to learners before editing, approving, or releasing updates to production.
+        control_title: Quality control
+        control_body: Keep data consistent, reduce display issues, and make every content change easier to review with confidence.
+        footer_label: Admin flow
+        footer_body: After signing in, go straight to the dashboard to continue editing, reviewing, and publishing content.
     topics:
       created_success: Topic created successfully.
       updated_success: Topic updated successfully.
@@ -300,7 +325,7 @@ en:
       title: Welcome to RubyQuizLab
       badge: Ready to start learning
       badge_student: You are learning with your own account
-      badge_admin: You can preview the learner experience
+      badge_admin: Admin preview mode
       subtitle: Sign up or log in to start quizzes, review your results, and follow your learning progress with ease.
       guest_eyebrow: Start quickly, learn easily, track clearly
       guest_subtitle: Create an account in seconds, enter your learning space, choose a topic, and begin a quiz right away.

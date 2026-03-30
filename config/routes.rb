@@ -5,7 +5,7 @@ Rails.application.routes.draw do
     mount Sidekiq::Web => "/admin/sidekiq"
   end
 
-  devise_for :users, path: "admin/auth", controllers: { sessions: "admin/sessions" }
+  devise_for :users, skip: [:registrations], path: "admin/auth", controllers: { sessions: "admin/sessions" }
   devise_for :students, class_name: "User", path: "user/auth", controllers: {
     sessions: "user/sessions",
     registrations: "user/registrations"

@@ -46,10 +46,35 @@ vi:
   admin:
     access_denied: Bạn không có quyền truy cập trang này.
     auth:
+      card_title: Đăng nhập quản trị
       login: Đăng nhập
+      sign_in_subtitle: Đăng nhập để vào khu vực quản trị, rà soát nội dung và theo dõi trạng thái hệ thống.
       email_placeholder: Địa chỉ email
       password_placeholder: Mật khẩu
       sign_in: Đăng nhập
+      password_reset:
+        card_title: Đặt lại mật khẩu
+        card_subtitle: Nhập email quản trị để nhận hướng dẫn đặt lại mật khẩu.
+        panel:
+          badge: Hỗ trợ truy cập
+          title: Khôi phục truy cập
+          subtitle: Gửi liên kết đặt lại mật khẩu đến email quản trị để tiếp tục rà soát và cập nhật nội dung.
+          delivery_title: Gửi đúng email quản trị
+          delivery_body: Hệ thống sẽ gửi hướng dẫn đặt lại mật khẩu đến đúng địa chỉ email đã đăng ký cho tài khoản quản trị.
+          access_title: Quay lại làm việc nhanh hơn
+          access_body: Sau khi đặt lại mật khẩu, bạn có thể trở lại bảng điều khiển để tiếp tục kiểm tra, biên tập và phát hành nội dung.
+      panel:
+        badge: Không gian quản trị
+        title: Chào mừng quản trị viên
+        subtitle: Đăng nhập để cập nhật chủ đề, rà soát câu hỏi và kiểm tra trước khi phát hành.
+        overview_title: Điều phối nội dung
+        overview_body: Quản lý chủ đề, câu hỏi và trạng thái xuất bản từ một luồng làm việc tập trung, gọn gàng và dễ theo dõi.
+        review_title: Rà soát trải nghiệm
+        review_body: Kiểm tra nhanh cách nội dung xuất hiện với học viên trước khi chỉnh sửa hoặc đưa vào sử dụng chính thức.
+        control_title: Kiểm soát chất lượng
+        control_body: Giữ dữ liệu nhất quán, hạn chế lỗi hiển thị và đảm bảo mỗi lần cập nhật đều có thể kiểm tra lại rõ ràng.
+        footer_label: Quy trình quản trị
+        footer_body: Sau khi đăng nhập, bạn có thể đi thẳng vào bảng điều khiển để tiếp tục biên tập, kiểm tra và phát hành nội dung.
     topics:
       created_success: Tạo chủ đề thành công.
       updated_success: Cập nhật chủ đề thành công.
@@ -300,7 +325,7 @@ vi:
       title: Chào mừng đến với RubyQuizLab
       badge: Sẵn sàng bắt đầu học
       badge_student: Bạn đang học với tài khoản của mình
-      badge_admin: Bạn có thể xem trước trải nghiệm của học viên
+      badge_admin: Chế độ xem thử dành cho quản trị
       subtitle: Đăng ký hoặc đăng nhập để bắt đầu làm quiz, xem kết quả và theo dõi tiến độ học tập một cách dễ dàng.
       guest_eyebrow: Bắt đầu nhanh, học dễ, theo dõi rõ ràng
       guest_subtitle: Tạo tài khoản trong vài giây để vào khu vực học tập, chọn chủ đề phù hợp và bắt đầu làm quiz ngay.
