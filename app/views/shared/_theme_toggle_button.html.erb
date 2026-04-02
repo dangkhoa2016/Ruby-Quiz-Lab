@@ -1,47 +1,49 @@
-<button id="theme-toggle" type="button" class="text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:focus:ring-indigo-400/20 rounded-full text-sm p-3 shadow-md hover:shadow-lg transform transition-all hover:-translate-y-0.5 border border-gray-200 dark:border-gray-700">
-    <%= ui_icon("moon", id: "theme-toggle-dark-icon", classes: "hidden w-5 h-5") %>
-    <%= ui_icon("sun", id: "theme-toggle-light-icon", classes: "hidden w-5 h-5") %>
+<%
+    toggle_id = local_assigns[:toggle_id] || "theme-toggle"
+    dark_icon_id = "#{toggle_id}-dark-icon"
+    light_icon_id = "#{toggle_id}-light-icon"
+%>
+
+<button id="<%= toggle_id %>" type="button" class="<%= local_assigns[:button_class] || 'text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:focus:ring-indigo-400/20 rounded-full text-sm p-3 shadow-md hover:shadow-lg transform transition-all hover:-translate-y-0.5 border border-gray-200 dark:border-gray-700' %>">
+        <%= ui_icon("moon", id: dark_icon_id, classes: "hidden w-5 h-5") %>
+        <%= ui_icon("sun", id: light_icon_id, classes: "hidden w-5 h-5") %>
 </button>
 
 <script>
-  var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-  var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    (function() {
+        var themeToggleDarkIcon = document.getElementById('<%= dark_icon_id %>');
+        var themeToggleLightIcon = document.getElementById('<%= light_icon_id %>');
+        var themeToggleBtn = document.getElementById('<%= toggle_id %>');
 
-  // Change the icons inside the button based on previous settings
-  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
-      themeToggleLightIcon.classList.remove('hidden');
-  } else {
-      themeToggleDarkIcon.classList.remove('hidden');
-  }
-
-  var themeToggleBtn = document.getElementById('theme-toggle');
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', function() {
-        // toggle icons inside button
-        themeToggleDarkIcon.classList.toggle('hidden');
-        themeToggleLightIcon.classList.toggle('hidden');
-
-        // if set via local storage previously
-        if (localStorage.getItem('theme')) {
-            if (localStorage.getItem('theme') === 'light') {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            }
-
-        // if NOT set via local storage previously
-        } else {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            }
+        if (!themeToggleBtn || !themeToggleDarkIcon || !themeToggleLightIcon) {
+            return;
         }
-    });
-  }
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            if (localStorage.getItem('theme')) {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                }
+            } else if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    })();
 </script>

@@ -22,7 +22,7 @@ class User::SessionsController < Devise::SessionsController
   end
 
   def after_sign_out_path_for(resource_or_scope)
-    new_student_session_path
+    new_student_session_path(locale: Current.locale.presence || I18n.locale)
   end
 
   private

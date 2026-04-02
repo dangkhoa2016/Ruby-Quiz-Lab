@@ -54,13 +54,30 @@ class ApplicationController < ActionController::Base
   end
 
   def switch_locale(&action)
-    locale = params[:locale] || session[:locale] || I18n.default_locale
-    locale = locale.to_s.to_sym
-    locale = I18n.default_locale unless I18n.available_locales.include?(locale)
+    locale = resolve_locale
     session[:locale] = locale
+    cookies[:locale] = {
+      value: locale.to_s,
+      same_site: :lax,
+      httponly: false,
+      expires: 1.year.from_now
+    }
     Current.locale = locale
     I18n.with_locale(locale, &action)
   ensure
     Current.reset
+  end
+
+  def resolve_locale
+    locale = params[:locale].presence || session[:locale].presence || cookies[:locale].presence || current_preferred_locale || I18n.default_locale
+    normalized_locale = locale.to_s.to_sym
+
+    return normalized_locale if I18n.available_locales.include?(normalized_locale)
+
+    I18n.default_locale
+  end
+
+  def current_preferred_locale
+    current_user&.preferred_locale.presence || current_student&.preferred_locale.presence
   end
 end
