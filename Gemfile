@@ -79,4 +79,4 @@ gem "mobility"
 gem "sidekiq"
 gem "redis"
 
-gem "pagy", "~> 8.0"
+gem "pagy", "~> 43.4"
