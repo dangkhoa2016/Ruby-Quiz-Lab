@@ -9,6 +9,7 @@
   <% marketing_surface = controller_path == "home" && action_name == "index" %>
   <% auth_surface = devise_controller? %>
   <% immersive_surface = marketing_surface || auth_surface %>
+  <% guest_surface = immersive_surface && current_student.blank? && current_user.blank? %>
 
   <body class="bg-white text-gray-900 transition-colors duration-200 dark:bg-gray-900 dark:text-gray-100 <%= 'overflow-x-hidden' if immersive_surface %>">
     <%= render "shared/toasts" %>
@@ -21,37 +22,118 @@
             <span>RubyQuizLab</span>
           <% end %>
 
-          <% unless current_student.present? || current_user.present? %>
+          <% if guest_surface %>
             <nav class="ruby-nav-actions">
-              <% if auth_surface %>
-                <%= link_to root_path,
-                    class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
-                    aria: { label: t("shared.links.back_to_home", default: t("devise.shared.links.back")) },
-                    title: t("shared.links.back_to_home", default: t("devise.shared.links.back")) do %>
-                  <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("home", classes: "h-4 w-4") %></span>
-                  <span class="ruby-nav-link__label"><%= t("shared.links.back_to_home", default: t("devise.shared.links.back")) %></span>
+              <div class="ruby-nav-actions__utility">
+                <%= render "shared/theme_toggle_button",
+                    toggle_id: "theme-toggle-desktop",
+                    button_class: "flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" %>
+                <%= render "shared/language_selector",
+                    button_class: "flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
+                    menu_class: "absolute right-0 mt-2" %>
+              </div>
+
+              <div class="ruby-nav-actions__primary">
+                <% if auth_surface %>
+                  <%= link_to root_path,
+                      class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
+                      aria: { label: t("shared.links.back_to_home", default: t("devise.shared.links.back")) },
+                      title: t("shared.links.back_to_home", default: t("devise.shared.links.back")) do %>
+                    <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("home", classes: "h-4 w-4") %></span>
+                    <span class="ruby-nav-link__label"><%= t("shared.links.back_to_home", default: t("devise.shared.links.back")) %></span>
+                  <% end %>
                 <% end %>
-              <% end %>
 
-              <%= link_to new_student_session_path,
-                  class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
-                  aria: { label: t("nav.login") },
-                  title: t("nav.login") do %>
-                <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("user-login", classes: "h-4 w-4") %></span>
-                <span class="ruby-nav-link__label"><%= t("nav.login") %></span>
-              <% end %>
+                <%= link_to new_student_session_path,
+                    class: "ruby-nav-link ruby-nav-link--compact ruby-nav-link--with-icon",
+                    aria: { label: t("nav.login") },
+                    title: t("nav.login") do %>
+                  <span class="ruby-nav-link__icon" aria-hidden="true"><%= ui_icon("user-login", classes: "h-4 w-4") %></span>
+                  <span class="ruby-nav-link__label"><%= t("nav.login") %></span>
+                <% end %>
 
-              <%= link_to new_student_registration_path,
-                  class: "ruby-cta ruby-cta--primary ruby-cta--compact ruby-cta--with-icon",
-                  aria: { label: t("nav.register") },
-                  title: t("nav.register") do %>
-                <span class="ruby-cta__icon" aria-hidden="true"><%= ui_icon("user-plus", classes: "h-4 w-4") %></span>
-                <span class="ruby-cta__label"><%= t("nav.register") %></span>
-              <% end %>
+                <%= link_to new_student_registration_path,
+                    class: "ruby-cta ruby-cta--primary ruby-cta--compact ruby-cta--with-icon",
+                    aria: { label: t("nav.register") },
+                    title: t("nav.register") do %>
+                  <span class="ruby-cta__icon" aria-hidden="true"><%= ui_icon("user-plus", classes: "h-4 w-4") %></span>
+                  <span class="ruby-cta__label"><%= t("nav.register") %></span>
+                <% end %>
+              </div>
             </nav>
+
+            <button type="button"
+                onclick="toggleLandingSidebar()"
+                class="ruby-nav-sidebar-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                aria-label="<%= t('admin.layout.open_sidebar', default: 'Open menu') %>">
+              <%= ui_icon("bars-3", classes: "h-5 w-5") %>
+            </button>
           <% end %>
         </div>
       </header>
+    <% end %>
+
+    <% if guest_surface %>
+      <div id="landing-sidebar-backdrop"
+          class="ruby-landing-sidebar-shell pointer-events-none fixed inset-0 z-[85] hidden bg-slate-950/45 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+          onclick="toggleLandingSidebar(false)"></div>
+
+      <aside id="landing-sidebar"
+          class="ruby-landing-sidebar-shell fixed inset-y-0 right-0 z-[90] flex w-full max-w-xs translate-x-full flex-col border-l border-rose-100/70 bg-white/95 px-5 py-5 shadow-[0_26px_80px_-34px_rgba(71,20,20,0.55)] backdrop-blur-xl transition-transform duration-300 dark:border-slate-800 dark:bg-slate-950/96">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="ruby-brand-mark">Rb</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">RubyQuizLab</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400"><%= t("app_name") %></p>
+            </div>
+          </div>
+
+          <button type="button"
+              onclick="toggleLandingSidebar(false)"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              aria-label="<%= t('shared.links.back_to_home', default: 'Close menu') %>">
+            <%= ui_icon("x-mark", classes: "h-5 w-5") %>
+          </button>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3">
+          <%= render "shared/theme_toggle_button",
+              toggle_id: "theme-toggle-mobile",
+              button_class: "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" %>
+          <%= render "shared/language_selector",
+              button_class: "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
+              menu_class: "absolute right-0 top-full mt-2" %>
+        </div>
+
+        <nav class="mt-8 grid gap-3">
+          <% if auth_surface %>
+            <%= link_to root_path,
+                class: "inline-flex items-center gap-3 rounded-2xl border border-slate-200/80 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-800 dark:border-slate-800 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-900",
+                aria: { label: t("shared.links.back_to_home", default: t("devise.shared.links.back")) },
+                title: t("shared.links.back_to_home", default: t("devise.shared.links.back")) do %>
+              <%= ui_icon("home", classes: "h-5 w-5") %>
+              <span><%= t("shared.links.back_to_home", default: t("devise.shared.links.back")) %></span>
+            <% end %>
+          <% end %>
+
+          <%= link_to new_student_session_path,
+              class: "inline-flex items-center gap-3 rounded-2xl border border-slate-200/80 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-800 dark:border-slate-800 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-900",
+              aria: { label: t("nav.login") },
+              title: t("nav.login") do %>
+            <%= ui_icon("user-login", classes: "h-5 w-5") %>
+            <span><%= t("nav.login") %></span>
+          <% end %>
+
+          <%= link_to new_student_registration_path,
+              class: "ruby-cta ruby-cta--primary inline-flex w-full items-center justify-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold",
+              aria: { label: t("nav.register") },
+              title: t("nav.register") do %>
+            <%= ui_icon("user-plus", classes: "h-5 w-5") %>
+            <span><%= t("nav.register") %></span>
+          <% end %>
+        </nav>
+      </aside>
     <% end %>
 
     <main class="<%= if immersive_surface
@@ -70,12 +152,48 @@
       <%= render "shared/flash", immersive_surface: false %>
     <% end %>
 
-    <div class="fixed bottom-4 left-4 z-50">
-      <%= render "shared/language_selector" %>
-    </div>
+    <% if guest_surface %>
+      <script>
+        function toggleLandingSidebar(forceOpen) {
+          const sidebar = document.getElementById('landing-sidebar');
+          const backdrop = document.getElementById('landing-sidebar-backdrop');
 
-    <div class="fixed bottom-4 right-4 z-50">
-      <%= render "shared/theme_toggle_button" %>
-    </div>
+          if (!sidebar || !backdrop) return;
+
+          const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : sidebar.classList.contains('translate-x-full');
+
+          if (shouldOpen) {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.remove('pointer-events-none');
+            requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+            document.body.classList.add('overflow-hidden');
+            return;
+          }
+
+          sidebar.classList.add('translate-x-full');
+          backdrop.classList.add('opacity-0');
+          backdrop.classList.add('pointer-events-none');
+          document.body.classList.remove('overflow-hidden');
+          window.setTimeout(function() {
+            if (sidebar.classList.contains('translate-x-full')) {
+              backdrop.classList.add('hidden');
+            }
+          }, 300);
+        }
+
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') {
+            toggleLandingSidebar(false);
+          }
+        });
+
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            toggleLandingSidebar(false);
+          }
+        });
+      </script>
+    <% end %>
   </body>
 </html>
